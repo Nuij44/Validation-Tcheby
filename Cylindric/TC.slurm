@@ -11,7 +11,7 @@
 #SBATCH --exclusive
 
 source ~/./start.sh
-cd ~/tchebycube/Taylor_Couette
+cd ~/tchebycube/Cylindric
 
 set -x
 module load miniconda/25.1.1
