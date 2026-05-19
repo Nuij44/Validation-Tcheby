@@ -7,11 +7,11 @@ program tcheby_1d
   use m_adjoint_tool_cyl
   use m_fourier_transform
   use m_tensor_product
-
+  use m_udf_mms
   use m_hdf5_ifce
   use mpi
   use decomp_2d
-!  use m_udf_mms
+
   !>
   use m_solver_diag_cyl_hhi
   
@@ -35,7 +35,7 @@ program tcheby_1d
   real(kind=8),allocatable     ::  dg01(:,:,:),dg02(:,:,:),dg03(:,:,:)
   real(kind=8),allocatable     ::  dg04(:,:,:),dg05(:,:,:),dg06(:,:,:)
   real(kind=8),allocatable     ::  dg07(:,:,:),dg08(:,:,:),dg09(:,:,:),DG10(:,:,:)
-  real(kind=8),allocatable     ::  dg11(:,:,:),dg12(:,:,:),dg13(:,:,:),DG14(:,:,:)
+  real(kind=8),allocatable     ::  dg11(:,:,:),dg12(:,:,:),dg13(:,:,:),DG14(:,:,:),vol_az(:,:)
 
   integer                  ::  i,j,k
 
@@ -47,6 +47,10 @@ program tcheby_1d
   TYPE(DECOMP_INFO) :: ph
   
   real(kind=8),allocatable ,dimension(:,:,:) ::  UA_T,UZ_T,UR_T
+  real(kind=8),allocatable ,dimension(:,:,:) ::  UA_0,UZ_0,UR_0
+  real(kind=8),allocatable ,dimension(:,:,:) ::  DUA_0,DUZ_0,DUR_0
+  real(kind=8),allocatable ,dimension(:,:,:) ::  DJ_UA_ADJ,DJ_UZ_ADJ,DJ_UR_ADJ
+  real(kind=8),allocatable ,dimension(:,:,:) ::  NOISE_UA,NOISE_UZ,NOISE_UR
   real(kind=8),allocatable ,dimension(:,:,:) ::  UAM1,UZM1,URM1
   real(kind=8),allocatable ,dimension(:,:,:) ::  NLAM1,NLZM1,NLRM1
   real(kind=8),allocatable ,dimension(:,:,:) ::  UA,UZ,UR,PRES,FI
@@ -56,16 +60,16 @@ program tcheby_1d
   real(kind=8) :: w2,t1,h
   integer :: it_time,is(3),ie(3)
   integer , parameter :: OX=1,OY=2,OZ=3
-  REAL(DP) :: prm_A,prm_B,eta,OMEGA_i,OMEGA_o,integ
+  REAL(DP) :: prm_A,prm_B,eta,OMEGA_i,OMEGA_o
   
   ! attention au type à lire
   REAL(kind=8) :: a_min,a_max,z_min,z_max,r_min,r_max
   integer :: na,nz,nr,nb_cpu_y,nb_cpu_z
   namelist /parameters_cube/ na,nz,nr,z_min,z_max,r_min,r_max,nb_cpu_y,nb_cpu_z
   
-  REAL(KIND=8) :: NU,prm_K,RE
+  REAL(KIND=8) :: NU,prm_K,RE,eps
   INTEGER :: nb_iter
-  namelist /parameters_physical/RE
+  namelist /parameters_physical/RE,EPS
 
   character(len=1024) ::  root_dir,io_nrj,output_dir
   REAL(kind=8) ::  dt,cfl,tmax
@@ -89,16 +93,19 @@ program tcheby_1d
   
   REAL(KIND=8),DIMENSION(3) :: NU_MOMENTUM
   REAL(KIND=8),DIMENSION(3) :: NU_ENERGY
-  REAL(KIND=8),DIMENSION(3) :: NU_POISSON
-  REAL(kind=8) :: sigma,omega_tilde,noise,res,alpha,beta
+  REAL(KIND=8),DIMENSION(3) :: NU_POISSON,err_mms
+  REAL(kind=8) :: sigma,omega_tilde,noise,res,alpha,beta,vol,err_grad,err_lap,err_nl
   
   REAL(DP),DIMENSION(:,:,:,:),ALLOCATABLE :: SAVE_UA,SAVE_UZ,SAVE_UR
 
   COMPLEX(DP),ALLOCATABLE,DIMENSION(:,:,:) :: DGA,DGZ,DGR
-  COMPLEX(DP),ALLOCATABLE,DIMENSION(:,:,:) :: DGA_Y,DGZ_Y,DGR_Y
+  COMPLEX(DP),ALLOCATABLE,DIMENSION(:,:,:) :: DGA_Y,DGZ_Y,DGR_Y, DGA_Z
   
   LOGICAL :: memoire = .TRUE.
   LOGICAL :: do_adj = .FALSE.
+
+  INTEGER, parameter :: inter_order = 1
+  
   call mpi_init(ierr)
   CALL H5OPEN_F(IERR)
 
@@ -113,13 +120,9 @@ program tcheby_1d
      read(24, nml=parameters_timescheme, IOSTAT=iostat)
      read(24, nml=parameters_diagnostics, IOSTAT=iostat)
      close(24)
-     ierr = SYSTEM('mkdir -p '//trim(root_dir)//'/dump' )
-     ierr = SYSTEM('mkdir -p '//trim(root_dir)//'/save' )
-     ierr = SYSTEM('mkdir -p '//trim(root_dir)//trim(snap_dir) )
      write(*,parameters_cube)
      write(*,parameters_physical)
-     write(6,*)TRIM(TRIM(root_dir)//'timevar')
-     OPEN(UNIT=42, FILE=TRIM(TRIM(root_dir)//'timevar'))
+     OPEN(UNIT=30, FILE='err.dat', status='new', action='write')
   end if
 
   
@@ -164,20 +167,15 @@ program tcheby_1d
 
   eta = r_min/r_max
 
-  OMEGA_I = (r_min)**(-1.5_DP)
+  OMEGA_I = 1._DP
   OMEGA_O = (r_max)**(-1.5_DP)
   
-  prm_A = (1._DP/(1._DP - eta**2)) * (OMEGA_o - OMEGA_i*eta**2)
+  prm_A = (r_max/(1._DP - eta**2)) * (OMEGA_o - OMEGA_i*eta**2)
   prm_B =(r_min**2/(1._DP - eta**2)) * (OMEGA_i - OMEGA_o) 
-
-    
+  
   nb_iter = floor(tmax/dt)
 
-  if (rank == 0) print*,nb_iter
-  
-  file_dump = trim(root_dir)//'dump/dump.h5'
-  base_snap = trim(root_dir)//trim(snap_dir)//'snap_'
-  base_save = trim(root_dir)//'save/save_'
+  J_U = 0._DP
 
    ! GRILLE 2D
   CALL DECOMP_2D_INIT( &
@@ -239,72 +237,225 @@ program tcheby_1d
   
   call preproc()
 
-  !Lecture de la condition initiale
-  CALL IMPORT_HDF5_INIT(TRIM(init_file),UA,UZ,UR)
 
-!  CALL NORMALIZATION(UA,UZ,UR,1E-4)
+  TC = 0._DP
 
-  DG04 = UA*UA*R
-  DG05 = UZ*UZ*R
-  DG06 = UR*UR*R
-  J_U = 0._DP
-  CALL integrate_spec(quad,DG04,J_U,PH,NA,NZ,NR,xmax,xmin)
-  CALL integrate_spec(quad,DG05,integ,PH,NA,NZ,NR,xmax,xmin)
-  J_U = integ + J_U
-  CALL integrate_spec(quad,DG06,integ,PH,NA,NZ,NR,xmax,xmin)
-  J_U = integ + J_U
-  
-  if (nrank == 0)write(6,*)"E0 : ",J_U
-  
-  
-  !Allocattion des tableaux pour sauver les iterations   
-  if (do_adj) then
-     if (memoire) then
-        ALLOCATE(SAVE_UA(0:nb_iter/2,PH%XST(1):PH%XEN(1),PH%XST(2):PH%XEN(2),PH%XST(3):PH%XEN(3))); SAVE_UA = 0._DP
-        ALLOCATE(SAVE_UZ(0:nb_iter/2,PH%XST(1):PH%XEN(1),PH%XST(2):PH%XEN(2),PH%XST(3):PH%XEN(3))); SAVE_UZ = 0._DP
-        ALLOCATE(SAVE_UR(0:nb_iter/2,PH%XST(1):PH%XEN(1),PH%XST(2):PH%XEN(2),PH%XST(3):PH%XEN(3))); SAVE_UR = 0._DP
-  
-        SAVE_UA(0,:,:,:) = UA(:,:,:)
-        SAVE_UZ(0,:,:,:) = UZ(:,:,:)
-        SAVE_UR(0,:,:,:) = UR(:,:,:)
-     else
-        write(num,'(I6.6)')0
-        filename = trim(base_save)//num//'.h5'
-        call save_hdf5(trim(FILENAME),MSH,UA,UZ,UR)
-     end if
-  end if
+  is = get_is_b([0,0,0])
+  ie = get_ie_b([0,0,0])
+  FORALL(I=IS(1):IE(1),J=IS(2):IE(2),K=IS(3):IE(3))
+     UA(I,J,K) = udf_ua(TC,A(I,J,K),Z(I,J,K),R(I,J,K))
+     UZ(I,J,K) = udf_uz(TC,A(I,J,K),Z(I,J,K),R(I,J,K))
+     UR(I,J,K) = udf_ur(TC,A(I,J,K),Z(I,J,K),R(I,J,K))
+  END FORALL
 
-  it_time = 1
+
+!  print*,"nrank:",nrank,ur(ph%xst(1),:,ph%xst(3))
   
-  SA = UA/DT
-  SZ = UZ/DT
-  SR = UR/DT
+  CALL GRAD(A, Z, R, OPA, OPZ, OPR, UA, DG01, DG02, DG03)
+
+  is = get_is_b([0,0,0])
+  ie = get_ie_b([0,0,0])
+  FORALL(I=IS(1):IE(1),J=IS(2):IE(2),K=IS(3):IE(3))
+     DG04(I,J,K) = ABS( DG01(I,J,K) - udf_grada_a(TC,A(I,J,K),Z(I,J,K),R(I,J,K)))
+     DG05(I,J,K) = ABS( DG02(I,J,K) - udf_grada_z(TC,A(I,J,K),Z(I,J,K),R(I,J,K)))
+     DG06(I,J,K) = ABS( DG03(I,J,K) - udf_grada_r(TC,A(I,J,K),Z(I,J,K),R(I,J,K)))
+  END FORALL
+
+  if (nrank == 0) print*,"Vérif Grad"
+  
+  err_grad = MAXVAL(DG04)
+  CALL MPI_ALLREDUCE(MPI_IN_PLACE,err_grad,1,MPI_REAL8,MPI_MAX,MPI_COMM_WORLD,IERR)  
+  if (nrank==0)print*,"Error Grad(Ua)_a : ",err_grad, err_grad/MAXVAL(DG01)
+
+  err_grad = MAXVAL(DG05)
+  CALL MPI_ALLREDUCE(MPI_IN_PLACE,err_grad,1,MPI_REAL8,MPI_MAX,MPI_COMM_WORLD,IERR)  
+  if (nrank==0)print*,"Error Grad(Ua)_z : ",err_grad, err_grad/MAXVAL(DG02)
+
+  err_grad = MAXVAL(DG06)
+  CALL MPI_ALLREDUCE(MPI_IN_PLACE,err_grad,1,MPI_REAL8,MPI_MAX,MPI_COMM_WORLD,IERR)  
+  if (nrank==0)print*,"Error Grad(Ua)_r : ",err_grad, err_grad/MAXVAL(DG03)
+
+  CALL GRAD(A, Z, R, OPA, OPZ, OPR, UZ, DG01, DG02, DG03)
+    
+  is = get_is_b([0,0,0])
+  ie = get_ie_b([0,0,0])
+  FORALL(I=IS(1):IE(1),J=IS(2):IE(2),K=IS(3):IE(3))
+     DG04(I,J,K) = ABS( DG01(I,J,K) - udf_gradz_a(TC,A(I,J,K),Z(I,J,K),R(I,J,K)))
+     DG05(I,J,K) = ABS( DG02(I,J,K) - udf_gradz_z(TC,A(I,J,K),Z(I,J,K),R(I,J,K)))
+     DG06(I,J,K) = ABS( DG03(I,J,K) - udf_gradz_r(TC,A(I,J,K),Z(I,J,K),R(I,J,K)))
+  END FORALL
 
   
-  CALL DUMP_HDF5_BASIC(FILE_DUMP,'NEW',TC,DT,MSH,UA,UZ,UR,PRES,DG01,DG09)
+  err_grad = MAXVAL(DG04)
+  CALL MPI_ALLREDUCE(MPI_IN_PLACE,err_grad,1,MPI_REAL8,MPI_MAX,MPI_COMM_WORLD,IERR)  
+  if (nrank==0)print*,"Error Grad(Uz)_a : ",err_grad, err_grad/MAXVAL(DG01)
 
+  err_grad = MAXVAL(DG05)
+  CALL MPI_ALLREDUCE(MPI_IN_PLACE,err_grad,1,MPI_REAL8,MPI_MAX,MPI_COMM_WORLD,IERR)  
+  if (nrank==0)print*,"Error Grad(Uz)_z : ",err_grad, err_grad/MAXVAL(DG02)
+
+  err_grad = MAXVAL(DG06)
+  CALL MPI_ALLREDUCE(MPI_IN_PLACE,err_grad,1,MPI_REAL8,MPI_MAX,MPI_COMM_WORLD,IERR)  
+  if (nrank==0)print*,"Error Grad(Uz)_r : ",err_grad, err_grad/MAXVAL(DG03)
+
+    CALL GRAD(A, Z, R, OPA, OPZ, OPR, UR, DG01, DG02, DG03)
+
+  is = get_is_b([0,0,0])
+  ie = get_ie_b([0,0,0])
+  FORALL(I=IS(1):IE(1),J=IS(2):IE(2),K=IS(3):IE(3))
+     DG04(I,J,K) = ABS( DG01(I,J,K) - udf_gradr_a(TC,A(I,J,K),Z(I,J,K),R(I,J,K)))
+     DG05(I,J,K) = ABS( DG02(I,J,K) - udf_gradr_z(TC,A(I,J,K),Z(I,J,K),R(I,J,K)))
+     DG06(I,J,K) = ABS( DG03(I,J,K) - udf_gradr_r(TC,A(I,J,K),Z(I,J,K),R(I,J,K)))
+  END FORALL
+
+  err_grad = MAXVAL(DG04)
+  CALL MPI_ALLREDUCE(MPI_IN_PLACE,err_grad,1,MPI_REAL8,MPI_MAX,MPI_COMM_WORLD,IERR)  
+  if (nrank==0)print*,"Error Grad(Ur)_a : ",err_grad, err_grad/MAXVAL(DG01)
+
+  err_grad = MAXVAL(DG05)
+  CALL MPI_ALLREDUCE(MPI_IN_PLACE,err_grad,1,MPI_REAL8,MPI_MAX,MPI_COMM_WORLD,IERR)  
+  if (nrank==0)print*,"Error Grad(Ur)_z : ",err_grad, err_grad/MAXVAL(DG02)
+
+  err_grad = MAXVAL(DG06)
+  CALL MPI_ALLREDUCE(MPI_IN_PLACE,err_grad,1,MPI_REAL8,MPI_MAX,MPI_COMM_WORLD,IERR)  
+  if (nrank==0)print*,"Error Grad(Ur)_r : ",err_grad, err_grad/MAXVAL(DG03)
+
+
+  if (nrank == 0) print*,"Vérif NL"
+  
+  CALL COMPUTE_NON_LINEAR_TERMS(&
+       A, Z, R, OPA, OPZ, OPR, UA, UZ, UR , NLA, NLZ, NLR,&
+       DG01, DG02, DG03, DG04, DG05, DG06, DG07, DG08, DG09)
+
+  FORALL(I=IS(1):IE(1),J=IS(2):IE(2),K=IS(3):IE(3))
+     DG04(I,J,K) = ABS( NLA(I,J,K) - udf_NLa(TC,A(I,J,K),Z(I,J,K),R(I,J,K)))
+     DG05(I,J,K) = ABS( NLZ(I,J,K) - udf_NLz(TC,A(I,J,K),Z(I,J,K),R(I,J,K)))
+     DG06(I,J,K) = ABS( NLR(I,J,K) - udf_NLr(TC,A(I,J,K),Z(I,J,K),R(I,J,K)))
+  END FORALL
+
+  err_nl = MAXVAL(DG04)
+  CALL MPI_ALLREDUCE(MPI_IN_PLACE,err_nl,1,MPI_REAL8,MPI_MAX,MPI_COMM_WORLD,IERR)  
+  if (nrank==0)print*,"Error NL(U)_a : ",err_nl, err_nl/MAXVAL(NLA)
+
+  err_nl = MAXVAL(DG05)
+  CALL MPI_ALLREDUCE(MPI_IN_PLACE,err_nl,1,MPI_REAL8,MPI_MAX,MPI_COMM_WORLD,IERR)  
+  if (nrank==0)print*,"Error NL(U)_z : ",err_nl, err_nl/MAXVAL(NLZ)
+
+  err_nl = MAXVAL(DG06)
+  CALL MPI_ALLREDUCE(MPI_IN_PLACE,err_nl,1,MPI_REAL8,MPI_MAX,MPI_COMM_WORLD,IERR)  
+  if (nrank==0)print*,"Error NL(U)_r : ",err_nl, err_nl/MAXVAL(NLR)
+  
+
+  
+  if (nrank == 0) print*,"Vérif lap(U) = S"
+
+  FORALL(I=IS(1):IE(1),J=IS(2):IE(2),K=IS(3):IE(3))
+     DG01(I,J,K) = udf_st_phi(TC,A(I,J,K),Z(I,J,K),R(I,J,K)) !- udf_phi(TC,A(I,J,K),Z(I,J,K),R(I,J,K))/(R(I,J,K)**2)
+     FI(I,J,K)   = udf_phi(TC,A(I,J,K),Z(I,J,K),R(I,J,K))
+  END FORALL
+
+  CALL EQN_UA%SOLVE(DG04,DG01,0._DP,PH)
+
+  DG07 = ABS( DG04 - FI )
+  
+  err_nl = MAXVAL(DG07)
+  CALL MPI_ALLREDUCE(MPI_IN_PLACE,err_nl,1,MPI_REAL8,MPI_MAX,MPI_COMM_WORLD,IERR)  
+  if (nrank==0)print*,"Error PB Laplacian : ",err_nl
+
+
+  FORALL(I=IS(1):IE(1),J=IS(2):IE(2),K=IS(3):IE(3))
+     DG01(I,J,K) = (R(I,J,K))! - 1.) * (R(I,J,K) - 3. )*R(I,J,K)
+  end FORALL
+
+  CALL integrate_spec(quad,DG01,VOL,PH,NA,NZ,NR,xmax,xmin)
+  
+  if (nrank == 0)print*,' Volume : ',vol, abs(vol - 8.*PI)/(8._DP*pi)
+
+
+    
+  TC = 0._DP
+  FORALL(I=IS(1):IE(1),J=IS(2):IE(2),K=IS(3):IE(3))
+     UA(I,J,K) = udf_ua(TC,A(I,J,K),Z(I,J,K),R(I,J,K))
+     UZ(I,J,K) = udf_uz(TC,A(I,J,K),Z(I,J,K),R(I,J,K))
+     UR(I,J,K) = udf_ur(TC,A(I,J,K),Z(I,J,K),R(I,J,K))
+
+     SA(I,J,K) = udf_scm_ua(TC+DT,A(I,J,K),Z(I,J,K),R(I,J,K),NU)
+     SZ(I,J,K) = udf_scm_uz(TC+DT,A(I,J,K),Z(I,J,K),R(I,J,K),NU)
+     SR(I,J,K) = udf_scm_ur(TC+DT,A(I,J,K),Z(I,J,K),R(I,J,K),NU)
+  END FORALL
+
+  UA = 0._DP
+  UZ = 0._DP
+  UR = 0._DP
+
+  
+  CALL COMPUTE_NON_LINEAR_TERMS(&
+       A, Z, R, OPA, OPZ, OPR, UA, UZ, UR , NLA, NLZ, NLR,&
+       DG01, DG02, DG03, DG04, DG05, DG06, DG07, DG08, DG09)
+
+  CALL OPA%D1(UA,SFI)
+  DG01 = NU*(-2._DP/R**2)*SFI
+  CALL OPA%D1(UR,SFI)
+  DG02 = NU*(+2._DP/R**2)*SFI
+
+  
+  SA = SA - NLA + DG02
+  SZ = SZ - NLZ 
+  SR = SR - NLR + DG01
+
+
+  SIGMA = 0._DP
+
+  CALL EQN_UA%SOLVE(DG01, SA, SIGMA ,PH)
+  CALL EQN_UZ%SOLVE(DG02, SZ, SIGMA ,PH)
+  CALL EQN_UR%SOLVE(DG03, SR, SIGMA ,PH)
+
+  DG04 = ABS( DG01 - UA )
+  DG05 = ABS( DG02 - UZ )
+  DG06 = ABS( DG03 - UR )
+
+  err_nl = MAXVAL(DG04)
+  CALL MPI_ALLREDUCE(MPI_IN_PLACE,err_nl,1,MPI_REAL8,MPI_MAX,MPI_COMM_WORLD,IERR)  
+  if (nrank==0)print*,"Error PB stationnaire azimutal : ",err_nl
+
+  err_nl = MAXVAL(DG05)
+  CALL MPI_ALLREDUCE(MPI_IN_PLACE,err_nl,1,MPI_REAL8,MPI_MAX,MPI_COMM_WORLD,IERR)  
+  if (nrank==0)print*,"Error PB stationnaire vertical : ",err_nl
+
+  err_nl = MAXVAL(DG06)
+  CALL MPI_ALLREDUCE(MPI_IN_PLACE,err_nl,1,MPI_REAL8,MPI_MAX,MPI_COMM_WORLD,IERR)  
+  if (nrank==0)print*,"Error PB stationnaire radial : ",err_nl
+
+  
+!  CALL MPI_FINALIZE(ierr)
+
+!  STOP
+
+  TC = 0._DP
+  FORALL(I=IS(1):IE(1),J=IS(2):IE(2),K=IS(3):IE(3))
+     UA(I,J,K) = udf_ua(TC,A(I,J,K),Z(I,J,K),R(I,J,K))
+     UZ(I,J,K) = udf_uz(TC,A(I,J,K),Z(I,J,K),R(I,J,K))
+     UR(I,J,K) = udf_ur(TC,A(I,J,K),Z(I,J,K),R(I,J,K))
+
+     SA(I,J,K) = udf_scm_ua(TC+DT,A(I,J,K),Z(I,J,K),R(I,J,K),NU)
+     SZ(I,J,K) = udf_scm_uz(TC+DT,A(I,J,K),Z(I,J,K),R(I,J,K),NU)
+     SR(I,J,K) = udf_scm_ur(TC+DT,A(I,J,K),Z(I,J,K),R(I,J,K),NU)
+  END FORALL
+  
+  SA = SA + UA/DT
+  SZ = SZ + UZ/DT
+  SR = SR + UR/DT
+
+  
   UAM1=UA
   UZM1=UZ
   URM1=UR
   
   CALL dealiazing(ua,uz,ur)
   
-  DG10 = UA + PRM_A*R + PRM_B/R
-  
   CALL COMPUTE_NON_LINEAR_TERMS(&
-       A, Z, R, OPA, OPZ, OPR, DG10, UZ, UR , NLAM1, NLZM1, NLRM1,&
+       A, Z, R, OPA, OPZ, OPR, UA, UZ, UR , NLA, NLZ, NLR,&
        DG01, DG02, DG03, DG04, DG05, DG06, DG07, DG08, DG09)
-
-  DG10 = PRM_A*R + PRM_B/R
-  DG14 = 0._DP
-  
-  CALL COMPUTE_NON_LINEAR_TERMS(&
-       A, Z, R, OPA, OPZ, OPR, DG10, DG14, DG14 , DG11, DG12, DG13,&
-       DG01, DG02, DG03, DG04, DG05, DG06, DG07, DG08, DG09)
-
-  NLA = NLAM1 - DG11
-  NLZ = NLZM1 - DG12
-  NLR = NLRM1 - DG13
 
   TC = dt
 
@@ -358,39 +509,6 @@ program tcheby_1d
      UR(I,J,K) = UR(I,J,K) - DG03(I,J,K) * DT 
   END FORALL
 
-  if (do_adj .AND. MOD(IT_TIME,2)==0) then
-     if (memoire) then
-        SAVE_UA(it_time/2,:,:,:) = UA(:,:,:)
-        SAVE_UZ(it_time/2,:,:,:) = UZ(:,:,:)
-        SAVE_UR(it_time/2,:,:,:) = UR(:,:,:)
-     else
-        write(num,'(I6.6)')it_time
-        filename = trim(base_save)//num//'.h5'
-        call save_hdf5(trim(FILENAME),MSH,UA,UZ,UR)
-     end if
-  end if
-
-  
-  !Calcul de J(u) = int_domaine <u,u> + <t,t>
-  DG04 = UA*UA*R
-  DG05 = UZ*UZ*R
-  DG06 = UR*UR*R
-
-!  CALL get_quadrature_hhi(quad,DG04,DG01,ph%xst,ph%xen,n(1),ph%yst,ph%yen,n(2),ph%zst,ph%zen,n(3))
-!  CALL get_quadrature_hhi(quad,DG05,DG02,ph%xst,ph%xen,n(1),ph%yst,ph%yen,n(2),ph%zst,ph%zen,n(3))
-!  CALL get_quadrature_hhi(quad,DG06,DG03,ph%xst,ph%xen,n(1),ph%yst,ph%yen,n(2),ph%zst,ph%zen,n(3))
-     
-!  J_U = DG01(PH%XST(1),PH%XST(2),PH%XST(3)) + DG02(PH%XST(1),PH%XST(2),PH%XST(3)) + DG03(PH%XST(1),PH%XST(2),PH%XST(3)) 
-  
-  
-  CALL integrate_spec(quad,DG04,J_U,PH,NA,NZ,NR,xmax,xmin)
-  CALL integrate_spec(quad,DG05,integ,PH,NA,NZ,NR,xmax,xmin)
-  J_U = integ + J_U
-  CALL integrate_spec(quad,DG06,integ,PH,NA,NZ,NR,xmax,xmin)
-  J_U = integ + J_U
-  
-  if (nrank==0) write(42,*)dt,J_U*0.5_DP
-  
   ! check divergence 
   call DIV( A, Z ,R, OPA, OPZ, OPR, UA, UZ, UR, DG09, dg01, dg02 , dg03 )
   is = get_is()
@@ -401,12 +519,29 @@ program tcheby_1d
   endtime   = MPI_Wtime();
   endtime =  endtime-starttime
   CALL MPI_ALLREDUCE(MPI_IN_PLACE,endtime,1,MPI_REAL8,MPI_MAX,MPI_COMM_WORLD,IERR)
-     
+
+  DG01=0._DP
+  DG02=0._DP
+  DG03=0._DP
+  is = get_is_b([0,0,0])
+  ie = get_ie_b([0,0,0])
+  FORALL(I=IS(1):IE(1),J=IS(2):IE(2),K=IS(3):IE(3))
+     DG01(I,J,K) = ABS( UA(I,J,K) - udf_ua(TC,A(I,J,K),Z(I,J,K),R(I,J,K)) )
+     DG02(I,J,K) = ABS( UZ(I,J,K) - udf_uz(TC,A(I,J,K),Z(I,J,K),R(I,J,K)) )
+     DG03(I,J,K) = ABS( UR(I,J,K) - udf_ur(TC,A(I,J,K),Z(I,J,K),R(I,J,K)) )
+  END FORALL
+
+  ERR_MMS(1) = MAXVAL(DG01)
+  ERR_MMS(2) = MAXVAL(DG02)
+  ERR_MMS(3) = MAXVAL(DG03)
+  CALL MPI_ALLREDUCE(MPI_IN_PLACE,ERR_MMS,3,MPI_REAL8,MPI_MAX,MPI_COMM_WORLD,IERR)
   
   call GetCFL(msh(1),msh(2),msh(3), UA, UZ, UR, dt, cfl)
   it_time = 1
-  if (rank==0) print'(i9,11(1x,e15.8))',it_time,tc,dt,cfl,DIV_MAX,endtime,J_U
-  
+  if (rank==0) print'(i9,11(1x,e15.8))',it_time,tc,dt,cfl,DIV_MAX,endtime,err_mms
+
+!  CALL MPI_FINALIZE(ierr)
+!  STOP
     
   DO IT_time=2,nb_iter
      
@@ -414,13 +549,21 @@ program tcheby_1d
      snap_dt = snap_dt + dt
      
      starttime = MPI_Wtime();
-        
+
+     FORALL(I=IS(1):IE(1),J=IS(2):IE(2),K=IS(3):IE(3))
+        SA(I,J,K) = udf_scm_ua(TC,A(I,J,K),Z(I,J,K),R(I,J,K),NU)
+        SZ(I,J,K) = udf_scm_uz(TC,A(I,J,K),Z(I,J,K),R(I,J,K),NU)
+        SR(I,J,K) = udf_scm_ur(TC,A(I,J,K),Z(I,J,K),R(I,J,K),NU)
+     END FORALL
+
+     
+     
      CALL GRAD( A,Z,R, &
           OPA, OPZ, OPR, PRES, DG01,DG02, DG03)
      
-     SA = (2._DP*UA-0.5_DP*UAM1)/DT - DG01 
-     SZ = (2._DP*UZ-0.5_DP*UZM1)/DT - DG02 
-     SR = (2._DP*UR-0.5_DP*URM1)/DT - DG03
+     SA = SA + (2._DP*UA-0.5_DP*UAM1)/DT - DG01 
+     SZ = SZ + (2._DP*UZ-0.5_DP*UZM1)/DT - DG02 
+     SR = SR + (2._DP*UR-0.5_DP*URM1)/DT - DG03
      
      UAM1=UA
      UZM1=UZ
@@ -428,17 +571,9 @@ program tcheby_1d
 
      CALL dealiazing(ua,uz,ur)
      
-     DG10 = UA + PRM_A*R + PRM_B/R
-
+ 
      CALL COMPUTE_NON_LINEAR_TERMS(&
-          A, Z, R, OPA, OPZ, OPR, DG10, UZ, UR, NLA, NLZ, NLR,&
-          DG01, DG02, DG03, DG04, DG05, DG06, DG07, DG08, DG09)
-
-     DG10 = PRM_A*R + PRM_B/R
-     DG14 = 0._DP
-  
-     CALL COMPUTE_NON_LINEAR_TERMS(&
-          A, Z, R, OPA, OPZ, OPR, DG10, DG14, DG14 , DG11, DG12, DG13,&
+          A, Z, R, OPA, OPZ, OPR, UA, UZ, UR, NLA, NLZ, NLR,&
           DG01, DG02, DG03, DG04, DG05, DG06, DG07, DG08, DG09)
 
      CALL OPA%D1(UA,SFI)
@@ -446,9 +581,9 @@ program tcheby_1d
      CALL OPA%D1(UR,SFI)
      DG02 = NU*(+2._DP/R**2)*SFI
 
-     NLR = NLR - DG01 - DG13
-     NLA = NLA - DG02 - DG11
-     NLZ = NLZ - DG12
+     NLR = NLR - DG01 
+     NLA = NLA - DG02 
+     NLZ = NLZ 
      
      SA = SA - 2._DP*NLA + NLAM1 
      SZ = SZ - 2._DP*NLZ + NLZM1 
@@ -502,39 +637,41 @@ program tcheby_1d
      endtime   = MPI_Wtime();
      endtime =  endtime-starttime
      CALL MPI_ALLREDUCE(MPI_IN_PLACE,endtime,1,MPI_REAL8,MPI_MAX,MPI_COMM_WORLD,IERR)
+
+     DG01=0._DP
+     DG02=0._DP
+     DG03=0._DP
+     is = get_is_b([0,0,0])
+     ie = get_ie_b([0,0,0])
+     FORALL(I=IS(1):IE(1),J=IS(2):IE(2),K=IS(3):IE(3))
+        DG01(I,J,K) = ABS( UA(I,J,K) - udf_ua(TC,A(I,J,K),Z(I,J,K),R(I,J,K)) )
+        DG02(I,J,K) = ABS( UZ(I,J,K) - udf_uz(TC,A(I,J,K),Z(I,J,K),R(I,J,K)) )
+        DG03(I,J,K) = ABS( UR(I,J,K) - udf_ur(TC,A(I,J,K),Z(I,J,K),R(I,J,K)) )
+     END FORALL
      
-     !Calcul de J(u) = int_domaine <u,u> + <t,t>
-     DG04 = UA*UA*R
-     DG05 = UZ*UZ*R
-     DG06 = UR*UR*R
+     ERR_MMS(1) = MAXVAL(DG01)
+     ERR_MMS(2) = MAXVAL(DG02)
+     ERR_MMS(3) = MAXVAL(DG03)
+     CALL MPI_ALLREDUCE(MPI_IN_PLACE,ERR_MMS,3,MPI_REAL8,MPI_MAX,MPI_COMM_WORLD,IERR)
 
+     CALL GRAD( A,Z,R, &
+          OPA, OPZ, OPR, PRES, DG01,DG02, DG03)
 
-   
-     CALL integrate_spec(quad,DG04,J_U,PH,NA,NZ,NR,xmax,xmin)
-     CALL integrate_spec(quad,DG05,integ,PH,NA,NZ,NR,xmax,xmin)
-     J_U = integ + J_U
-     CALL integrate_spec(quad,DG06,integ,PH,NA,NZ,NR,xmax,xmin)
-     J_U = integ + J_U
+     is = get_is_b([0,0,0])
+     ie = get_ie_b([0,0,0])
+     FORALL(I=IS(1):IE(1),J=IS(2):IE(2),K=IS(3):IE(3))
+        DG04(I,J,K) = ABS( DG01(I,J,K) - udf_dpda(TC,A(I,J,K),Z(I,J,K),R(I,J,K)))
+        DG05(I,J,K) = ABS( DG02(I,J,K) - udf_dpdz(TC,A(I,J,K),Z(I,J,K),R(I,J,K)))
+        DG06(I,J,K) = ABS( DG03(I,J,K) - udf_dpdr(TC,A(I,J,K),Z(I,J,K),R(I,J,K)))
+     END FORALL
+
 
      
      call GetCFL(msh(1),msh(2),msh(3), UA, UZ, UR, dt, cfl)
-     if (rank==0) print'(i9,11(1x,e15.8))',it_time,tc,dt,cfl,DIV_MAX,endtime,J_U*0.5
-
-     if (do_adj .AND. MOD(IT_TIME,2)==0) then
-        if (memoire) then
-           SAVE_UA(it_time/2,:,:,:) = UA(:,:,:)
-           SAVE_UZ(it_time/2,:,:,:) = UZ(:,:,:)
-           SAVE_UR(it_time/2,:,:,:) = UR(:,:,:)
-        else
-           write(num,'(I6.6)')it_time
-           filename = trim(base_save)//num//'.h5'
-           call save_hdf5(trim(FILENAME),MSH,UA,UZ,UR)
-        end if
+     if (rank==0) then
+        print'(i9,11(1x,e15.8))',it_time,tc,dt,cfl,DIV_MAX,endtime,err_mms,MAX(MAXVAL(ABS(DG04)),MAXVAL(ABS(DG05)),MAXVAL(ABS(DG06)) )
+        write(30,'(e15.8,E15.8)')tc,maxval(err_mms)
      end if
-
-     if (nrank==0) write(42,*)dt,J_U*0.5_DP
-
-
      if (cfl .GT. 10.) then
         if (rank == 0) print'("CFL TOO BIG.")'
         call MPI_FINALIZE(ierr)
@@ -545,254 +682,11 @@ program tcheby_1d
      
   end DO
 
-  CALL DUMP_HDF5_BASIC(file_dump,'WRITE',TC,DT,msh,UA,UZ,UR,Pres,DG01,dg09)
-  
-  UA_T = UA
-  UZ_T = UZ
-  UR_T = UR
-
-  if (do_adj) then
-
-     if (rank == 0) then
-        write(6,'("--------------------------------------")')
-        write(6,'("          Adjoint looping")')
-        write(6,'("--------------------------------------")')
-     end if
-
-     NU_MOMENTUM = nu*[1,1,1]!*0.5   ! changment de signe pour le problème adjoint
-     NU_POISSON  = 1.
-     dt = - dt                      ! DT < 0 pour remonter vers U0_tilde
-
-
-     CALL EQN_UA_AD%SET_PARAMS( NU=NU_MOMENTUM , SIGMA=0D0 , AXIS=1 )
-     CALL EQN_UA_AD%SET_BCS( AXIS=3 , BCS_MINUS=DIRICHL , BCS_PLUS=DIRICHL )
-     CALL EQN_UA_AD%INITIALISE_SVV( MSH, OPA, OPZ, OPR, ALPHA, BETA, PH )
-     CALL EQN_UA_AD%SET_BVS( MESH = MSH , AXIS=3 , UDF_MINUS=UDF_NULL , UDF_PLUS=UDF_NULL )
-     
-     CALL EQN_UZ_AD%SET_PARAMS( NU=NU_MOMENTUM , SIGMA=0D0 , AXIS=2 )
-     CALL EQN_UZ_AD%SET_BCS( AXIS=3 , BCS_MINUS=DIRICHL , BCS_PLUS=DIRICHL )
-     CALL EQN_UZ_AD%INITIALISE_SVV(MSH,OPA,OPZ,OPR,ALPHA,BETA,PH)
-     CALL EQN_UZ_AD%SET_BVS( MESH = MSH , AXIS=3 , UDF_MINUS=UDF_NULL , UDF_PLUS=UDF_NULL )
-  
-     CALL EQN_UR_AD%SET_PARAMS( NU=NU_MOMENTUM , SIGMA=0D0 , AXIS=3)
-     CALL EQN_UR_AD%SET_BCS( AXIS=3 , BCS_MINUS=DIRICHL , BCS_PLUS=DIRICHL )
-     CALL EQN_UR_AD%INITIALISE_SVV(MSH,OPA,OPZ,OPR,ALPHA,BETA,PH)
-     CALL EQN_UR_AD%SET_BVS( MESH = MSH , AXIS=3 , UDF_MINUS=UDF_NULL , UDF_PLUS=UDF_NULL )
-
-     CALL EQN_FI_AD%SET_PARAMS( NU=NU_POISSON , SIGMA=0D0 , AXIS=0)
-     CALL EQN_FI_AD%SET_BCS( AXIS=3 , BCS_MINUS=NEUMANN , BCS_PLUS=NEUMANN )
-     CALL EQN_FI_AD%INITIALISE_SVV(MSH,OPA,OPZ,OPR,ALPHA,BETA,PH)
-     CALL EQN_FI_AD%SET_BVS( MESH = MSH , AXIS=3 , UDF_MINUS=UDF_NULL , UDF_PLUS=UDF_NULL )
-
-  
-     !Restart
-     
-     !  TC = 0._DP
-
-     UA = 0._DP
-     UZ = 0._DP
-     UR = 0._DP
-
-     UAM1 = UA
-     UZM1 = UZ
-     URM1 = UR
-
-     NLAM1 = 0._DP
-     NLZM1 = 0._DP
-     NLRM1 = 0._DP
-     
-     PRES = 0._DP
-     if (memoire) then
-        DG04(:,:,:) = SAVE_UA(nb_iter/2,:,:,:)
-        DG05(:,:,:) = SAVE_UZ(nb_iter/2,:,:,:)
-        DG06(:,:,:) = SAVE_UR(nb_iter/2,:,:,:)
-     else
-        write(num,'(I6.6)')nb_iter
-        filename = trim(base_save)//num//'.h5'
-        CALL IMPORT_HDF5(FILENAME,msh,DG04,DG05,DG06)
-     end if
-
-     UAM1=UA
-     UZM1=UZ
-     URM1=UR
-     
-     CALL dealiazing(ua,uz,ur)
-     CALL dealiazing(DG04,DG05,DG06)
-     
-     DG10 = DG04 + PRM_A*R + PRM_B/R
-     
-     CALL COMPUTE_ADJOINT_NON_LINEAR_TERMS_CYL(&
-          A, Z, R, OPA, OPZ, OPR, DG10, DG05, DG06, UA, UZ, UR, NLAM1, NLZM1, NLRM1,&
-          DG01, DG02, DG03, DG07, DG08, DG09)
-
-     DG10 = PRM_A*R + PRM_B/R
-     DG14 = 0._DP
-     
-     CALL COMPUTE_ADJOINT_NON_LINEAR_TERMS_CYL(&
-          A, Z, R, OPA, OPZ, OPR, DG10, DG14, DG14, UA, UZ, UR, DG11, DG12, DG13,&
-          DG01, DG02, DG03, DG07, DG08, DG09)
-
-     NLAM1 = NLAM1 - DG11
-     NLZM1 = NLZM1 - DG12
-     NLRM1 = NLRM1 - DG13
-     
-
-     DO IT_time=1,nb_iter
-        
-        tc = tc + dt
-        snap_dt = snap_dt + dt
-        
-        starttime = MPI_Wtime();
-        
-        ! Récuperation de U(t),V(t) et W(t)
-        if (memoire) then
-           CALL INTERPOLATION(2,SAVE_UA(FLOOR((nb_iter-it_time)/2._DP)+1,:,:,:), SAVE_UA(CEILING((nb_iter-it_time)/2._DP)+1,:,:,:), MOD(it_time+1,2), DG04)
-           CALL INTERPOLATION(2,SAVE_UZ(FLOOR((nb_iter-it_time)/2._DP)+1,:,:,:), SAVE_UZ(CEILING((nb_iter-it_time)/2._DP)+1,:,:,:), MOD(it_time+1,2), DG05)
-           CALL INTERPOLATION(2,SAVE_UR(FLOOR((nb_iter-it_time)/2._DP)+1,:,:,:), SAVE_UR(CEILING((nb_iter-it_time)/2._DP)+1,:,:,:), MOD(it_time+1,2), DG06)
-        end if
-        
-        
-        CALL GRAD(A,Z,R, &
-             OPA, OPZ, OPR, PRES, DG01,DG02, DG03)
-        
-        SA = (2._DP*UA-0.5_DP*UAM1)/DT - DG04 - DG01
-        SZ = (2._DP*UZ-0.5_DP*UZM1)/DT - DG05 - DG02
-        SR = (2._DP*UR-0.5_DP*URM1)/DT - DG06 - DG03
-
-        UAM1=UA
-        UZM1=UZ
-        URM1=UR
-        
-        CALL dealiazing(ua,uz,ur)
-        CALL dealiazing(DG04,DG05,DG06)
-        
-        DG10 = DG04 + PRM_A*R + PRM_B/R
-        
-        CALL COMPUTE_ADJOINT_NON_LINEAR_TERMS_CYL(&
-             A, Z, R, OPA, OPZ, OPR, DG10, DG05, DG06, UA, UZ, UR , NLA, NLZ, NLR,&
-             DG01, DG02, DG03, DG07, DG08, DG09)
-
-        DG10 = PRM_A*R + PRM_B/R
-        DG14 = 0._DP
-        
-        CALL COMPUTE_ADJOINT_NON_LINEAR_TERMS_CYL(&
-             A, Z, R, OPA, OPZ, OPR, DG10, DG14, DG14, UA, UZ, UR , DG11, DG12, DG13,&
-             DG01, DG02, DG03, DG07, DG08, DG09)
-
-
-        
- !       DG10 = PRM_A*R + PRM_B/R
-     
- !       NLA = NLA + 2._DP*DG10*UA/R
-    
-        CALL OPA%D1(UA,SFI)
-        DG01 = -NU*(-2._DP/R**2)*SFI
-        CALL OPA%D1(UR,SFI)
-        DG02 = -NU*(+2._DP/R**2)*SFI
-     
-        NLR = NLR - DG01 - DG13
-        NLA = NLA - DG02 - DG11
-        NLZ = NLZ - DG12
-        
-        SA = SA - 2._DP*NLA + NLAM1 
-        SZ = SZ - 2._DP*NLZ + NLZM1 
-        SR = SR - 2._DP*NLR + NLRM1
-     
-        NLAM1 = NLA
-        NLZM1 = NLZ
-        NLRM1 = NLR
-                       
-        SIGMA = 1.5_DP/DT
-        
-        CALL EQN_UA_AD%SOLVE(UA, SA, SIGMA ,PH)
-        CALL EQN_UZ_AD%SOLVE(UZ, SZ, SIGMA ,PH)
-        CALL EQN_UR_AD%SOLVE(UR, SR, SIGMA ,PH)
-        
-        
-        call DIV( A, Z, R, OPA, OPZ, OPR, UA, UZ, UR, SFI, dg01, dg02 , dg03 )
-        SFI = SFI*1.5_DP/DT
-        
-        call EQN_FI_AD%SOLVE(FI,SFI,0._DP,PH)
-        
-        CALL GRAD(A,Z,R,OPA, OPZ, OPR, FI, DG01, DG02, DG03)
-        
-        PRES = PRES + FI
-        
-        
-        is = get_is_b([0,0,0])
-        ie = get_ie_b([0,0,0])
-        FORALL(I=IS(1):IE(1),J=IS(2):IE(2),K=IS(3):IE(3))
-           UA(I,J,K) = UA(I,J,K) - DG01(I,J,K) * 2._DP*DT/3._DP 
-        END FORALL
-        is = get_is_b([0,0,0])
-        ie = get_ie_b([0,0,0])
-        FORALL(I=IS(1):IE(1),J=IS(2):IE(2),K=IS(3):IE(3))
-           UZ(I,J,K) = UZ(I,J,K) - DG02(I,J,K) * 2._DP*DT/3._DP 
-        END FORALL
-        is = get_is_b([0,0,0])
-        ie = get_ie_b([0,0,0])
-        FORALL(I=IS(1):IE(1),J=IS(2):IE(2),K=IS(3):IE(3))
-           UR(I,J,K) = UR(I,J,K) - DG03(I,J,K) * 2._DP*DT/3._DP 
-        END FORALL
-     
-     
-        ! check divergence 
-        call DIV( A,Z,R,OPA, OPZ, OPR, UA, UZ, UR, DG09, dg01, dg02 , dg03 )
-        is = get_is()
-        ie = get_ie()
-        DIV_MAX = MAXVAL(ABS(DG09(IS(1):IE(1),IS(2):IE(2),IS(3):IE(3))))     
-        CALL MPI_ALLREDUCE(MPI_IN_PLACE,DIV_MAX,1,MPI_REAL8,MPI_MAX,MPI_COMM_WORLD,IERR)
-     
-        endtime   = MPI_Wtime();
-        endtime =  endtime-starttime
-        CALL MPI_ALLREDUCE(MPI_IN_PLACE,endtime,1,MPI_REAL8,MPI_MAX,MPI_COMM_WORLD,IERR)
-        
-
-        call GetCFL(msh(1),msh(2),msh(3), UA, UZ, UR, dt, cfl)
-        if (rank==0) print'(i9,10(1x,e15.8))',it_time,tc,dt,cfl,DIV_MAX,endtime
-
-        if (cfl .GT. 10.) exit
-
-     
-     end DO
-
-     !projection du gradient pour divegence nulle.
-     call DIV( A, Z, R, OPA, OPZ, OPR, UA, UZ, UR, SFI, dg01, dg02 , dg03 )
-     
-     call EQN_FI_AD%SOLVE(FI,SFI,0._DP,PH)
-     
-     CALL GRAD(A,Z,R,OPA, OPZ, OPR, FI, DG01, DG02, DG03)
-
-     UA = UA - DG01
-     UZ = UZ - DG02
-     UR = UR - DG03
-
-     call DIV( A,Z,R,OPA, OPZ, OPR, UA, UZ, UR, DG09, dg01, dg02 , dg03 )
-     is = get_is()
-     ie = get_ie()
-     DIV_MAX = MAXVAL(ABS(DG09(IS(1):IE(1),IS(2):IE(2),IS(3):IE(3))))     
-     CALL MPI_ALLREDUCE(MPI_IN_PLACE,DIV_MAX,1,MPI_REAL8,MPI_MAX,MPI_COMM_WORLD,IERR)
-     if (nrank==0) print*,"Div Grad J = ",div_max 
-
-     !Ecriture du gradient
-     DG01 = UA
-     DG02 = UZ
-     DG03 = UR
-     
-     FILENAME = TRIM(root_dir)//'grad.h5'
-!     call save_hdf5(trim(FILENAME),MSH,UA,UZ,UR)
-     call save_hdf5(trim(FILENAME),MSH,DG01,DG02,DG03)
-     
-     CALL MPI_BARRIER(MPI_COMM_WORLD,IERR)
-
-  END if
-
   CALL MPI_FINALIZE(ierr)
-
   STOP
 
-
   
+
   
 contains
 
@@ -958,6 +852,8 @@ contains
     call alloc_y(DGA_Y , OPT_GLOBAL=.TRUE.) ; DGA_Y = 0._DP
     call alloc_y(DGZ_Y , OPT_GLOBAL=.TRUE.) ; DGZ_Y = 0._DP
     call alloc_y(DGR_Y , OPT_GLOBAL=.TRUE.) ; DGR_Y = 0._DP
+
+    call alloc_z(DGA_Z , OPT_GLOBAL=.TRUE.) ; DGA_Z = 0._DP
    
     call alloc_x(DG01 , OPT_GLOBAL=.TRUE.) ; DG01 = 0
     call alloc_x(DG02 , OPT_GLOBAL=.TRUE.) ; DG02 = 0
@@ -977,7 +873,23 @@ contains
     call alloc_x(UA_T   , OPT_GLOBAL=.TRUE.) ; UA_T = 0 
     call alloc_x(UZ_T   , OPT_GLOBAL=.TRUE.) ; UZ_T = 0
     call alloc_x(UR_T   , OPT_GLOBAL=.TRUE.) ; UR_T = 0
+
+    call alloc_x(UA_0   , OPT_GLOBAL=.TRUE.) ; UA_0 = 0 
+    call alloc_x(UZ_0   , OPT_GLOBAL=.TRUE.) ; UZ_0 = 0
+    call alloc_x(UR_0   , OPT_GLOBAL=.TRUE.) ; UR_0 = 0
     
+    call alloc_x(DUA_0   , OPT_GLOBAL=.TRUE.) ; DUA_0 = 0 
+    call alloc_x(DUZ_0   , OPT_GLOBAL=.TRUE.) ; DUZ_0 = 0
+    call alloc_x(DUR_0   , OPT_GLOBAL=.TRUE.) ; DUR_0 = 0
+    
+    call alloc_x(DJ_UA_ADJ   , OPT_GLOBAL=.TRUE.) ; DJ_UA_ADJ = 0 
+    call alloc_x(DJ_UZ_ADJ   , OPT_GLOBAL=.TRUE.) ; DJ_UZ_ADJ = 0
+    call alloc_x(DJ_UR_ADJ   , OPT_GLOBAL=.TRUE.) ; DJ_UR_ADJ = 0
+    
+    call alloc_x(NOISE_UA   , OPT_GLOBAL=.TRUE.) ; NOISE_UA = 0 
+    call alloc_x(NOISE_UZ   , OPT_GLOBAL=.TRUE.) ; NOISE_UZ = 0
+    call alloc_x(NOISE_UR   , OPT_GLOBAL=.TRUE.) ; NOISE_UR = 0
+
     call alloc_x(PRES , OPT_GLOBAL=.TRUE.) ; PRES = 0
     call alloc_x(FI   , OPT_GLOBAL=.TRUE.) ; FI = 0
     call alloc_x(SFI  , OPT_GLOBAL=.TRUE.) ; SFI = 0
@@ -993,7 +905,7 @@ contains
     call alloc_x(UR   , OPT_GLOBAL=.TRUE.) ; UR = 0
     call alloc_x(SR  , OPT_GLOBAL=.TRUE.) ; SR = 0
     call alloc_x(NLR , OPT_GLOBAL=.TRUE.) ; NLR = 0
-  
+    
     call alloc_x(A  , OPT_GLOBAL=.TRUE.) ; A = 0
     call alloc_x(Z  , OPT_GLOBAL=.TRUE.) ; Z = 0
     call alloc_x(R  , OPT_GLOBAL=.TRUE.) ; R = 0
@@ -1006,24 +918,64 @@ contains
     call alloc_x(NLZM1  , OPT_GLOBAL=.TRUE.) ; NLZM1 = 0._DP
     call alloc_x(NLRM1  , OPT_GLOBAL=.TRUE.) ; NLRM1 = 0._DP
 
-    ALLOCATE(A_tot(1:NA+1,1:NZ+1,1:NR+1))
-    ALLOCATE(Z_tot(1:NA+1,1:NZ+1,1:NR+1))
-    ALLOCATE(R_tot(1:NA+1,1:NZ+1,1:NR+1))
-
-
+    ALLOCATE(VOL_AZ(PH%ZST(1):PH%ZEN(1),PH%ZST(2):PH%ZEN(2)))
     
     FORALL(I=ph%XST(1):ph%XEN(1),J=ph%XST(2):ph%XEN(2),K=ph%XST(3):ph%XEN(3))
        A(I,J,K) = MSH(1)%X(I)
        Z(I,J,K) = MSH(2)%X(J)
-       R(I,J,K) = MSH(3)%X(K)
+       R(I,J,K) = MSH(3)%X(K)      
     END FORALL
 
+    ALLOCATE(A_tot(1:NA+1,1:NZ+1,1:NR+1))
+    ALLOCATE(Z_tot(1:NA+1,1:NZ+1,1:NR+1))
+    ALLOCATE(R_tot(1:NA+1,1:NZ+1,1:NR+1))
+    
     FORALL(I=1:NA+1,J=1:NZ+1,K=1:NR+1)
        A_tot(i,j,k) = MSH(1)%X(I)
        Z_tot(i,j,k) = MSH(2)%X(J)
        R_tot(i,j,k) = MSH(3)%X(K)
     END FORALL
+    
+    IS = GET_IS()
+    IE = GET_IE()
+    
+    NOISE_UA = 0._DP
+    NOISE_UZ = 0._DP
+    NOISE_UR = 0._DP
+    
+    CALL RANDOM_SEED()
+    CALL Random_Number(NOISE_UA(IS(1):IE(1),IS(2):IE(2),IS(3):IE(3)))
+    CALL Random_Number(NOISE_UZ(IS(1):IE(1),IS(2):IE(2),IS(3):IE(3)))
+    CALL Random_Number(NOISE_UR(IS(1):IE(1),IS(2):IE(2),IS(3):IE(3)))
+    
+    NOISE = 1E-1
+    
+    UA = (2._dp*NOISE_UA - 1._dp)*NOISE
+    UZ = (2._dp*NOISE_UZ - 1._dp)*NOISE
+    UR = (2._dp*NOISE_UR - 1._dp)*NOISE
 
+    CALL IMPORT_HDF5_INIT("1Z_RE_1000_HR/cond_init/init_3.h5",UA,UZ,UR)
+
+     DG04 = UA*UA*R
+     DG05 = UZ*UZ*R
+     DG06 = UR*UR*R
+
+     !call integrate_volume(DG04,A_tot,Z_tot,R_tot,vol)
+     !UA_0 = UA / VOL * 1E-4
+     !call integrate_volume(DG05,A_tot,Z_tot,R_tot,vol)
+     !UZ_0 = UZ / VOL * 1E-4
+     !call integrate_volume(DG06,A_tot,Z_tot,R_tot,vol)
+     !UR_0 = UR / VOL * 1E-4
+
+
+
+    ! CALL normalize(quad,UA,UA_0,PH,N)
+   ! CALL normalize(quad,UZ,UZ_0,PH,N)
+   ! CALL normalize(quad,UR,UR_0,PH,N)
+
+    UA_0 = UA
+    UZ_0 = UZ
+    UR_0 = UR
     
   end subroutine preproc
 
@@ -1183,21 +1135,5 @@ contains
     
   end subroutine dealiazing
 
-  subroutine NORMALIZATION(UA,UZ,UR,E0)
-    REAL(DP),ALLOCATABLE,DIMENSION(:,:,:) :: UA,UZ,UR
-    REAL(DP) :: E0, NRJ, vol
-
-    DG01 = UA * UA * R
-    CALL integrate_spec(quad,DG01,NRJ,PH,NA,NZ,NR,xmax,xmin)
-    DG01 = UZ * UZ * R
-    CALL integrate_spec(quad,DG01,VOL,PH,NA,NZ,NR,xmax,xmin)
-    NRJ = NRJ + VOL
-    DG01 = UR * UR * R
-    CALL integrate_spec(quad,DG01,VOL,PH,NA,NZ,NR,xmax,xmin)
-    NRJ = NRJ + VOL  
-    UA = E0 * UA / NRJ
-    UZ = E0 * UZ / NRJ
-    UR = E0 * UR / NRJ
-  end subroutine NORMALIZATION
   
 end program tcheby_1d

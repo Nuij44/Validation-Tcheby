@@ -507,7 +507,7 @@ program tcheby_1d
      SR = (2._DP*UR-0.5_DP*URM1)/DT - DG03 - 2._DP*DG06
      
      CALL COMPUTE_ADJOINT_NON_LINEAR_SHEAR_TERMS_CYL(&
-          A, Z, R, OPA, OPZ, OPR, DG04, DG05, DG06, UA, UZ, UR,prm_a,prm_b,NLAM1, NLZM1, NLRM1,&
+          A, Z, R, OPA, OPZ, OPR, DG04, DG05, DG06, UA, UZ, UR,prm_a,prm_b,NLA, NLZ, NLR,&
           DG01, DG02, DG03, DG07, DG08, DG09, DG10,DG11,DG12,DG13,DG14)
      
      
@@ -616,13 +616,13 @@ program tcheby_1d
   CALL Random_Number(NOISE_UZ(IS(1):IE(1),IS(2):IE(2),IS(3):IE(3)))
   CALL Random_Number(NOISE_UR(IS(1):IE(1),IS(2):IE(2),IS(3):IE(3)))
    
-  NOISE = 1e-4
+  NOISE = 0.
   
   NOISE_UA = (2._dp*NOISE_UA - 1._dp)*NOISE
   NOISE_UZ = (2._dp*NOISE_UZ - 1._dp)*NOISE
   NOISE_UR = (2._dp*NOISE_UR - 1._dp)*NOISE
 
-  CALL IMPORT_HDF5_INIT("Data/V2_RE_3000_1Z/cond_init/init_27.h5",DUA_0,DUZ_0,DUR_0)
+  CALL IMPORT_HDF5_INIT("init_27.h5",DUA_0,DUZ_0,DUR_0)
 
   DUA_0 = NOISE_UA + DUA_0
   DUZ_0 = NOISE_UZ + DUA_0
@@ -632,9 +632,9 @@ program tcheby_1d
 !  DG02 = EPS*DUZ_0
 !  DG03 = EPS*DUR_0
 
-  DG04 = DUA_0*R!DUA_0*R
-  DG05 = DUZ_0*R!DUZ_0*R
-  DG06 = DUR_0*R!DUR_0*R
+  DG04 = DUA_0*R*DUA_0
+  DG05 = DUZ_0*R*DUZ_0
+  DG06 = DUR_0*R*DUR_0
 
   
   CALL integrate_spec(quad,DG04,norme_U0,PH,NA,NZ,NR,xmax,xmin)
@@ -643,7 +643,7 @@ program tcheby_1d
   CALL integrate_spec(quad,DG06,vol,PH,NA,NZ,NR,xmax,xmin)
   norme_U0 = VOL + norme_U0
   norme_U0 = abs(norme_U0)
-  if (nrank == 0 ) print*,"norme U0 :",norme_U0
+  print*,"norme U0 :",norme_U0
 
   
 !  DG01 = UA_0!NOISE_UA
@@ -1094,7 +1094,7 @@ contains
     UZ = (2._dp*NOISE_UZ - 1._dp)*NOISE
     UR = (2._dp*NOISE_UR - 1._dp)*NOISE
 
-    CALL IMPORT_HDF5_INIT("Data/V2_RE_3000_1Z/cond_init/init_27.h5",UA,UZ,UR)
+    CALL IMPORT_HDF5_INIT("init_27.h5",UA,UZ,UR)
 
     if (nrank == 0)print*,'Data imported'
     
