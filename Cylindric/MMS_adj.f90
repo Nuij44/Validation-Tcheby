@@ -223,18 +223,18 @@ program tcheby_1d
   NU_POISSON  = 1.
   dt = - dt                      ! DT < 0 pour remonter vers U0_tilde
   TC = tmax
-
-  CALL EQN_UA_AD%SET_PARAMS( NU=NU_MOMENTUM , SIGMA=0D0 , AXIS=1 )
+  
+  CALL EQN_UA_AD%SET_PARAMS( NU=NU_MOMENTUM , SIGMA=3._DP/(2._DP*DT) , AXIS=1 )
   CALL EQN_UA_AD%SET_BCS( AXIS=3 , BCS_MINUS=DIRICHL , BCS_PLUS=DIRICHL )
   CALL EQN_UA_AD%INITIALISE( MSH, OPA, OPZ, OPR,PH )
   CALL EQN_UA_AD%SET_BVS( MESH = MSH , AXIS=3 , UDF_MINUS=UDF_NULL , UDF_PLUS=UDF_NULL )
   
-  CALL EQN_UZ_AD%SET_PARAMS( NU=NU_MOMENTUM , SIGMA=0D0 , AXIS=2 )
+  CALL EQN_UZ_AD%SET_PARAMS( NU=NU_MOMENTUM , SIGMA=3._DP/(2._DP*DT) , AXIS=2 )
   CALL EQN_UZ_AD%SET_BCS( AXIS=3 , BCS_MINUS=DIRICHL , BCS_PLUS=DIRICHL )
   CALL EQN_UZ_AD%INITIALISE(MSH,OPA,OPZ,OPR,PH)
   CALL EQN_UZ_AD%SET_BVS( MESH = MSH , AXIS=3 , UDF_MINUS=UDF_NULL , UDF_PLUS=UDF_NULL )
   
-  CALL EQN_UR_AD%SET_PARAMS( NU=NU_MOMENTUM , SIGMA=0D0 , AXIS=3 )
+  CALL EQN_UR_AD%SET_PARAMS( NU=NU_MOMENTUM , SIGMA=3._DP/(2._DP*DT) , AXIS=3 )
   CALL EQN_UR_AD%SET_BCS( AXIS=3 , BCS_MINUS=DIRICHL , BCS_PLUS=DIRICHL )
   CALL EQN_UR_AD%INITIALISE(MSH,OPA,OPZ,OPR,PH)
   CALL EQN_UR_AD%SET_BVS( MESH = MSH , AXIS=3 , UDF_MINUS=UDF_NULL , UDF_PLUS=UDF_NULL )
@@ -309,12 +309,21 @@ program tcheby_1d
 !  DG05 = 0._DP
 !  DG06 = 0._DP
   
-!  CALL COMPUTE_ADJOINT_NON_LINEAR_TERMS_CYL(&
-!       A,Z,R,OPA,OPZ,OPR, DG04, DG05, DG06, UA, UZ, UR,NLAM1,NLZM1,NLRM1,&
-!       DG01, DG02, DG03, DG07, DG08, DG09)
+  CALL COMPUTE_ADJOINT_NON_LINEAR_TERMS_CYL(&
+       A,Z,R,OPA,OPZ,OPR, DG04, DG05, DG06, UA, UZ, UR,NLAM1,NLZM1,NLRM1,&
+       DG01, DG02, DG03, DG07, DG08, DG09)
+  DG07 = ABS(NLA - NLAM1)
+  DG08 = ABS(NLZ - NLZM1)
+  DG09 = ABS(NLR - NLRM1)
+
+  ERR_MMS(1) = MAXVAL(DG07)
+  ERR_MMS(2) = MAXVAL(DG08)
+  ERR_MMS(3) = MAXVAL(DG09)
+  CALL MPI_ALLREDUCE(MPI_IN_PLACE,ERR_MMS,3,MPI_REAL8,MPI_MAX,MPI_COMM_WORLD,IERR)
+
+  if (nrank == 0) print*,"ERR NL ROUTINE:",err_mms
 
 
-  if (nrank == 0) print*,"maxval:",maxval(DG04),maxval(DG05),maxval(DG06)  
   CALL cross(opr, opa, opz, r,&
        ur, ua, uz, &
        DG06, DG04, DG05, &
@@ -348,25 +357,39 @@ program tcheby_1d
   ERR_MMS(3) = MAXVAL(DG09)
   CALL MPI_ALLREDUCE(MPI_IN_PLACE,ERR_MMS,3,MPI_REAL8,MPI_MAX,MPI_COMM_WORLD,IERR)
 
-  if (nrank == 0) print*,"ERR NL:",err_mms
+  if (nrank == 0) print*,"ERR NL OP:",err_mms
+
   NLAM1 = 0._DP
   NLZM1 = 0._DP
   NLRM1 = 0._DP
-  print*,nu
+
   FORALL(I=IS(1):IE(1),J=IS(2):IE(2),K=IS(3):IE(3))
      UA(I,J,K) = udf_ua_adj(TC,A(I,J,K),Z(I,J,K),R(I,J,K))
      UZ(I,J,K) = udf_uz_adj(TC,A(I,J,K),Z(I,J,K),R(I,J,K))
      UR(I,J,K) = udf_ur_adj(TC,A(I,J,K),Z(I,J,K),R(I,J,K))
 
-     UAM1(I,J,K) = udf_ua_adj(TC-DT,A(I,J,K),Z(I,J,K),R(I,J,K))
-     UZM1(I,J,K) = udf_uz_adj(TC-DT,A(I,J,K),Z(I,J,K),R(I,J,K))
-     URM1(I,J,K) = udf_ur_adj(TC-DT,A(I,J,K),Z(I,J,K),R(I,J,K))
+     DG04(I,J,K) = udf_ua(TC,A(I,J,K),Z(I,J,K),R(I,J,K))
+     DG05(I,J,K) = udf_uz(TC,A(I,J,K),Z(I,J,K),R(I,J,K))
+     DG06(I,J,K) = udf_ur(TC,A(I,J,K),Z(I,J,K),R(I,J,K))
+
   END FORALL
 
+  CALL COMPUTE_ADJOINT_NON_LINEAR_TERMS_CYL(&
+       A,Z,R,OPA,OPZ,OPR, DG04, DG05, DG06, UA, UZ, UR,NLAM1,NLZM1,NLRM1,&
+       DG01, DG02, DG03, DG07, DG08, DG09)
+  NLAM1 = 0._DP
+  NLZM1 = 0._DP
+  NLRM1 = 0._DP
+
+  
   CALL OPA%D1(UR,DG01)
   CALL OPA%D1(UA,DG02)
-  NLAM1 =  NU*2._DP*DG01/(R**2)
-  NLRM1 = - NU*2._DP*DG02/(R**2)
+  NLAM1 = NLAM1 + NU*2._DP*DG01/(R**2)
+  NLRM1 = NLRM1 - NU*2._DP*DG02/(R**2)
+
+  !UA = 0._DP
+  !UZ = 0._DP
+  !UR = 0._DP
   
   do it_time=1,nb_iter
 
@@ -376,22 +399,33 @@ program tcheby_1d
         SA(I,J,K) = udf_scm_ua_adj(TC,A(I,J,K),Z(I,J,K),R(I,J,K),NU)
         SZ(I,J,K) = udf_scm_uz_adj(TC,A(I,J,K),Z(I,J,K),R(I,J,K),NU)
         SR(I,J,K) = udf_scm_ur_adj(TC,A(I,J,K),Z(I,J,K),R(I,J,K),NU)
+        DG04(I,J,K) = udf_ua(TC,A(I,J,K),Z(I,J,K),R(I,J,K))
+        DG05(I,J,K) = udf_uz(TC,A(I,J,K),Z(I,J,K),R(I,J,K))
+        DG06(I,J,K) = udf_ur(TC,A(I,J,K),Z(I,J,K),R(I,J,K))
+
      END FORALL
 
+     CALL COMPUTE_ADJOINT_NON_LINEAR_TERMS_CYL(&
+          A,Z,R,OPA,OPZ,OPR, DG04, DG05, DG06, UA, UZ, UR,NLA,NLZ,NLR,&
+          DG01, DG02, DG03, DG07, DG08, DG09)
+     NLA = 0._DP
+     NLZ = 0._DP
+     NLR = 0._DP
+     
      CALL OPA%D1(UR,DG01)
-     NLA =  NU*2._DP*DG01/(R**2)
+     NLA =  NLA + NU*2._DP*DG01/(R**2)
 !     SA = SA - NLA !- NU*2._DP*DG01/(R**2)
      CALL OPA%D1(UA,DG02)
-     NLR = - NU*2._DP*DG02/(R**2)
+     NLR = NLR - NU*2._DP*DG02/(R**2)
 !     SR = SR - NLR !+ NU*2._DP*DG02/(R**2)
-     
+
      CALL GRAD( A,Z,R, &
           OPA, OPZ, OPR, PRES, DG01,DG02, DG03)
      
      
-     SA = SA + (2._DP*UA - 0.5_DP*UAM1)/DT - DG01 - 2._DP*NLA + NLAM1
-     SZ = SZ + (2._DP*UZ - 0.5_DP*UZM1)/DT - DG02 !2._DP*NLZ + NLZM1
-     SR = SR + (2._DP*UR - 0.5_DP*URM1)/DT - DG03 - 2._DP*NLR + NLRM1
+     SA = SA + (2._DP*UA - 0.5_DP*UAM1)/DT - DG01 - 2._DP*NLA + NLAM1 - 2._DP*DG04
+     SZ = SZ + (2._DP*UZ - 0.5_DP*UZM1)/DT - DG02 - 2._DP*NLZ + NLZM1 - 2._DP*DG05
+     SR = SR + (2._DP*UR - 0.5_DP*URM1)/DT - DG03 - 2._DP*NLR + NLRM1 - 2._DP*DG06
 
      NLAM1 = NLA
      NLZM1 = NLZ
@@ -409,7 +443,7 @@ program tcheby_1d
      
      
      call DIV( A, Z, R, OPA, OPZ, OPR, UA, UZ, UR, SFI, dg01, dg02 , dg03 )
-     SFI = SFI*1.5_DP/DT
+     SFI = SFI*3._DP/(2._DP*DT)
      
      call EQN_FI_AD%SOLVE(FI,SFI,0._DP,PH)
      

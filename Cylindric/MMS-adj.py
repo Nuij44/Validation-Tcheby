@@ -132,8 +132,8 @@ d = ro-ri
 
 
 # velocity field used by isa to check the accuracy in 3d
-ur = +1/(2*pi  )*((r-ri)*(r-ro))**3*cos(theta)*sin(2*pi*z)#*(1+sin(2*pi*t))
-ua = -1/(2*pi  )*((r-ri)*(r-ro))**3*sin(theta)*sin(2*pi*z)#*(1+sin(2*pi*t))
+ur = +1/(2*pi  )*((r-ri)*(r-ro))**3*cos(theta)*sin(2*z)#*(1+sin(3*pi*t))
+ua = -1/(2*pi  )*((r-ri)*(r-ro))**3*sin(theta)*sin(2*z)#*(1+sin(3*pi*t))
 div_h = (1/r) * diff(r * ur, r) + (1/r) * diff(ua, theta) 
 uz =  integrate(-div_h, z)
 p = 0.*r #* cos(theta) * cos(2.*pi*z)#   0.#( cos( pi*(r-ri)/d ) + cos(2*pi*z/H ) )*sin(theta)#*(1+sin(2*pi*t))
@@ -150,8 +150,8 @@ print("values of ur on the bounds:",(ur.subs({r:ri}),ur.subs({r:ro})))
 
 
 #Solution adjointe
-ur_adj = -1/(2*pi  )*((r-ri)*(r-ro))**2*cos(theta)*sin(4*z)*(1.0 +cos(2*pi*t))
-ua_adj = +1/(2*pi  )*((r-ri)*(r-ro))**2*sin(theta)*sin(4*z)*(1.0+cos(2*pi*t))
+ur_adj = -1/(2*pi  )*((r-ri)*(r-ro))**2*cos(2*theta)*sin(4*z)#*(1.0 +cos(2*pi*t))
+ua_adj = +1/(2*pi  )*((r-ri)*(r-ro))**2*sin(2*theta)*sin(4*z)#*(1.0+cos(2*pi*t))
 div_h = (1/r) * diff(r * ur_adj, r) + (1/r) * diff(ua_adj, theta) 
 uz_adj = integrate(-div_h, z)
 print('ur_adj=',simplify(ur_adj))
@@ -232,9 +232,9 @@ Lap_r_adj, Lap_a_adj, Lap_z_adj = compute_linear_momentum(ur_adj,ua_adj,uz_adj)
 
 NL_r_adj, NL_a_adj, NL_z_adj = compute_nonlinear_adj(ur,ua,uz,ur_adj,ua_adj,uz_adj)
 
-Fr_adj =  d_ur_adj_dt + nu*Lap_r_adj +       dpdr #+ 2*ur + NL_r_adj
-Fa_adj =  d_ua_adj_dt + nu*Lap_a_adj + (1/r)*dpda #+ 2*ua + NL_a_adj
-Fz_adj =  d_uz_adj_dt + nu*Lap_z_adj +       dpdz #+ 2*uz + NL_z_adj
+Fr_adj =  d_ur_adj_dt + nu*Lap_r_adj +       dpdr + 2*ur #+ NL_r_adj
+Fa_adj =  d_ua_adj_dt + nu*Lap_a_adj + (1/r)*dpda + 2*ua #+ NL_a_adj
+Fz_adj =  d_uz_adj_dt + nu*Lap_z_adj +       dpdz + 2*uz #+ NL_z_adj
 
 #Fa_adj = simplify(Fa_adj)
 #Fz_adj = simplify(Fz_adj)
