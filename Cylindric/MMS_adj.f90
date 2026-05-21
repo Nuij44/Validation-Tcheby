@@ -165,7 +165,7 @@ program tcheby_1d
   BETA = 5._DP
   
   xmin(1:3) = [0._DP,z_min,r_min]
-  xmax(1:3) = [2._DP*pi,z_max,r_max]
+  xmax(1:3) = [2._DP*pi,z_max*pi,r_max]
 
   eta = r_min/r_max
 
@@ -284,6 +284,9 @@ program tcheby_1d
 
 
   PRES = 0._DP
+  is = get_is_b([0,0,0])
+  ie = get_ie_b([0,0,0])
+
   FORALL(I=IS(1):IE(1),J=IS(2):IE(2),K=IS(3):IE(3))
      DG04(I,J,K) = udf_ua(TC,A(I,J,K),Z(I,J,K),R(I,J,K))
      DG05(I,J,K) = udf_uz(TC,A(I,J,K),Z(I,J,K),R(I,J,K))
@@ -349,16 +352,109 @@ program tcheby_1d
   NLAM1 = 0._DP
   NLZM1 = 0._DP
   NLRM1 = 0._DP
+  print*,nu
+  FORALL(I=IS(1):IE(1),J=IS(2):IE(2),K=IS(3):IE(3))
+     UA(I,J,K) = udf_ua_adj(TC,A(I,J,K),Z(I,J,K),R(I,J,K))
+     UZ(I,J,K) = udf_uz_adj(TC,A(I,J,K),Z(I,J,K),R(I,J,K))
+     UR(I,J,K) = udf_ur_adj(TC,A(I,J,K),Z(I,J,K),R(I,J,K))
+
+     UAM1(I,J,K) = udf_ua_adj(TC-DT,A(I,J,K),Z(I,J,K),R(I,J,K))
+     UZM1(I,J,K) = udf_uz_adj(TC-DT,A(I,J,K),Z(I,J,K),R(I,J,K))
+     URM1(I,J,K) = udf_ur_adj(TC-DT,A(I,J,K),Z(I,J,K),R(I,J,K))
+  END FORALL
+
+  CALL OPA%D1(UR,DG01)
+  CALL OPA%D1(UA,DG02)
+  NLAM1 =  NU*2._DP*DG01/(R**2)
+  NLRM1 = - NU*2._DP*DG02/(R**2)
+  
+  do it_time=1,nb_iter
+
+     TC = TC + DT
+     
+     FORALL(I=IS(1):IE(1),J=IS(2):IE(2),K=IS(3):IE(3))
+        SA(I,J,K) = udf_scm_ua_adj(TC,A(I,J,K),Z(I,J,K),R(I,J,K),NU)
+        SZ(I,J,K) = udf_scm_uz_adj(TC,A(I,J,K),Z(I,J,K),R(I,J,K),NU)
+        SR(I,J,K) = udf_scm_ur_adj(TC,A(I,J,K),Z(I,J,K),R(I,J,K),NU)
+     END FORALL
+
+     CALL OPA%D1(UR,DG01)
+     NLA =  NU*2._DP*DG01/(R**2)
+!     SA = SA - NLA !- NU*2._DP*DG01/(R**2)
+     CALL OPA%D1(UA,DG02)
+     NLR = - NU*2._DP*DG02/(R**2)
+!     SR = SR - NLR !+ NU*2._DP*DG02/(R**2)
+     
+     CALL GRAD( A,Z,R, &
+          OPA, OPZ, OPR, PRES, DG01,DG02, DG03)
+     
+     
+     SA = SA + (2._DP*UA - 0.5_DP*UAM1)/DT - DG01 - 2._DP*NLA + NLAM1
+     SZ = SZ + (2._DP*UZ - 0.5_DP*UZM1)/DT - DG02 !2._DP*NLZ + NLZM1
+     SR = SR + (2._DP*UR - 0.5_DP*URM1)/DT - DG03 - 2._DP*NLR + NLRM1
+
+     NLAM1 = NLA
+     NLZM1 = NLZ
+     NLRM1 = NLR
+     
+     UAM1 = UA
+     UZM1 = UZ
+     URM1 = UR
+     
+     SIGMA = 3._DP/(2._DP*DT)
+     
+     CALL EQN_UA_AD%SOLVE(UA, SA, SIGMA ,PH)
+     CALL EQN_UZ_AD%SOLVE(UZ, SZ, SIGMA ,PH)
+     CALL EQN_UR_AD%SOLVE(UR, SR, SIGMA ,PH)
+     
+     
+     call DIV( A, Z, R, OPA, OPZ, OPR, UA, UZ, UR, SFI, dg01, dg02 , dg03 )
+     SFI = SFI*1.5_DP/DT
+     
+     call EQN_FI_AD%SOLVE(FI,SFI,0._DP,PH)
+     
+     CALL GRAD(A, Z, R, OPA, OPZ, OPR, FI, DG01, DG02, DG03)
+     
+     PRES = PRES + FI
+  
+     UA = UA - DG01*2._DP*DT/3._DP
+     UZ = UZ - DG02*2._DP*DT/3._DP
+     UR = UR - DG03*2._DP*DT/3._DP
+     
+     FORALL(I=IS(1):IE(1),J=IS(2):IE(2),K=IS(3):IE(3))
+        DG01(I,J,K) = ABS( UA(I,J,K) - udf_ua_adj(TC,A(I,J,K),Z(I,J,K),R(I,J,K)) )
+        DG02(I,J,K) = ABS( UZ(I,J,K) - udf_uz_adj(TC,A(I,J,K),Z(I,J,K),R(I,J,K)) )
+        DG03(I,J,K) = ABS( UR(I,J,K) - udf_ur_adj(TC,A(I,J,K),Z(I,J,K),R(I,J,K)) )
+     END FORALL
+     
+     ERR_MMS(1) = MAXVAL(DG01)
+     ERR_MMS(2) = MAXVAL(DG02)
+     ERR_MMS(3) = MAXVAL(DG03)
+     CALL MPI_ALLREDUCE(MPI_IN_PLACE,ERR_MMS,3,MPI_REAL8,MPI_MAX,MPI_COMM_WORLD,IERR)
+
+     call DIV( A, Z ,R, OPA, OPZ, OPR, UA, UZ, UR, DG09, dg01, dg02 , dg03 )
+     DIV_MAX = MAXVAL(ABS(DG09(IS(1):IE(1),IS(2):IE(2),IS(3):IE(3))))
+     CALL MPI_ALLREDUCE(MPI_IN_PLACE,DIV_MAX,1,MPI_REAL8,MPI_MAX,MPI_COMM_WORLD,IERR)
+
+     call GetCFL(msh(1),msh(2),msh(3), UA, UZ, UR, dt, cfl)   
+     
+     if (rank==0) print'(i9,11(1x,e15.8))',it_time,tc,dt,cfl,DIV_MAX,err_mms
+
+  end do
+  
+  CALL MPI_FINALIZE(ierr)
+  stop
 
   FORALL(I=IS(1):IE(1),J=IS(2):IE(2),K=IS(3):IE(3))
      UA(I,J,K) = udf_ua_adj(TC,A(I,J,K),Z(I,J,K),R(I,J,K))
      UZ(I,J,K) = udf_uz_adj(TC,A(I,J,K),Z(I,J,K),R(I,J,K))
      UR(I,J,K) = udf_ur_adj(TC,A(I,J,K),Z(I,J,K),R(I,J,K))
 
-     SA(I,J,K) = udf_scm_ua_adj(TC+DT,A(I,J,K),Z(I,J,K),R(I,J,K),NU)
-     SZ(I,J,K) = udf_scm_uz_adj(TC+DT,A(I,J,K),Z(I,J,K),R(I,J,K),NU)
-     SR(I,J,K) = udf_scm_ur_adj(TC+DT,A(I,J,K),Z(I,J,K),R(I,J,K),NU)
+     SA(I,J,K) = udf_scm_ua_adj(TC,A(I,J,K),Z(I,J,K),R(I,J,K),NU)
+     SZ(I,J,K) = udf_scm_uz_adj(TC,A(I,J,K),Z(I,J,K),R(I,J,K),NU)
+     SR(I,J,K) = udf_scm_ur_adj(TC,A(I,J,K),Z(I,J,K),R(I,J,K),NU)
   END FORALL
+
   
   SA = SA + UA/DT
   SZ = SZ + UZ/DT
@@ -376,9 +472,9 @@ program tcheby_1d
   TC = TC + DT
 
   CALL OPA%D1(UA,SFI)
-  DG01 = -NU*(-2._DP/R**2)*SFI
+  DG01 = NU*(-2._DP/R**2)*SFI
   CALL OPA%D1(UR,SFI)
-  DG02 = -NU*(+2._DP/R**2)*SFI
+  DG02 = NU*(+2._DP/R**2)*SFI
 
   NLR = - DG01 
   NLA = - DG02 
@@ -412,17 +508,17 @@ program tcheby_1d
   is = get_is_b([0,0,0])
   ie = get_ie_b([0,0,0])
   FORALL(I=IS(1):IE(1),J=IS(2):IE(2),K=IS(3):IE(3))
-     UA(I,J,K) = UA(I,J,K) - DG01(I,J,K) * DT
+!     UA(I,J,K) = UA(I,J,K) - DG01(I,J,K) * DT
   END FORALL
   is = get_is_b([0,0,0])
   ie = get_ie_b([0,0,0])
   FORALL(I=IS(1):IE(1),J=IS(2):IE(2),K=IS(3):IE(3))
-     UZ(I,J,K) = UZ(I,J,K) - DG02(I,J,K) * DT 
+!     UZ(I,J,K) = UZ(I,J,K) - DG02(I,J,K) * DT 
   END FORALL
   is = get_is_b([0,0,0])
   ie = get_ie_b([0,0,0])
   FORALL(I=IS(1):IE(1),J=IS(2):IE(2),K=IS(3):IE(3))
-     UR(I,J,K) = UR(I,J,K) - DG03(I,J,K) * DT 
+!     UR(I,J,K) = UR(I,J,K) - DG03(I,J,K) * DT 
   END FORALL
 
   ! check divergence 
@@ -458,47 +554,46 @@ program tcheby_1d
 
   
   DO IT_time=2,nb_iter
-        
+     
      tc = tc + dt
      snap_dt = snap_dt + dt
      
      starttime = MPI_Wtime();
-     
-     ! Récuperation de U(t),V(t) et W(t)
-     FORALL(I=IS(1):IE(1),J=IS(2):IE(2),K=IS(3):IE(3))
-        DG04(I,J,K) = udf_ua(TC,A(I,J,K),Z(I,J,K),R(I,J,K))
-        DG05(I,J,K) = udf_uz(TC,A(I,J,K),Z(I,J,K),R(I,J,K))
-        DG06(I,J,K) = udf_ur(TC,A(I,J,K),Z(I,J,K),R(I,J,K))
-     END FORALL
 
      FORALL(I=IS(1):IE(1),J=IS(2):IE(2),K=IS(3):IE(3))
         SA(I,J,K) = udf_scm_ua_adj(TC,A(I,J,K),Z(I,J,K),R(I,J,K),NU)
         SZ(I,J,K) = udf_scm_uz_adj(TC,A(I,J,K),Z(I,J,K),R(I,J,K),NU)
         SR(I,J,K) = udf_scm_ur_adj(TC,A(I,J,K),Z(I,J,K),R(I,J,K),NU)
      END FORALL
+
      
-     CALL GRAD(A,Z,R, &
+     
+     CALL GRAD( A,Z,R, &
           OPA, OPZ, OPR, PRES, DG01,DG02, DG03)
      
-     SA = SA + (2._DP*UA-0.5_DP*UAM1)/DT - DG01 !- 2._DP*DG04
-     SZ = SZ + (2._DP*UZ-0.5_DP*UZM1)/DT - DG02 !- 2._DP*DG05
-     SR = SR + (2._DP*UR-0.5_DP*URM1)/DT - DG03 !- 2._DP*DG06
+     SA = SA + (2._DP*UA-0.5_DP*UAM1)/DT - DG01 
+     SZ = SZ + (2._DP*UZ-0.5_DP*UZM1)/DT - DG02 
+     SR = SR + (2._DP*UR-0.5_DP*URM1)/DT - DG03
      
-!     CALL COMPUTE_ADJOINT_NON_LINEAR_TERMS_CYL(&
-!          A,Z,R,OPA,OPZ,OPR, DG04, DG05, DG06, UA, UZ, UR,NLA,NLZ,NLR,&
-!          DG01, DG02, DG03, DG07, DG08, DG09)
+     UAM1=UA
+     UZM1=UZ
+     URM1=UR
 
-     NLA = 0._DP
-     NLZ = 0._DP
-     NLR = 0._DP
+!     CALL dealiazing(ua,uz,ur)
      
+ 
+!     CALL COMPUTE_NON_LINEAR_TERMS(&
+!          A, Z, R, OPA, OPZ, OPR, UA, UZ, UR, NLA, NLZ, NLR,&
+!          DG01, DG02, DG03, DG04, DG05, DG06, DG07, DG08, DG09)
+
      CALL OPA%D1(UA,SFI)
-     DG01 = -NU*(-2._DP/R**2)*SFI
+     DG01 = NU*(-2._DP/R**2)*SFI
      CALL OPA%D1(UR,SFI)
-     DG02 = -NU*(+2._DP/R**2)*SFI
-     
-     NLR = NLR - DG01
-     NLA = NLA - DG02
+     DG02 = NU*(+2._DP/R**2)*SFI
+
+     NLR = NLR - DG01 
+     NLA = NLA - DG02 
+     NLZ = NLZ 
      
      SA = SA - 2._DP*NLA + NLAM1 
      SZ = SZ - 2._DP*NLZ + NLZM1 
@@ -507,32 +602,28 @@ program tcheby_1d
      NLAM1 = NLA
      NLZM1 = NLZ
      NLRM1 = NLR
-     
-     UAM1=UA
-     UZM1=UZ
-     URM1=UR
-     
+
      SIGMA = 1.5_DP/DT
-     
+
      CALL EQN_UA_AD%SOLVE(UA, SA, SIGMA ,PH)
      CALL EQN_UZ_AD%SOLVE(UZ, SZ, SIGMA ,PH)
      CALL EQN_UR_AD%SOLVE(UR, SR, SIGMA ,PH)
-     
-     
+        
+        
      call DIV( A, Z, R, OPA, OPZ, OPR, UA, UZ, UR, SFI, dg01, dg02 , dg03 )
      SFI = SFI*1.5_DP/DT
-     
+
      call EQN_FI_AD%SOLVE(FI,SFI,0._DP,PH)
-     
-     CALL GRAD(A,Z,R,OPA, OPZ, OPR, FI, DG01, DG02, DG03)
-     
+        
+     CALL GRAD(A, Z, R, OPA, OPZ, OPR, FI, DG01, DG02, DG03)
+        
      PRES = PRES + FI
-     
-     
+        
+        
      is = get_is_b([0,0,0])
      ie = get_ie_b([0,0,0])
      FORALL(I=IS(1):IE(1),J=IS(2):IE(2),K=IS(3):IE(3))
-        UA(I,J,K) = UA(I,J,K) - DG01(I,J,K) * 2._DP*DT/3._DP 
+        UA(I,J,K) = UA(I,J,K) - DG01(I,J,K) * 2._DP*DT/3._DP
      END FORALL
      is = get_is_b([0,0,0])
      ie = get_ie_b([0,0,0])
@@ -544,22 +635,14 @@ program tcheby_1d
      FORALL(I=IS(1):IE(1),J=IS(2):IE(2),K=IS(3):IE(3))
         UR(I,J,K) = UR(I,J,K) - DG03(I,J,K) * 2._DP*DT/3._DP 
      END FORALL
-
-!     if (it_time == 100) then
-!        FORALL(I=IS(1):IE(1),J=IS(2):IE(2),K=IS(3):IE(3))
-!           UA(I,J,K) = udf_ua_adj(TC,A(I,J,K),Z(I,J,K),R(I,J,K))
-!           UZ(I,J,K) = udf_uz_adj(TC,A(I,J,K),Z(I,J,K),R(I,J,K))
-!           UR(I,J,K) = udf_ur_adj(TC,A(I,J,K),Z(I,J,K),R(I,J,K)) 
-!        end FORALL
-!     end if
+  
+     
      ! check divergence 
-     call DIV( A,Z,R,OPA, OPZ, OPR, UA, UZ, UR, DG09, dg01, dg02 , dg03 )
+     call DIV( A, Z ,R, OPA, OPZ, OPR, UA, UZ, UR, DG09, dg01, dg02 , dg03 )
      is = get_is()
      ie = get_ie()
-     DIV_MAX = MAXVAL(ABS(DG09(IS(1):IE(1),IS(2):IE(2),IS(3):IE(3))))     
+     DIV_MAX = MAXVAL(ABS(DG09(IS(1):IE(1),IS(2):IE(2),IS(3):IE(3))))
      CALL MPI_ALLREDUCE(MPI_IN_PLACE,DIV_MAX,1,MPI_REAL8,MPI_MAX,MPI_COMM_WORLD,IERR)
-
-!     print*,'rank:',nrank,' Div:',maxval(ABS(DG09(IS(1):IE(1),IS(2):IE(2),IS(3):IE(3)))),' loc:',maxloc(ABS(DG09(IS(1):IE(1),IS(2):IE(2),IS(3):IE(3))))
      
      endtime   = MPI_Wtime();
      endtime =  endtime-starttime
@@ -576,27 +659,39 @@ program tcheby_1d
         DG03(I,J,K) = ABS( UR(I,J,K) - udf_ur_adj(TC,A(I,J,K),Z(I,J,K),R(I,J,K)) )
      END FORALL
      
-     ERR_MMS(1) = MAXVAL(ABS(DG01))
-     ERR_MMS(2) = MAXVAL(ABS(DG02))
-     ERR_MMS(3) = MAXVAL(ABS(DG03))
+     ERR_MMS(1) = MAXVAL(DG01)
+     ERR_MMS(2) = MAXVAL(DG02)
+     ERR_MMS(3) = MAXVAL(DG03)
      CALL MPI_ALLREDUCE(MPI_IN_PLACE,ERR_MMS,3,MPI_REAL8,MPI_MAX,MPI_COMM_WORLD,IERR)
-     
+
+     CALL GRAD( A,Z,R, &
+          OPA, OPZ, OPR, PRES, DG01,DG02, DG03)
+
+     is = get_is_b([0,0,0])
+     ie = get_ie_b([0,0,0])
+     FORALL(I=IS(1):IE(1),J=IS(2):IE(2),K=IS(3):IE(3))
+        DG04(I,J,K) = ABS( DG01(I,J,K) - udf_dpda(TC,A(I,J,K),Z(I,J,K),R(I,J,K)))
+        DG05(I,J,K) = ABS( DG02(I,J,K) - udf_dpdz(TC,A(I,J,K),Z(I,J,K),R(I,J,K)))
+        DG06(I,J,K) = ABS( DG03(I,J,K) - udf_dpdr(TC,A(I,J,K),Z(I,J,K),R(I,J,K)))
+     END FORALL
+
+
      
      call GetCFL(msh(1),msh(2),msh(3), UA, UZ, UR, dt, cfl)
-     if (rank==0) print'(i9,10(1x,e15.8))',it_time,tc,dt,cfl,DIV_MAX,endtime,err_mms
-
-     if (nrank==0) then
-        write(30,'(e15.8,e15.8)')TC,err_mms(1)
-        write(40,'(e15.8,e15.8)')TC,err_mms(2)
-        write(50,'(e15.8,e15.8)')TC,err_mms(3)
+     if (rank==0) then
+        print'(i9,15(1x,e15.8))',it_time,tc,dt,cfl,DIV_MAX,err_mms,MAX(MAXVAL(ABS(DG04)),MAXVAL(ABS(DG05)),MAXVAL(ABS(DG06)) )
+     end if
+     if (cfl .GT. 10.) then
+        if (rank == 0) print'("CFL TOO BIG.")'
+        call MPI_FINALIZE(ierr)
+        stop
      end if
 
-     
-     if (cfl .GT. 10.) exit
-     
+     if (tc>=tmax) exit
      
   end DO
 
+  
   
   CALL MPI_FINALIZE(ierr)
   STOP
