@@ -394,6 +394,8 @@ program tcheby_1d
   do it_time=1,nb_iter
 
      TC = TC + DT
+     is = get_is_b([0,0,0])
+     ie = get_ie_b([0,0,0])
      
      FORALL(I=IS(1):IE(1),J=IS(2):IE(2),K=IS(3):IE(3))
         SA(I,J,K) = udf_scm_ua_adj(TC,A(I,J,K),Z(I,J,K),R(I,J,K),NU)
@@ -466,6 +468,8 @@ program tcheby_1d
      ERR_MMS(3) = MAXVAL(DG03)
      CALL MPI_ALLREDUCE(MPI_IN_PLACE,ERR_MMS,3,MPI_REAL8,MPI_MAX,MPI_COMM_WORLD,IERR)
 
+     is = get_is()
+     ie = get_ie()
      call DIV( A, Z ,R, OPA, OPZ, OPR, UA, UZ, UR, DG09, dg01, dg02 , dg03 )
      DIV_MAX = MAXVAL(ABS(DG09(IS(1):IE(1),IS(2):IE(2),IS(3):IE(3))))
      CALL MPI_ALLREDUCE(MPI_IN_PLACE,DIV_MAX,1,MPI_REAL8,MPI_MAX,MPI_COMM_WORLD,IERR)

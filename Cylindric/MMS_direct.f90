@@ -122,7 +122,7 @@ program tcheby_1d
      close(24)
      write(*,parameters_cube)
      write(*,parameters_physical)
-     OPEN(UNIT=30, FILE='err.dat', status='new', action='write')
+!     OPEN(UNIT=30, FILE='err.dat', status='new', action='write')
   end if
 
   
@@ -446,6 +446,9 @@ program tcheby_1d
   SZ = SZ + UZ/DT
   SR = SR + UR/DT
 
+  UA = sin(2*A)
+  UZ = 0._DP
+  UR = ((R - 1._DP) * (R-3._DP))**3
   
   UAM1=UA
   UZM1=UZ
@@ -538,7 +541,7 @@ program tcheby_1d
   
   call GetCFL(msh(1),msh(2),msh(3), UA, UZ, UR, dt, cfl)
   it_time = 1
-  if (rank==0) print'(i9,11(1x,e15.8))',it_time,tc,dt,cfl,DIV_MAX,endtime,err_mms
+  if (rank==0) print'(i9,11(1x,e15.8))',it_time,tc,dt,cfl,DIV_MAX,err_mms
 
 !  CALL MPI_FINALIZE(ierr)
 !  STOP
@@ -669,8 +672,8 @@ program tcheby_1d
      
      call GetCFL(msh(1),msh(2),msh(3), UA, UZ, UR, dt, cfl)
      if (rank==0) then
-        print'(i9,11(1x,e15.8))',it_time,tc,dt,cfl,DIV_MAX,endtime,err_mms,MAX(MAXVAL(ABS(DG04)),MAXVAL(ABS(DG05)),MAXVAL(ABS(DG06)) )
-        write(30,'(e15.8,E15.8)')tc,maxval(err_mms)
+        print'(i9,11(1x,e15.8))',it_time,tc,dt,cfl,DIV_MAX,err_mms!,MAX(MAXVAL(ABS(DG04)),MAXVAL(ABS(DG05)),MAXVAL(ABS(DG06)) )
+!        write(30,'(e15.8,E15.8)')tc,maxval(err_mms)
      end if
      if (cfl .GT. 10.) then
         if (rank == 0) print'("CFL TOO BIG.")'

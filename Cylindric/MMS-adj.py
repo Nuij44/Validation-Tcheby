@@ -132,8 +132,8 @@ d = ro-ri
 
 
 # velocity field used by isa to check the accuracy in 3d
-ur = +1/(2*pi  )*((r-ri)*(r-ro))**3*cos(theta)*sin(2*z)#*(1+sin(3*pi*t))
-ua = -1/(2*pi  )*((r-ri)*(r-ro))**3*sin(theta)*sin(2*z)#*(1+sin(3*pi*t))
+ur = +1/(2*pi  )*((r-ri)*(r-ro))**3*cos(theta)*sin(2*z)*(1+sin(3*pi*t))
+ua = -1/(2*pi  )*((r-ri)*(r-ro))**3*sin(theta)*sin(2*z)*(1+sin(3*pi*t))
 div_h = (1/r) * diff(r * ur, r) + (1/r) * diff(ua, theta) 
 uz =  integrate(-div_h, z)
 p = 0.*r #* cos(theta) * cos(2.*pi*z)#   0.#( cos( pi*(r-ri)/d ) + cos(2*pi*z/H ) )*sin(theta)#*(1+sin(2*pi*t))
@@ -150,8 +150,8 @@ print("values of ur on the bounds:",(ur.subs({r:ri}),ur.subs({r:ro})))
 
 
 #Solution adjointe
-ur_adj = -1/(2*pi  )*((r-ri)*(r-ro))**2*cos(2*theta)*sin(4*z)#*(1.0 +cos(2*pi*t))
-ua_adj = +1/(2*pi  )*((r-ri)*(r-ro))**2*sin(2*theta)*sin(4*z)#*(1.0+cos(2*pi*t))
+ur_adj = -1/(2*pi  )*((r-ri)*(r-ro))**2*cos(2*theta)*sin(4*z)*(1.0 +cos(2*pi*t))
+ua_adj = +1/(2*pi  )*((r-ri)*(r-ro))**2*sin(2*theta)*sin(4*z)*(1.0+cos(2*pi*t))
 div_h = (1/r) * diff(r * ur_adj, r) + (1/r) * diff(ua_adj, theta) 
 uz_adj = integrate(-div_h, z)
 print('ur_adj=',simplify(ur_adj))
