@@ -150,8 +150,8 @@ print("values of ur on the bounds:",(ur.subs({r:ri}),ur.subs({r:ro})))
 
 
 #Solution adjointe
-ur_adj = -1/(2*pi  )*((r-ri)*(r-ro))**2*cos(2*theta)*sin(4*z)*(1.0 +cos(2*pi*t))
-ua_adj = +1/(2*pi  )*((r-ri)*(r-ro))**2*sin(2*theta)*sin(4*z)*(1.0+cos(2*pi*t))
+ur_adj = -1/(2*pi  )*((r-ri)*(r-ro))**2*cos(7*theta)*sin(12*z)*(1.0 +cos(2*pi*t))
+ua_adj = +1/(2*pi  )*((r-ri)*(r-ro))**2*sin(7*theta)*sin(12*z)*(1.0+cos(2*pi*t))
 div_h = (1/r) * diff(r * ur_adj, r) + (1/r) * diff(ua_adj, theta) 
 uz_adj = integrate(-div_h, z)
 print('ur_adj=',simplify(ur_adj))
@@ -245,6 +245,19 @@ Fz_adj =  d_uz_adj_dt + nu*Lap_z_adj +       dpdz + 2*uz + NL_z_adj
 #print('SR:',(Fr_adj))
 
 
+dpdr,dpda,dpdz = diff(p,r),diff(p,theta),diff(p,z) 
+
+d_ur_dt, d_ua_dt, d_uz_dt = diff(ur,t), diff(ua,t), diff(uz,t)
+
+Fr = d_ur_dt +       dpdr - nu*Lap_r + NL_r
+Fa = d_ua_dt + (1/r)*dpda - nu*Lap_a + NL_a
+Fz = d_uz_dt +       dpdz - nu*Lap_z + NL_z
+
+scm_ur_code=codegen(('udf_scm_ur',Fr), 'f95', 'my_project',header=False,argument_sequence=(t, theta, z, r, nu))
+scm_ua_code=codegen(('udf_scm_ua',Fa), 'f95', 'my_project',header=False,argument_sequence=(t, theta, z, r, nu))
+scm_uz_code=codegen(('udf_scm_uz',Fz), 'f95', 'my_project',header=False,argument_sequence=(t, theta, z, r, nu))
+
+
 scm_ur_adj_code=codegen(('udf_scm_ur_adj',Fr_adj), 'f95', 'my_project',header=False,argument_sequence=(t, theta, z, r, nu))
 scm_ua_adj_code=codegen(('udf_scm_ua_adj',Fa_adj), 'f95', 'my_project',header=False,argument_sequence=(t, theta, z, r, nu))
 scm_uz_adj_code=codegen(('udf_scm_uz_adj',Fz_adj), 'f95', 'my_project',header=False,argument_sequence=(t, theta, z, r, nu))
@@ -317,6 +330,10 @@ motif=motif+gradz_z_code[0][1]
 motif=motif+gradr_r_code[0][1] 
 motif=motif+gradr_a_code[0][1]
 motif=motif+gradr_z_code[0][1]
+
+motif=motif+scm_ur_code[0][1] 
+motif=motif+scm_ua_code[0][1]
+motif=motif+scm_uz_code[0][1]
 
 motif=motif+scm_ur_adj_code[0][1] 
 motif=motif+scm_ua_adj_code[0][1]

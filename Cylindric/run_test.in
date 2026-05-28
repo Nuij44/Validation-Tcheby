@@ -23,8 +23,8 @@ nr0 = 2 ,
 /
 
 &parameters_timescheme
-tmax = 10,
-dt =1e-2 ,
+tmax = 100,
+dt = 1e-2 ,
 root_dir = 'outdir/'
 resume = F,
 /

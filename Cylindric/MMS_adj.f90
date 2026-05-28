@@ -461,8 +461,14 @@ program tcheby_1d
 
      call GetCFL(msh(1),msh(2),msh(3), UA, UZ, UR, dt, cfl)   
      
-     if (rank==0) print'(i9,11(1x,e15.8))',it_time,tc,dt,cfl,DIV_MAX,err_mms
-
+     if (rank==0) then
+        print'(i9,11(1x,e15.8))',it_time,tc,dt,cfl,DIV_MAX,err_mms
+        write(30,'(E15.8,E15.8)')TC,err_mms(1)
+        write(40,'(E15.8,E15.8)')TC,err_mms(2)
+        write(50,'(E15.8,E15.8)')TC,err_mms(3)
+     end if
+     
+     
   end do
   
   CALL MPI_FINALIZE(ierr)

@@ -44,6 +44,7 @@ set(EXECUTABLES
   MMS_direct.x:MMS_direct.f90
   MMS_adj.x:MMS_adj.f90
   test_grad.x:test_grad.f90
+  MMS.x:MMS.f90
 )
 
 # Add source file paths
