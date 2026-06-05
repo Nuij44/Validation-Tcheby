@@ -19,7 +19,6 @@ program tcheby_1d
   use m_navier_stokes_cyl
   use m_snapshots
   use m_quadrature
-  use ifport
   implicit none
   
   type(t_mesh_base)       ::  msh(3)

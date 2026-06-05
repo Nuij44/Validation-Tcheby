@@ -7,9 +7,10 @@ enable_language(Fortran)
 set(case_name "optimisation")
 set(DepDir $ENV{DepDir})
 
-set(CMAKE_Fortran_FLAGS_DEBUG "-g -O0 -traceback -r8 -check bounds -debug extended")
-set(CMAKE_Fortran_FLAGS_RELEASE "-O2 -r8")
-set(CMAKE_BUILD_TYPE DEBUG)  # Spécifier le type de build
+set(CMAKE_Fortran_FLAGS_DEBUG "-g -O0 -K trap=fp -s real64 -R b")
+set(CMAKE_Fortran_FLAGS_RELEASE "-O2 -s real64")
+set(CMAKE_BUILD_TYPE DEBUG)
+
 
 
 # Add m_fourier_tools.f90 as a source file for the executable
@@ -63,13 +64,13 @@ foreach(EXEC ${EXECUTABLES})
     # Ajout du répertoire contenant les .mod de 2decomp
     target_include_directories(${EXEC_NAME}
       PRIVATE
-      ${DepDir}/2decomp-fft-2.0.4-icc20-mpi/include
-      ${DepDir}/fftw-3.3.10-icc20-mpi/include
+      ${DepDir}/lib/intel/decomp2d/include
+      ${DepDir}/lib/intel/fftw3/include
       ${HDF5_INCLUDE_DIRS}
     )
     
     # Lier les bibliothèques nécessaires
-    target_link_libraries(${EXEC_NAME} PRIVATE Tcheb3 BLAS::BLAS HDF5::HDF5 ${DepDir}/2decomp-fft-2.0.4-icc20-mpi/lib64/libdecomp2d.a ${DepDir}/fftw-3.3.10-icc20-mpi/lib64/libfftw3.so)
+    target_link_libraries(${EXEC_NAME} PRIVATE Tcheb3 BLAS::BLAS HDF5::HDF5 ${DepDir}/lib/intel/decomp2d/lib64/libdecomp2d.a ${DepDir}/lib/intel/fftw3/lib64/libfftw3.so)
 
     # Définir le répertoire de sortie
     set_target_properties(${EXEC_NAME} PROPERTIES RUNTIME_OUTPUT_DIRECTORY ${CMAKE_BINARY_DIR})

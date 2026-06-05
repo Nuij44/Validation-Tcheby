@@ -19,7 +19,6 @@ program tcheby_1d
   use m_navier_stokes_cyl
   use m_snapshots
   use m_quadrature
-  use ifport
   implicit none
   
   type(t_mesh_base)       ::  msh(3)
@@ -110,9 +109,9 @@ program tcheby_1d
      read(24, nml=parameters_timescheme, IOSTAT=iostat)
      read(24, nml=parameters_diagnostics, IOSTAT=iostat)
      close(24)
-     ierr = SYSTEM('mkdir -p '//trim(root_dir)//'/dump' )
-     ierr = SYSTEM('mkdir -p '//trim(root_dir)//'/save' )
-     ierr = SYSTEM('mkdir -p '//trim(root_dir)//trim(snap_dir) )
+     call EXECUTE_COMMAND_LINE('mkdir -p '//trim(root_dir)//'/dump' )
+     call EXECUTE_COMMAND_LINE('mkdir -p '//trim(root_dir)//'/save' )
+     call EXECUTE_COMMAND_LINE('mkdir -p '//trim(root_dir)//trim(snap_dir) )
      write(*,parameters_cube)
      write(*,parameters_physical)
      OPEN(UNIT=42, FILE=TRIM(TRIM(root_dir)//'timevar'))
