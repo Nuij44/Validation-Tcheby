@@ -1,0 +1,1 @@
+/opt/cray/pe/craype/2.7.34/bin/cc -fPIC  -std=c99  -shared -Wl,-soname,libfilter_plugin1_dsets.so.310 -o ../bin/libfilter_plugin1_dsets.so.310.5.0 CMakeFiles/filter_plugin1_dsets.dir/filter_plugin1_dsets.c.o  -Wl,-rpath,"\$ORIGIN/../lib:\$ORIGIN/" ../bin/libhdf5_test.so.310.5.0 -lm ../bin/libhdf5.so.310.5.0 -ldl 

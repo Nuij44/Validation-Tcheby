@@ -1,0 +1,1 @@
+/opt/cray/pe/craype/2.7.34/bin/cc  -std=c99  CMakeFiles/zip_perf.dir/zip_perf.c.o -o ../../../bin/zip_perf  -Wl,-rpath,"\$ORIGIN/../lib:\$ORIGIN/" ../../../bin/libhdf5_tools.so.310.0.5 ../../../bin/libhdf5.so.310.5.0 /usr/lib64/libz.so -ldl 

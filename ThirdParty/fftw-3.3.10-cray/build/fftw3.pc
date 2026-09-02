@@ -1,0 +1,11 @@
+prefix=/users/mariotcl/Validation-Tcheby/ThirdParty/lib/intel/fftw3
+exec_prefix=/users/mariotcl/Validation-Tcheby/ThirdParty/lib/intel/fftw3
+libdir=/users/mariotcl/Validation-Tcheby/ThirdParty/lib/intel/fftw3/lib64
+includedir=/users/mariotcl/Validation-Tcheby/ThirdParty/lib/intel/fftw3/include
+
+Name: FFTW
+Description: fast Fourier transform library
+Version: 3.3.9
+Libs: -L${libdir} -lfftw3 
+Libs.private: -lm
+Cflags: -I${includedir}

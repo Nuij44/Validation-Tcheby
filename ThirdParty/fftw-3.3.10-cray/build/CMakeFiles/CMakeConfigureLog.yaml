@@ -1,0 +1,2299 @@
+
+---
+events:
+  -
+    kind: "message-v1"
+    backtrace:
+      - "/usr/share/cmake/Modules/CMakeDetermineSystem.cmake:233 (message)"
+      - "CMakeLists.txt:7 (project)"
+    message: |
+      The system is: Linux - 6.4.0-150600.23.73_15.0.14-cray_shasta_c - x86_64
+...
+
+---
+events:
+  -
+    kind: "message-v1"
+    backtrace:
+      - "/usr/share/cmake/Modules/CMakeDetermineCompilerId.cmake:17 (message)"
+      - "/usr/share/cmake/Modules/CMakeDetermineCompilerId.cmake:64 (__determine_compiler_id_test)"
+      - "/usr/share/cmake/Modules/CMakeDetermineCCompiler.cmake:123 (CMAKE_DETERMINE_COMPILER_ID)"
+      - "CMakeLists.txt:7 (project)"
+    message: |
+      Compiling the C compiler identification source file "CMakeCCompilerId.c" succeeded.
+      Compiler: /opt/cray/pe/craype/2.7.34/bin/cc 
+      Build flags: 
+      Id flags:  
+      
+      The output was:
+      0
+      
+      
+      Compilation of the C compiler identification source "CMakeCCompilerId.c" produced "a.out"
+      
+      The C compiler identification is CrayClang, found in:
+        /users/mariotcl/Validation-Tcheby/ThirdParty/fftw-3.3.10-cray/build/CMakeFiles/3.28.3/CompilerIdC/a.out
+      
+  -
+    kind: "message-v1"
+    backtrace:
+      - "/usr/share/cmake/Modules/CMakeDetermineCompilerId.cmake:17 (message)"
+      - "/usr/share/cmake/Modules/CMakeDetermineCompilerId.cmake:64 (__determine_compiler_id_test)"
+      - "/usr/share/cmake/Modules/CMakeDetermineCXXCompiler.cmake:126 (CMAKE_DETERMINE_COMPILER_ID)"
+      - "CMakeLists.txt:7 (project)"
+    message: |
+      Compiling the CXX compiler identification source file "CMakeCXXCompilerId.cpp" succeeded.
+      Compiler: /opt/cray/pe/craype/2.7.34/bin/CC 
+      Build flags: 
+      Id flags:  
+      
+      The output was:
+      0
+      
+      
+      Compilation of the CXX compiler identification source "CMakeCXXCompilerId.cpp" produced "a.out"
+      
+      The CXX compiler identification is CrayClang, found in:
+        /users/mariotcl/Validation-Tcheby/ThirdParty/fftw-3.3.10-cray/build/CMakeFiles/3.28.3/CompilerIdCXX/a.out
+      
+  -
+    kind: "try_compile-v1"
+    backtrace:
+      - "/usr/share/cmake/Modules/CMakeDetermineCompilerABI.cmake:57 (try_compile)"
+      - "/usr/share/cmake/Modules/CMakeTestCCompiler.cmake:26 (CMAKE_DETERMINE_COMPILER_ABI)"
+      - "CMakeLists.txt:7 (project)"
+    checks:
+      - "Detecting C compiler ABI info"
+    directories:
+      source: "/users/mariotcl/Validation-Tcheby/ThirdParty/fftw-3.3.10-cray/build/CMakeFiles/CMakeScratch/TryCompile-MlhkBf"
+      binary: "/users/mariotcl/Validation-Tcheby/ThirdParty/fftw-3.3.10-cray/build/CMakeFiles/CMakeScratch/TryCompile-MlhkBf"
+    cmakeVariables:
+      CMAKE_C_FLAGS: ""
+    buildResult:
+      variable: "CMAKE_C_ABI_COMPILED"
+      cached: true
+      stdout: |
+        Change Dir: '/users/mariotcl/Validation-Tcheby/ThirdParty/fftw-3.3.10-cray/build/CMakeFiles/CMakeScratch/TryCompile-MlhkBf'
+        
+        Run Build Command(s): /usr/bin/cmake -E env VERBOSE=1 /usr/bin/gmake -f Makefile cmTC_2e436/fast
+        /usr/bin/gmake  -f CMakeFiles/cmTC_2e436.dir/build.make CMakeFiles/cmTC_2e436.dir/build
+        gmake[1]: Entering directory '/pfs/lustrep4/users/mariotcl/Validation-Tcheby/ThirdParty/fftw-3.3.10-cray/build/CMakeFiles/CMakeScratch/TryCompile-MlhkBf'
+        Building C object CMakeFiles/cmTC_2e436.dir/CMakeCCompilerABI.c.o
+        /opt/cray/pe/craype/2.7.34/bin/cc   -v -o CMakeFiles/cmTC_2e436.dir/CMakeCCompilerABI.c.o -c /usr/share/cmake/Modules/CMakeCCompilerABI.c
+        Cray clang version 20.0.0  (8a1c0a28f36ae0bf2fce3f49eb977f008b7bbf87)
+        Target: x86_64-unknown-linux-gnu
+        Thread model: posix
+        InstalledDir: /opt/cray/pe/cce/20.0.0/cce-clang/x86_64/bin
+        Build config: +assertions
+        Found candidate GCC installation: /usr/lib64/gcc/x86_64-suse-linux/12
+        Found candidate GCC installation: /usr/lib64/gcc/x86_64-suse-linux/13
+        Found candidate GCC installation: /usr/lib64/gcc/x86_64-suse-linux/14
+        Found candidate GCC installation: /usr/lib64/gcc/x86_64-suse-linux/7
+        Selected GCC installation: /usr/lib64/gcc/x86_64-suse-linux/14
+        Candidate multilib: .;@m64
+        Selected multilib: .;@m64
+        Found HIP installation: /opt/rocm, version 6.3.42134
+         (in-process)
+         "/opt/cray/pe/cce/20.0.0/cce-clang/x86_64/bin/clang-20" -cc1 -triple x86_64-unknown-linux-gnu -mllvm -cray-omp-opt-fork-call -mllvm -cray-omp-parallel-opt-call -mllvm -cray-openmp-rename-outlined -fcray-gpu -flocal-restrict -mllvm -cray-enhanced-asm=1 -fenhanced-asm=1 -mllvm -cray-enhanced-ir=1 -fenhanced-ir=1 -fomp-local-offload-table -ffortran -emit-obj -disable-free -clear-ast-before-backend -main-file-name CMakeCCompilerABI.c -mrelocation-model static -mframe-pointer=all -fmath-errno -ffp-contract=on -fno-rounding-math -mconstructor-aliases -funwind-tables=2 -target-cpu znver2 -debugger-tuning=gdb -fdebug-compilation-dir=/pfs/lustrep4/users/mariotcl/Validation-Tcheby/ThirdParty/fftw-3.3.10-cray/build/CMakeFiles/CMakeScratch/TryCompile-MlhkBf -v -fcoverage-compilation-dir=/pfs/lustrep4/users/mariotcl/Validation-Tcheby/ThirdParty/fftw-3.3.10-cray/build/CMakeFiles/CMakeScratch/TryCompile-MlhkBf -resource-dir /opt/cray/pe/cce/20.0.0/cce-clang/x86_64/lib/clang/20 -isystem /opt/cray/pe/cce/20.0.0/cce-clang/x86_64/lib/clang/20/include -isystem /opt/cray/pe/cce/20.0.0/cce/x86_64/include/craylibs -D __CRAY_X86_ROME -D __CRAY_NONE -D __CRAYXT_COMPUTE_LINUX_TARGET -I /opt/cray/pe/mpich/9.0.1/ofi/cray/20.0/include -I /opt/cray/pe/libsci/25.09.0/CRAY/20.0/x86_64/include -I /opt/cray/pe/dsmml/0.3.1/dsmml//include -internal-isystem /opt/cray/pe/cce/20.0.0/cce-clang/x86_64/lib/clang/20/include -internal-isystem /usr/local/include -internal-isystem /usr/lib64/gcc/x86_64-suse-linux/14/../../../../x86_64-suse-linux/include -internal-externc-isystem /include -internal-externc-isystem /usr/include -ferror-limit 19 -fgnuc-version=4.2.1 -fskip-odr-check-in-gmf -faddrsig -D__GCC_HAVE_DWARF2_CFI_ASM=1 -o CMakeFiles/cmTC_2e436.dir/CMakeCCompilerABI.c.o -x c /usr/share/cmake/Modules/CMakeCCompilerABI.c
+        clang -cc1 version 20.1.6 based upon LLVM 20.1.6 default target x86_64-unknown-linux-gnu
+        ignoring nonexistent directory "/include"
+        ignoring duplicate directory "/opt/cray/pe/cce/20.0.0/cce-clang/x86_64/lib/clang/20/include"
+        #include "..." search starts here:
+        #include <...> search starts here:
+         /opt/cray/pe/mpich/9.0.1/ofi/cray/20.0/include
+         /opt/cray/pe/libsci/25.09.0/CRAY/20.0/x86_64/include
+         /opt/cray/pe/dsmml/0.3.1/dsmml//include
+         /opt/cray/pe/cce/20.0.0/cce-clang/x86_64/lib/clang/20/include
+         /opt/cray/pe/cce/20.0.0/cce/x86_64/include/craylibs
+         /usr/local/include
+         /usr/lib64/gcc/x86_64-suse-linux/14/../../../../x86_64-suse-linux/include
+         /usr/include
+        End of search list.
+        Linking C executable cmTC_2e436
+        /usr/bin/cmake -E cmake_link_script CMakeFiles/cmTC_2e436.dir/link.txt --verbose=1
+        /opt/cray/pe/craype/2.7.34/bin/cc  -v -dynamic CMakeFiles/cmTC_2e436.dir/CMakeCCompilerABI.c.o -o cmTC_2e436 
+        Cray clang version 20.0.0  (8a1c0a28f36ae0bf2fce3f49eb977f008b7bbf87)
+        Target: x86_64-unknown-linux-gnu
+        Thread model: posix
+        InstalledDir: /opt/cray/pe/cce/20.0.0/cce-clang/x86_64/bin
+        Build config: +assertions
+        Found candidate GCC installation: /usr/lib64/gcc/x86_64-suse-linux/12
+        Found candidate GCC installation: /usr/lib64/gcc/x86_64-suse-linux/13
+        Found candidate GCC installation: /usr/lib64/gcc/x86_64-suse-linux/14
+        Found candidate GCC installation: /usr/lib64/gcc/x86_64-suse-linux/7
+        Selected GCC installation: /usr/lib64/gcc/x86_64-suse-linux/14
+        Candidate multilib: .;@m64
+        Selected multilib: .;@m64
+        Found HIP installation: /opt/rocm, version 6.3.42134
+         "/opt/cray/pe/cce/20.0.0/cce-clang/x86_64/bin/ld.lld" --hash-style=gnu --eh-frame-hdr -m elf_x86_64 -dynamic-linker /lib64/ld-linux-x86-64.so.2 -o cmTC_2e436 /usr/lib64/gcc/x86_64-suse-linux/14/../../../../lib64/crt1.o /usr/lib64/gcc/x86_64-suse-linux/14/../../../../lib64/crti.o /opt/cray/pe/cce/20.0.0/cce-clang/x86_64/lib/clang/20/lib/linux/clang_rt.crtbegin-x86_64.o /usr/lib64/gcc/x86_64-suse-linux/14/crtfastmath.o -L/opt/cray/pe/mpich/9.0.1/ofi/cray/20.0/lib -L/opt/cray/pe/libsci/25.09.0/CRAY/20.0/x86_64/lib -L/opt/cray/pe/dsmml/0.3.1/dsmml//lib -L/opt/cray/pe/cce/20.0.0/cce/x86_64/lib/pkgconfig/../ -L/usr/lib64/gcc/x86_64-suse-linux/14 -L/usr/lib64/gcc/x86_64-suse-linux/14/../../../../lib64 -L/lib/../lib64 -L/usr/lib/../lib64 -L/usr/lib64/gcc/x86_64-suse-linux/14/../../../../x86_64-suse-linux/lib -L/lib -L/usr/lib -plugin-opt=mcpu=znver2 -plugin-opt=lto=0 -plugin-opt=defaults=cray -plugin-opt=mllvm=-cray-math-precision=none -rpath=/opt/cray/pe/cce/20.0.0/cce/x86_64/lib CMakeFiles/cmTC_2e436.dir/CMakeCCompilerABI.c.o --as-needed -lsci_cray_mpi --no-as-needed --as-needed -lmpi_cray --no-as-needed --as-needed -lsci_cray --no-as-needed -ldl --as-needed -ldsmml --no-as-needed -lxpmem -lstdc++ --as-needed -lpgas-shmem --no-as-needed -lquadmath -lmodules -lfi -lcraymath -lf -lu -lcsup --as-needed -lpthread -latomic --no-as-needed --as-needed -lm --no-as-needed --disable-new-dtags /opt/cray/pe/cce/20.0.0/cce/x86_64/lib/no_mmap.o /opt/cray/pe/cce/20.0.0/cce-clang/x86_64/lib/clang/20/lib/linux/libclang_rt.builtins-x86_64.a --as-needed -L/opt/cray/pe/cce/20.0.0/cce-clang/x86_64/lib -rpath=/opt/cray/pe/cce/20.0.0/cce-clang/x86_64/lib /opt/cray/pe/cce/20.0.0/cce-clang/x86_64/lib/libunwind.so -lunwind --no-as-needed -lc /opt/cray/pe/cce/20.0.0/cce-clang/x86_64/lib/clang/20/lib/linux/libclang_rt.builtins-x86_64.a --as-needed -L/opt/cray/pe/cce/20.0.0/cce-clang/x86_64/lib -rpath=/opt/cray/pe/cce/20.0.0/cce-clang/x86_64/lib /opt/cray/pe/cce/20.0.0/cce-clang/x86_64/lib/libunwind.so -lunwind --no-as-needed /opt/cray/pe/cce/20.0.0/cce-clang/x86_64/lib/clang/20/lib/linux/clang_rt.crtend-x86_64.o /usr/lib64/gcc/x86_64-suse-linux/14/../../../../lib64/crtn.o
+        gmake[1]: Leaving directory '/pfs/lustrep4/users/mariotcl/Validation-Tcheby/ThirdParty/fftw-3.3.10-cray/build/CMakeFiles/CMakeScratch/TryCompile-MlhkBf'
+        
+      exitCode: 0
+  -
+    kind: "message-v1"
+    backtrace:
+      - "/usr/share/cmake/Modules/CMakeDetermineCompilerABI.cmake:127 (message)"
+      - "/usr/share/cmake/Modules/CMakeTestCCompiler.cmake:26 (CMAKE_DETERMINE_COMPILER_ABI)"
+      - "CMakeLists.txt:7 (project)"
+    message: |
+      Parsed C implicit include dir info: rv=done
+        found start of include info
+        found start of implicit include info
+          add: [/opt/cray/pe/mpich/9.0.1/ofi/cray/20.0/include]
+          add: [/opt/cray/pe/libsci/25.09.0/CRAY/20.0/x86_64/include]
+          add: [/opt/cray/pe/dsmml/0.3.1/dsmml//include]
+          add: [/opt/cray/pe/cce/20.0.0/cce-clang/x86_64/lib/clang/20/include]
+          add: [/opt/cray/pe/cce/20.0.0/cce/x86_64/include/craylibs]
+          add: [/usr/local/include]
+          add: [/usr/lib64/gcc/x86_64-suse-linux/14/../../../../x86_64-suse-linux/include]
+          add: [/usr/include]
+        end of search list found
+        collapse include dir [/opt/cray/pe/mpich/9.0.1/ofi/cray/20.0/include] ==> [/opt/cray/pe/mpich/9.0.1/ofi/cray/20.0/include]
+        collapse include dir [/opt/cray/pe/libsci/25.09.0/CRAY/20.0/x86_64/include] ==> [/opt/cray/pe/libsci/25.09.0/CRAY/20.0/x86_64/include]
+        collapse include dir [/opt/cray/pe/dsmml/0.3.1/dsmml//include] ==> [/opt/cray/pe/dsmml/0.3.1/dsmml/include]
+        collapse include dir [/opt/cray/pe/cce/20.0.0/cce-clang/x86_64/lib/clang/20/include] ==> [/opt/cray/pe/cce/20.0.0/cce-clang/x86_64/lib/clang/20/include]
+        collapse include dir [/opt/cray/pe/cce/20.0.0/cce/x86_64/include/craylibs] ==> [/opt/cray/pe/cce/20.0.0/cce/x86_64/include/craylibs]
+        collapse include dir [/usr/local/include] ==> [/usr/local/include]
+        collapse include dir [/usr/lib64/gcc/x86_64-suse-linux/14/../../../../x86_64-suse-linux/include] ==> [/usr/x86_64-suse-linux/include]
+        collapse include dir [/usr/include] ==> [/usr/include]
+        implicit include dirs: [/opt/cray/pe/mpich/9.0.1/ofi/cray/20.0/include;/opt/cray/pe/libsci/25.09.0/CRAY/20.0/x86_64/include;/opt/cray/pe/dsmml/0.3.1/dsmml/include;/opt/cray/pe/cce/20.0.0/cce-clang/x86_64/lib/clang/20/include;/opt/cray/pe/cce/20.0.0/cce/x86_64/include/craylibs;/usr/local/include;/usr/x86_64-suse-linux/include;/usr/include]
+      
+      
+  -
+    kind: "message-v1"
+    backtrace:
+      - "/usr/share/cmake/Modules/CMakeDetermineCompilerABI.cmake:159 (message)"
+      - "/usr/share/cmake/Modules/CMakeTestCCompiler.cmake:26 (CMAKE_DETERMINE_COMPILER_ABI)"
+      - "CMakeLists.txt:7 (project)"
+    message: |
+      Parsed C implicit link information:
+        link line regex: [^( *|.*[/\\])(ld|CMAKE_LINK_STARTFILE-NOTFOUND|([^/\\]+-)?ld|collect2)[^/\\]*( |$)]
+        ignore line: [Change Dir: '/users/mariotcl/Validation-Tcheby/ThirdParty/fftw-3.3.10-cray/build/CMakeFiles/CMakeScratch/TryCompile-MlhkBf']
+        ignore line: []
+        ignore line: [Run Build Command(s): /usr/bin/cmake -E env VERBOSE=1 /usr/bin/gmake -f Makefile cmTC_2e436/fast]
+        ignore line: [/usr/bin/gmake  -f CMakeFiles/cmTC_2e436.dir/build.make CMakeFiles/cmTC_2e436.dir/build]
+        ignore line: [gmake[1]: Entering directory '/pfs/lustrep4/users/mariotcl/Validation-Tcheby/ThirdParty/fftw-3.3.10-cray/build/CMakeFiles/CMakeScratch/TryCompile-MlhkBf']
+        ignore line: [Building C object CMakeFiles/cmTC_2e436.dir/CMakeCCompilerABI.c.o]
+        ignore line: [/opt/cray/pe/craype/2.7.34/bin/cc   -v -o CMakeFiles/cmTC_2e436.dir/CMakeCCompilerABI.c.o -c /usr/share/cmake/Modules/CMakeCCompilerABI.c]
+        ignore line: [Cray clang version 20.0.0  (8a1c0a28f36ae0bf2fce3f49eb977f008b7bbf87)]
+        ignore line: [Target: x86_64-unknown-linux-gnu]
+        ignore line: [Thread model: posix]
+        ignore line: [InstalledDir: /opt/cray/pe/cce/20.0.0/cce-clang/x86_64/bin]
+        ignore line: [Build config: +assertions]
+        ignore line: [Found candidate GCC installation: /usr/lib64/gcc/x86_64-suse-linux/12]
+        ignore line: [Found candidate GCC installation: /usr/lib64/gcc/x86_64-suse-linux/13]
+        ignore line: [Found candidate GCC installation: /usr/lib64/gcc/x86_64-suse-linux/14]
+        ignore line: [Found candidate GCC installation: /usr/lib64/gcc/x86_64-suse-linux/7]
+        ignore line: [Selected GCC installation: /usr/lib64/gcc/x86_64-suse-linux/14]
+        ignore line: [Candidate multilib: .]
+        ignore line: [@m64]
+        ignore line: [Selected multilib: .]
+        ignore line: [@m64]
+        ignore line: [Found HIP installation: /opt/rocm  version 6.3.42134]
+        ignore line: [ (in-process)]
+        ignore line: [ "/opt/cray/pe/cce/20.0.0/cce-clang/x86_64/bin/clang-20" -cc1 -triple x86_64-unknown-linux-gnu -mllvm -cray-omp-opt-fork-call -mllvm -cray-omp-parallel-opt-call -mllvm -cray-openmp-rename-outlined -fcray-gpu -flocal-restrict -mllvm -cray-enhanced-asm=1 -fenhanced-asm=1 -mllvm -cray-enhanced-ir=1 -fenhanced-ir=1 -fomp-local-offload-table -ffortran -emit-obj -disable-free -clear-ast-before-backend -main-file-name CMakeCCompilerABI.c -mrelocation-model static -mframe-pointer=all -fmath-errno -ffp-contract=on -fno-rounding-math -mconstructor-aliases -funwind-tables=2 -target-cpu znver2 -debugger-tuning=gdb -fdebug-compilation-dir=/pfs/lustrep4/users/mariotcl/Validation-Tcheby/ThirdParty/fftw-3.3.10-cray/build/CMakeFiles/CMakeScratch/TryCompile-MlhkBf -v -fcoverage-compilation-dir=/pfs/lustrep4/users/mariotcl/Validation-Tcheby/ThirdParty/fftw-3.3.10-cray/build/CMakeFiles/CMakeScratch/TryCompile-MlhkBf -resource-dir /opt/cray/pe/cce/20.0.0/cce-clang/x86_64/lib/clang/20 -isystem /opt/cray/pe/cce/20.0.0/cce-clang/x86_64/lib/clang/20/include -isystem /opt/cray/pe/cce/20.0.0/cce/x86_64/include/craylibs -D __CRAY_X86_ROME -D __CRAY_NONE -D __CRAYXT_COMPUTE_LINUX_TARGET -I /opt/cray/pe/mpich/9.0.1/ofi/cray/20.0/include -I /opt/cray/pe/libsci/25.09.0/CRAY/20.0/x86_64/include -I /opt/cray/pe/dsmml/0.3.1/dsmml//include -internal-isystem /opt/cray/pe/cce/20.0.0/cce-clang/x86_64/lib/clang/20/include -internal-isystem /usr/local/include -internal-isystem /usr/lib64/gcc/x86_64-suse-linux/14/../../../../x86_64-suse-linux/include -internal-externc-isystem /include -internal-externc-isystem /usr/include -ferror-limit 19 -fgnuc-version=4.2.1 -fskip-odr-check-in-gmf -faddrsig -D__GCC_HAVE_DWARF2_CFI_ASM=1 -o CMakeFiles/cmTC_2e436.dir/CMakeCCompilerABI.c.o -x c /usr/share/cmake/Modules/CMakeCCompilerABI.c]
+        ignore line: [clang -cc1 version 20.1.6 based upon LLVM 20.1.6 default target x86_64-unknown-linux-gnu]
+        ignore line: [ignoring nonexistent directory "/include"]
+        ignore line: [ignoring duplicate directory "/opt/cray/pe/cce/20.0.0/cce-clang/x86_64/lib/clang/20/include"]
+        ignore line: [#include "..." search starts here:]
+        ignore line: [#include <...> search starts here:]
+        ignore line: [ /opt/cray/pe/mpich/9.0.1/ofi/cray/20.0/include]
+        ignore line: [ /opt/cray/pe/libsci/25.09.0/CRAY/20.0/x86_64/include]
+        ignore line: [ /opt/cray/pe/dsmml/0.3.1/dsmml//include]
+        ignore line: [ /opt/cray/pe/cce/20.0.0/cce-clang/x86_64/lib/clang/20/include]
+        ignore line: [ /opt/cray/pe/cce/20.0.0/cce/x86_64/include/craylibs]
+        ignore line: [ /usr/local/include]
+        ignore line: [ /usr/lib64/gcc/x86_64-suse-linux/14/../../../../x86_64-suse-linux/include]
+        ignore line: [ /usr/include]
+        ignore line: [End of search list.]
+        ignore line: [Linking C executable cmTC_2e436]
+        ignore line: [/usr/bin/cmake -E cmake_link_script CMakeFiles/cmTC_2e436.dir/link.txt --verbose=1]
+        ignore line: [/opt/cray/pe/craype/2.7.34/bin/cc  -v -dynamic CMakeFiles/cmTC_2e436.dir/CMakeCCompilerABI.c.o -o cmTC_2e436 ]
+        ignore line: [Cray clang version 20.0.0  (8a1c0a28f36ae0bf2fce3f49eb977f008b7bbf87)]
+        ignore line: [Target: x86_64-unknown-linux-gnu]
+        ignore line: [Thread model: posix]
+        ignore line: [InstalledDir: /opt/cray/pe/cce/20.0.0/cce-clang/x86_64/bin]
+        ignore line: [Build config: +assertions]
+        ignore line: [Found candidate GCC installation: /usr/lib64/gcc/x86_64-suse-linux/12]
+        ignore line: [Found candidate GCC installation: /usr/lib64/gcc/x86_64-suse-linux/13]
+        ignore line: [Found candidate GCC installation: /usr/lib64/gcc/x86_64-suse-linux/14]
+        ignore line: [Found candidate GCC installation: /usr/lib64/gcc/x86_64-suse-linux/7]
+        ignore line: [Selected GCC installation: /usr/lib64/gcc/x86_64-suse-linux/14]
+        ignore line: [Candidate multilib: .]
+        ignore line: [@m64]
+        ignore line: [Selected multilib: .]
+        ignore line: [@m64]
+        ignore line: [Found HIP installation: /opt/rocm  version 6.3.42134]
+        link line: [ "/opt/cray/pe/cce/20.0.0/cce-clang/x86_64/bin/ld.lld" --hash-style=gnu --eh-frame-hdr -m elf_x86_64 -dynamic-linker /lib64/ld-linux-x86-64.so.2 -o cmTC_2e436 /usr/lib64/gcc/x86_64-suse-linux/14/../../../../lib64/crt1.o /usr/lib64/gcc/x86_64-suse-linux/14/../../../../lib64/crti.o /opt/cray/pe/cce/20.0.0/cce-clang/x86_64/lib/clang/20/lib/linux/clang_rt.crtbegin-x86_64.o /usr/lib64/gcc/x86_64-suse-linux/14/crtfastmath.o -L/opt/cray/pe/mpich/9.0.1/ofi/cray/20.0/lib -L/opt/cray/pe/libsci/25.09.0/CRAY/20.0/x86_64/lib -L/opt/cray/pe/dsmml/0.3.1/dsmml//lib -L/opt/cray/pe/cce/20.0.0/cce/x86_64/lib/pkgconfig/../ -L/usr/lib64/gcc/x86_64-suse-linux/14 -L/usr/lib64/gcc/x86_64-suse-linux/14/../../../../lib64 -L/lib/../lib64 -L/usr/lib/../lib64 -L/usr/lib64/gcc/x86_64-suse-linux/14/../../../../x86_64-suse-linux/lib -L/lib -L/usr/lib -plugin-opt=mcpu=znver2 -plugin-opt=lto=0 -plugin-opt=defaults=cray -plugin-opt=mllvm=-cray-math-precision=none -rpath=/opt/cray/pe/cce/20.0.0/cce/x86_64/lib CMakeFiles/cmTC_2e436.dir/CMakeCCompilerABI.c.o --as-needed -lsci_cray_mpi --no-as-needed --as-needed -lmpi_cray --no-as-needed --as-needed -lsci_cray --no-as-needed -ldl --as-needed -ldsmml --no-as-needed -lxpmem -lstdc++ --as-needed -lpgas-shmem --no-as-needed -lquadmath -lmodules -lfi -lcraymath -lf -lu -lcsup --as-needed -lpthread -latomic --no-as-needed --as-needed -lm --no-as-needed --disable-new-dtags /opt/cray/pe/cce/20.0.0/cce/x86_64/lib/no_mmap.o /opt/cray/pe/cce/20.0.0/cce-clang/x86_64/lib/clang/20/lib/linux/libclang_rt.builtins-x86_64.a --as-needed -L/opt/cray/pe/cce/20.0.0/cce-clang/x86_64/lib -rpath=/opt/cray/pe/cce/20.0.0/cce-clang/x86_64/lib /opt/cray/pe/cce/20.0.0/cce-clang/x86_64/lib/libunwind.so -lunwind --no-as-needed -lc /opt/cray/pe/cce/20.0.0/cce-clang/x86_64/lib/clang/20/lib/linux/libclang_rt.builtins-x86_64.a --as-needed -L/opt/cray/pe/cce/20.0.0/cce-clang/x86_64/lib -rpath=/opt/cray/pe/cce/20.0.0/cce-clang/x86_64/lib /opt/cray/pe/cce/20.0.0/cce-clang/x86_64/lib/libunwind.so -lunwind --no-as-needed /opt/cray/pe/cce/20.0.0/cce-clang/x86_64/lib/clang/20/lib/linux/clang_rt.crtend-x86_64.o /usr/lib64/gcc/x86_64-suse-linux/14/../../../../lib64/crtn.o]
+          arg [/opt/cray/pe/cce/20.0.0/cce-clang/x86_64/bin/ld.lld] ==> ignore
+          arg [--hash-style=gnu] ==> ignore
+          arg [--eh-frame-hdr] ==> ignore
+          arg [-m] ==> ignore
+          arg [elf_x86_64] ==> ignore
+          arg [-dynamic-linker] ==> ignore
+          arg [/lib64/ld-linux-x86-64.so.2] ==> ignore
+          arg [-o] ==> ignore
+          arg [cmTC_2e436] ==> ignore
+          arg [/usr/lib64/gcc/x86_64-suse-linux/14/../../../../lib64/crt1.o] ==> obj [/usr/lib64/gcc/x86_64-suse-linux/14/../../../../lib64/crt1.o]
+          arg [/usr/lib64/gcc/x86_64-suse-linux/14/../../../../lib64/crti.o] ==> obj [/usr/lib64/gcc/x86_64-suse-linux/14/../../../../lib64/crti.o]
+          arg [/opt/cray/pe/cce/20.0.0/cce-clang/x86_64/lib/clang/20/lib/linux/clang_rt.crtbegin-x86_64.o] ==> obj [/opt/cray/pe/cce/20.0.0/cce-clang/x86_64/lib/clang/20/lib/linux/clang_rt.crtbegin-x86_64.o]
+          arg [/usr/lib64/gcc/x86_64-suse-linux/14/crtfastmath.o] ==> obj [/usr/lib64/gcc/x86_64-suse-linux/14/crtfastmath.o]
+          arg [-L/opt/cray/pe/mpich/9.0.1/ofi/cray/20.0/lib] ==> dir [/opt/cray/pe/mpich/9.0.1/ofi/cray/20.0/lib]
+          arg [-L/opt/cray/pe/libsci/25.09.0/CRAY/20.0/x86_64/lib] ==> dir [/opt/cray/pe/libsci/25.09.0/CRAY/20.0/x86_64/lib]
+          arg [-L/opt/cray/pe/dsmml/0.3.1/dsmml//lib] ==> dir [/opt/cray/pe/dsmml/0.3.1/dsmml//lib]
+          arg [-L/opt/cray/pe/cce/20.0.0/cce/x86_64/lib/pkgconfig/../] ==> dir [/opt/cray/pe/cce/20.0.0/cce/x86_64/lib/pkgconfig/../]
+          arg [-L/usr/lib64/gcc/x86_64-suse-linux/14] ==> dir [/usr/lib64/gcc/x86_64-suse-linux/14]
+          arg [-L/usr/lib64/gcc/x86_64-suse-linux/14/../../../../lib64] ==> dir [/usr/lib64/gcc/x86_64-suse-linux/14/../../../../lib64]
+          arg [-L/lib/../lib64] ==> dir [/lib/../lib64]
+          arg [-L/usr/lib/../lib64] ==> dir [/usr/lib/../lib64]
+          arg [-L/usr/lib64/gcc/x86_64-suse-linux/14/../../../../x86_64-suse-linux/lib] ==> dir [/usr/lib64/gcc/x86_64-suse-linux/14/../../../../x86_64-suse-linux/lib]
+          arg [-L/lib] ==> dir [/lib]
+          arg [-L/usr/lib] ==> dir [/usr/lib]
+          arg [-plugin-opt=mcpu=znver2] ==> ignore
+          arg [-plugin-opt=lto=0] ==> ignore
+          arg [-plugin-opt=defaults=cray] ==> ignore
+          arg [-plugin-opt=mllvm=-cray-math-precision=none] ==> ignore
+          arg [-rpath=/opt/cray/pe/cce/20.0.0/cce/x86_64/lib] ==> ignore
+          arg [CMakeFiles/cmTC_2e436.dir/CMakeCCompilerABI.c.o] ==> ignore
+          arg [--as-needed] ==> ignore
+          arg [-lsci_cray_mpi] ==> lib [sci_cray_mpi]
+          arg [--no-as-needed] ==> ignore
+          arg [--as-needed] ==> ignore
+          arg [-lmpi_cray] ==> lib [mpi_cray]
+          arg [--no-as-needed] ==> ignore
+          arg [--as-needed] ==> ignore
+          arg [-lsci_cray] ==> lib [sci_cray]
+          arg [--no-as-needed] ==> ignore
+          arg [-ldl] ==> lib [dl]
+          arg [--as-needed] ==> ignore
+          arg [-ldsmml] ==> lib [dsmml]
+          arg [--no-as-needed] ==> ignore
+          arg [-lxpmem] ==> lib [xpmem]
+          arg [-lstdc++] ==> lib [stdc++]
+          arg [--as-needed] ==> ignore
+          arg [-lpgas-shmem] ==> lib [pgas-shmem]
+          arg [--no-as-needed] ==> ignore
+          arg [-lquadmath] ==> lib [quadmath]
+          arg [-lmodules] ==> lib [modules]
+          arg [-lfi] ==> lib [fi]
+          arg [-lcraymath] ==> lib [craymath]
+          arg [-lf] ==> lib [f]
+          arg [-lu] ==> lib [u]
+          arg [-lcsup] ==> lib [csup]
+          arg [--as-needed] ==> ignore
+          arg [-lpthread] ==> lib [pthread]
+          arg [-latomic] ==> lib [atomic]
+          arg [--no-as-needed] ==> ignore
+          arg [--as-needed] ==> ignore
+          arg [-lm] ==> lib [m]
+          arg [--no-as-needed] ==> ignore
+          arg [--disable-new-dtags] ==> ignore
+          arg [/opt/cray/pe/cce/20.0.0/cce/x86_64/lib/no_mmap.o] ==> obj [/opt/cray/pe/cce/20.0.0/cce/x86_64/lib/no_mmap.o]
+          arg [/opt/cray/pe/cce/20.0.0/cce-clang/x86_64/lib/clang/20/lib/linux/libclang_rt.builtins-x86_64.a] ==> lib [/opt/cray/pe/cce/20.0.0/cce-clang/x86_64/lib/clang/20/lib/linux/libclang_rt.builtins-x86_64.a]
+          arg [--as-needed] ==> ignore
+          arg [-L/opt/cray/pe/cce/20.0.0/cce-clang/x86_64/lib] ==> dir [/opt/cray/pe/cce/20.0.0/cce-clang/x86_64/lib]
+          arg [-rpath=/opt/cray/pe/cce/20.0.0/cce-clang/x86_64/lib] ==> ignore
+          arg [/opt/cray/pe/cce/20.0.0/cce-clang/x86_64/lib/libunwind.so] ==> ignore
+          arg [-lunwind] ==> lib [unwind]
+          arg [--no-as-needed] ==> ignore
+          arg [-lc] ==> lib [c]
+          arg [/opt/cray/pe/cce/20.0.0/cce-clang/x86_64/lib/clang/20/lib/linux/libclang_rt.builtins-x86_64.a] ==> lib [/opt/cray/pe/cce/20.0.0/cce-clang/x86_64/lib/clang/20/lib/linux/libclang_rt.builtins-x86_64.a]
+          arg [--as-needed] ==> ignore
+          arg [-L/opt/cray/pe/cce/20.0.0/cce-clang/x86_64/lib] ==> dir [/opt/cray/pe/cce/20.0.0/cce-clang/x86_64/lib]
+          arg [-rpath=/opt/cray/pe/cce/20.0.0/cce-clang/x86_64/lib] ==> ignore
+          arg [/opt/cray/pe/cce/20.0.0/cce-clang/x86_64/lib/libunwind.so] ==> ignore
+          arg [-lunwind] ==> lib [unwind]
+          arg [--no-as-needed] ==> ignore
+          arg [/opt/cray/pe/cce/20.0.0/cce-clang/x86_64/lib/clang/20/lib/linux/clang_rt.crtend-x86_64.o] ==> obj [/opt/cray/pe/cce/20.0.0/cce-clang/x86_64/lib/clang/20/lib/linux/clang_rt.crtend-x86_64.o]
+          arg [/usr/lib64/gcc/x86_64-suse-linux/14/../../../../lib64/crtn.o] ==> obj [/usr/lib64/gcc/x86_64-suse-linux/14/../../../../lib64/crtn.o]
+        remove lib [/opt/cray/pe/cce/20.0.0/cce-clang/x86_64/lib/clang/20/lib/linux/libclang_rt.builtins-x86_64.a]
+        remove lib [/opt/cray/pe/cce/20.0.0/cce-clang/x86_64/lib/clang/20/lib/linux/libclang_rt.builtins-x86_64.a]
+        collapse obj [/usr/lib64/gcc/x86_64-suse-linux/14/../../../../lib64/crt1.o] ==> [/usr/lib64/crt1.o]
+        collapse obj [/usr/lib64/gcc/x86_64-suse-linux/14/../../../../lib64/crti.o] ==> [/usr/lib64/crti.o]
+        collapse obj [/usr/lib64/gcc/x86_64-suse-linux/14/../../../../lib64/crtn.o] ==> [/usr/lib64/crtn.o]
+        collapse library dir [/opt/cray/pe/mpich/9.0.1/ofi/cray/20.0/lib] ==> [/opt/cray/pe/mpich/9.0.1/ofi/cray/20.0/lib]
+        collapse library dir [/opt/cray/pe/libsci/25.09.0/CRAY/20.0/x86_64/lib] ==> [/opt/cray/pe/libsci/25.09.0/CRAY/20.0/x86_64/lib]
+        collapse library dir [/opt/cray/pe/dsmml/0.3.1/dsmml//lib] ==> [/opt/cray/pe/dsmml/0.3.1/dsmml/lib]
+        collapse library dir [/opt/cray/pe/cce/20.0.0/cce/x86_64/lib/pkgconfig/../] ==> [/opt/cray/pe/cce/20.0.0/cce/x86_64/lib]
+        collapse library dir [/usr/lib64/gcc/x86_64-suse-linux/14] ==> [/usr/lib64/gcc/x86_64-suse-linux/14]
+        collapse library dir [/usr/lib64/gcc/x86_64-suse-linux/14/../../../../lib64] ==> [/usr/lib64]
+        collapse library dir [/lib/../lib64] ==> [/lib64]
+        collapse library dir [/usr/lib/../lib64] ==> [/usr/lib64]
+        collapse library dir [/usr/lib64/gcc/x86_64-suse-linux/14/../../../../x86_64-suse-linux/lib] ==> [/usr/x86_64-suse-linux/lib]
+        collapse library dir [/lib] ==> [/lib]
+        collapse library dir [/usr/lib] ==> [/usr/lib]
+        collapse library dir [/opt/cray/pe/cce/20.0.0/cce-clang/x86_64/lib] ==> [/opt/cray/pe/cce/20.0.0/cce-clang/x86_64/lib]
+        collapse library dir [/opt/cray/pe/cce/20.0.0/cce-clang/x86_64/lib] ==> [/opt/cray/pe/cce/20.0.0/cce-clang/x86_64/lib]
+        implicit libs: [sci_cray_mpi;mpi_cray;sci_cray;dl;dsmml;xpmem;stdc++;pgas-shmem;quadmath;modules;fi;craymath;f;u;csup;pthread;atomic;m;unwind;c;unwind]
+        implicit objs: [/usr/lib64/crt1.o;/usr/lib64/crti.o;/opt/cray/pe/cce/20.0.0/cce-clang/x86_64/lib/clang/20/lib/linux/clang_rt.crtbegin-x86_64.o;/usr/lib64/gcc/x86_64-suse-linux/14/crtfastmath.o;/opt/cray/pe/cce/20.0.0/cce/x86_64/lib/no_mmap.o;/opt/cray/pe/cce/20.0.0/cce-clang/x86_64/lib/clang/20/lib/linux/clang_rt.crtend-x86_64.o;/usr/lib64/crtn.o]
+        implicit dirs: [/opt/cray/pe/mpich/9.0.1/ofi/cray/20.0/lib;/opt/cray/pe/libsci/25.09.0/CRAY/20.0/x86_64/lib;/opt/cray/pe/dsmml/0.3.1/dsmml/lib;/opt/cray/pe/cce/20.0.0/cce/x86_64/lib;/usr/lib64/gcc/x86_64-suse-linux/14;/usr/lib64;/lib64;/usr/x86_64-suse-linux/lib;/lib;/usr/lib;/opt/cray/pe/cce/20.0.0/cce-clang/x86_64/lib]
+        implicit fwks: []
+      
+      
+  -
+    kind: "try_compile-v1"
+    backtrace:
+      - "/usr/share/cmake/Modules/CMakeDetermineCompilerABI.cmake:57 (try_compile)"
+      - "/usr/share/cmake/Modules/CMakeTestCXXCompiler.cmake:26 (CMAKE_DETERMINE_COMPILER_ABI)"
+      - "CMakeLists.txt:7 (project)"
+    checks:
+      - "Detecting CXX compiler ABI info"
+    directories:
+      source: "/users/mariotcl/Validation-Tcheby/ThirdParty/fftw-3.3.10-cray/build/CMakeFiles/CMakeScratch/TryCompile-E5TYEO"
+      binary: "/users/mariotcl/Validation-Tcheby/ThirdParty/fftw-3.3.10-cray/build/CMakeFiles/CMakeScratch/TryCompile-E5TYEO"
+    cmakeVariables:
+      CMAKE_CXX_FLAGS: ""
+    buildResult:
+      variable: "CMAKE_CXX_ABI_COMPILED"
+      cached: true
+      stdout: |
+        Change Dir: '/users/mariotcl/Validation-Tcheby/ThirdParty/fftw-3.3.10-cray/build/CMakeFiles/CMakeScratch/TryCompile-E5TYEO'
+        
+        Run Build Command(s): /usr/bin/cmake -E env VERBOSE=1 /usr/bin/gmake -f Makefile cmTC_e642f/fast
+        /usr/bin/gmake  -f CMakeFiles/cmTC_e642f.dir/build.make CMakeFiles/cmTC_e642f.dir/build
+        gmake[1]: Entering directory '/pfs/lustrep4/users/mariotcl/Validation-Tcheby/ThirdParty/fftw-3.3.10-cray/build/CMakeFiles/CMakeScratch/TryCompile-E5TYEO'
+        Building CXX object CMakeFiles/cmTC_e642f.dir/CMakeCXXCompilerABI.cpp.o
+        /opt/cray/pe/craype/2.7.34/bin/CC   -v -o CMakeFiles/cmTC_e642f.dir/CMakeCXXCompilerABI.cpp.o -c /usr/share/cmake/Modules/CMakeCXXCompilerABI.cpp
+        Cray clang version 20.0.0  (8a1c0a28f36ae0bf2fce3f49eb977f008b7bbf87)
+        Target: x86_64-unknown-linux-gnu
+        Thread model: posix
+        InstalledDir: /opt/cray/pe/cce/20.0.0/cce-clang/x86_64/bin
+        Build config: +assertions
+        Found candidate GCC installation: /usr/lib64/gcc/x86_64-suse-linux/12
+        Found candidate GCC installation: /usr/lib64/gcc/x86_64-suse-linux/13
+        Found candidate GCC installation: /usr/lib64/gcc/x86_64-suse-linux/14
+        Found candidate GCC installation: /usr/lib64/gcc/x86_64-suse-linux/7
+        Selected GCC installation: /usr/lib64/gcc/x86_64-suse-linux/14
+        Candidate multilib: .;@m64
+        Selected multilib: .;@m64
+        Found HIP installation: /opt/rocm, version 6.3.42134
+         (in-process)
+         "/opt/cray/pe/cce/20.0.0/cce-clang/x86_64/bin/clang-20" -cc1 -triple x86_64-unknown-linux-gnu -mllvm -cray-omp-opt-fork-call -mllvm -cray-omp-parallel-opt-call -mllvm -cray-openmp-rename-outlined -fcray-gpu -flocal-restrict -mllvm -cray-enhanced-asm=1 -fenhanced-asm=1 -mllvm -cray-enhanced-ir=1 -fenhanced-ir=1 -fomp-local-offload-table -ffortran -emit-obj -disable-free -clear-ast-before-backend -main-file-name CMakeCXXCompilerABI.cpp -mrelocation-model static -mframe-pointer=all -fmath-errno -ffp-contract=on -fno-rounding-math -mconstructor-aliases -funwind-tables=2 -target-cpu znver2 -debugger-tuning=gdb -fdebug-compilation-dir=/pfs/lustrep4/users/mariotcl/Validation-Tcheby/ThirdParty/fftw-3.3.10-cray/build/CMakeFiles/CMakeScratch/TryCompile-E5TYEO -v -fcoverage-compilation-dir=/pfs/lustrep4/users/mariotcl/Validation-Tcheby/ThirdParty/fftw-3.3.10-cray/build/CMakeFiles/CMakeScratch/TryCompile-E5TYEO -resource-dir /opt/cray/pe/cce/20.0.0/cce-clang/x86_64/lib/clang/20 -isystem /opt/cray/pe/cce/20.0.0/cce-clang/x86_64/lib/clang/20/include -isystem /opt/cray/pe/cce/20.0.0/cce/x86_64/include/craylibs -D __CRAY_X86_ROME -D __CRAY_NONE -D __CRAYXT_COMPUTE_LINUX_TARGET -I /opt/cray/pe/mpich/9.0.1/ofi/cray/20.0/include -I /opt/cray/pe/libsci/25.09.0/CRAY/20.0/x86_64/include -I /opt/cray/pe/dsmml/0.3.1/dsmml//include -internal-isystem /usr/lib64/gcc/x86_64-suse-linux/14/../../../../include/c++/14 -internal-isystem /usr/lib64/gcc/x86_64-suse-linux/14/../../../../include/c++/14/x86_64-suse-linux -internal-isystem /usr/lib64/gcc/x86_64-suse-linux/14/../../../../include/c++/14/backward -internal-isystem /opt/cray/pe/cce/20.0.0/cce-clang/x86_64/lib/clang/20/include -internal-isystem /usr/local/include -internal-isystem /usr/lib64/gcc/x86_64-suse-linux/14/../../../../x86_64-suse-linux/include -internal-externc-isystem /include -internal-externc-isystem /usr/include -fdeprecated-macro -ferror-limit 19 -fgnuc-version=4.2.1 -fskip-odr-check-in-gmf -fcxx-exceptions -fexceptions -faddrsig -D__GCC_HAVE_DWARF2_CFI_ASM=1 -o CMakeFiles/cmTC_e642f.dir/CMakeCXXCompilerABI.cpp.o -x c++ /usr/share/cmake/Modules/CMakeCXXCompilerABI.cpp
+        clang -cc1 version 20.1.6 based upon LLVM 20.1.6 default target x86_64-unknown-linux-gnu
+        ignoring nonexistent directory "/include"
+        ignoring duplicate directory "/opt/cray/pe/cce/20.0.0/cce-clang/x86_64/lib/clang/20/include"
+        #include "..." search starts here:
+        #include <...> search starts here:
+         /opt/cray/pe/mpich/9.0.1/ofi/cray/20.0/include
+         /opt/cray/pe/libsci/25.09.0/CRAY/20.0/x86_64/include
+         /opt/cray/pe/dsmml/0.3.1/dsmml//include
+         /opt/cray/pe/cce/20.0.0/cce-clang/x86_64/lib/clang/20/include
+         /opt/cray/pe/cce/20.0.0/cce/x86_64/include/craylibs
+         /usr/lib64/gcc/x86_64-suse-linux/14/../../../../include/c++/14
+         /usr/lib64/gcc/x86_64-suse-linux/14/../../../../include/c++/14/x86_64-suse-linux
+         /usr/lib64/gcc/x86_64-suse-linux/14/../../../../include/c++/14/backward
+         /usr/local/include
+         /usr/lib64/gcc/x86_64-suse-linux/14/../../../../x86_64-suse-linux/include
+         /usr/include
+        End of search list.
+        Linking CXX executable cmTC_e642f
+        /usr/bin/cmake -E cmake_link_script CMakeFiles/cmTC_e642f.dir/link.txt --verbose=1
+        /opt/cray/pe/craype/2.7.34/bin/CC  -v -dynamic CMakeFiles/cmTC_e642f.dir/CMakeCXXCompilerABI.cpp.o -o cmTC_e642f 
+        Cray clang version 20.0.0  (8a1c0a28f36ae0bf2fce3f49eb977f008b7bbf87)
+        Target: x86_64-unknown-linux-gnu
+        Thread model: posix
+        InstalledDir: /opt/cray/pe/cce/20.0.0/cce-clang/x86_64/bin
+        Build config: +assertions
+        Found candidate GCC installation: /usr/lib64/gcc/x86_64-suse-linux/12
+        Found candidate GCC installation: /usr/lib64/gcc/x86_64-suse-linux/13
+        Found candidate GCC installation: /usr/lib64/gcc/x86_64-suse-linux/14
+        Found candidate GCC installation: /usr/lib64/gcc/x86_64-suse-linux/7
+        Selected GCC installation: /usr/lib64/gcc/x86_64-suse-linux/14
+        Candidate multilib: .;@m64
+        Selected multilib: .;@m64
+        Found HIP installation: /opt/rocm, version 6.3.42134
+         "/opt/cray/pe/cce/20.0.0/cce-clang/x86_64/bin/ld.lld" --hash-style=gnu --eh-frame-hdr -m elf_x86_64 -dynamic-linker /lib64/ld-linux-x86-64.so.2 -o cmTC_e642f /usr/lib64/gcc/x86_64-suse-linux/14/../../../../lib64/crt1.o /usr/lib64/gcc/x86_64-suse-linux/14/../../../../lib64/crti.o /opt/cray/pe/cce/20.0.0/cce-clang/x86_64/lib/clang/20/lib/linux/clang_rt.crtbegin-x86_64.o /usr/lib64/gcc/x86_64-suse-linux/14/crtfastmath.o -L/opt/cray/pe/mpich/9.0.1/ofi/cray/20.0/lib -L/opt/cray/pe/libsci/25.09.0/CRAY/20.0/x86_64/lib -L/opt/cray/pe/dsmml/0.3.1/dsmml//lib -L/opt/cray/pe/cce/20.0.0/cce/x86_64/lib/pkgconfig/../ -L/usr/lib64/gcc/x86_64-suse-linux/14 -L/usr/lib64/gcc/x86_64-suse-linux/14/../../../../lib64 -L/lib/../lib64 -L/usr/lib/../lib64 -L/usr/lib64/gcc/x86_64-suse-linux/14/../../../../x86_64-suse-linux/lib -L/lib -L/usr/lib -plugin-opt=mcpu=znver2 -plugin-opt=lto=0 -plugin-opt=defaults=cray -plugin-opt=mllvm=-cray-math-precision=none -rpath=/opt/cray/pe/cce/20.0.0/cce/x86_64/lib CMakeFiles/cmTC_e642f.dir/CMakeCXXCompilerABI.cpp.o --as-needed -lsci_cray_mpi --no-as-needed --as-needed -lmpi_cray --no-as-needed --as-needed -lsci_cray --no-as-needed -ldl --as-needed -ldsmml --no-as-needed -lxpmem -lstdc++ --as-needed -lpgas-shmem --no-as-needed -lquadmath -lmodules -lfi -lcraymath -lf -lu -lcsup --as-needed -lpthread -latomic --no-as-needed --as-needed -lm --no-as-needed --disable-new-dtags /opt/cray/pe/cce/20.0.0/cce/x86_64/lib/no_mmap.o -lstdc++ -lm /opt/cray/pe/cce/20.0.0/cce-clang/x86_64/lib/clang/20/lib/linux/libclang_rt.builtins-x86_64.a --as-needed -L/opt/cray/pe/cce/20.0.0/cce-clang/x86_64/lib -rpath=/opt/cray/pe/cce/20.0.0/cce-clang/x86_64/lib /opt/cray/pe/cce/20.0.0/cce-clang/x86_64/lib/libunwind.so -lunwind --no-as-needed -lc /opt/cray/pe/cce/20.0.0/cce-clang/x86_64/lib/clang/20/lib/linux/libclang_rt.builtins-x86_64.a --as-needed -L/opt/cray/pe/cce/20.0.0/cce-clang/x86_64/lib -rpath=/opt/cray/pe/cce/20.0.0/cce-clang/x86_64/lib /opt/cray/pe/cce/20.0.0/cce-clang/x86_64/lib/libunwind.so -lunwind --no-as-needed /opt/cray/pe/cce/20.0.0/cce-clang/x86_64/lib/clang/20/lib/linux/clang_rt.crtend-x86_64.o /usr/lib64/gcc/x86_64-suse-linux/14/../../../../lib64/crtn.o
+        gmake[1]: Leaving directory '/pfs/lustrep4/users/mariotcl/Validation-Tcheby/ThirdParty/fftw-3.3.10-cray/build/CMakeFiles/CMakeScratch/TryCompile-E5TYEO'
+        
+      exitCode: 0
+  -
+    kind: "message-v1"
+    backtrace:
+      - "/usr/share/cmake/Modules/CMakeDetermineCompilerABI.cmake:127 (message)"
+      - "/usr/share/cmake/Modules/CMakeTestCXXCompiler.cmake:26 (CMAKE_DETERMINE_COMPILER_ABI)"
+      - "CMakeLists.txt:7 (project)"
+    message: |
+      Parsed CXX implicit include dir info: rv=done
+        found start of include info
+        found start of implicit include info
+          add: [/opt/cray/pe/mpich/9.0.1/ofi/cray/20.0/include]
+          add: [/opt/cray/pe/libsci/25.09.0/CRAY/20.0/x86_64/include]
+          add: [/opt/cray/pe/dsmml/0.3.1/dsmml//include]
+          add: [/opt/cray/pe/cce/20.0.0/cce-clang/x86_64/lib/clang/20/include]
+          add: [/opt/cray/pe/cce/20.0.0/cce/x86_64/include/craylibs]
+          add: [/usr/lib64/gcc/x86_64-suse-linux/14/../../../../include/c++/14]
+          add: [/usr/lib64/gcc/x86_64-suse-linux/14/../../../../include/c++/14/x86_64-suse-linux]
+          add: [/usr/lib64/gcc/x86_64-suse-linux/14/../../../../include/c++/14/backward]
+          add: [/usr/local/include]
+          add: [/usr/lib64/gcc/x86_64-suse-linux/14/../../../../x86_64-suse-linux/include]
+          add: [/usr/include]
+        end of search list found
+        collapse include dir [/opt/cray/pe/mpich/9.0.1/ofi/cray/20.0/include] ==> [/opt/cray/pe/mpich/9.0.1/ofi/cray/20.0/include]
+        collapse include dir [/opt/cray/pe/libsci/25.09.0/CRAY/20.0/x86_64/include] ==> [/opt/cray/pe/libsci/25.09.0/CRAY/20.0/x86_64/include]
+        collapse include dir [/opt/cray/pe/dsmml/0.3.1/dsmml//include] ==> [/opt/cray/pe/dsmml/0.3.1/dsmml/include]
+        collapse include dir [/opt/cray/pe/cce/20.0.0/cce-clang/x86_64/lib/clang/20/include] ==> [/opt/cray/pe/cce/20.0.0/cce-clang/x86_64/lib/clang/20/include]
+        collapse include dir [/opt/cray/pe/cce/20.0.0/cce/x86_64/include/craylibs] ==> [/opt/cray/pe/cce/20.0.0/cce/x86_64/include/craylibs]
+        collapse include dir [/usr/lib64/gcc/x86_64-suse-linux/14/../../../../include/c++/14] ==> [/usr/include/c++/14]
+        collapse include dir [/usr/lib64/gcc/x86_64-suse-linux/14/../../../../include/c++/14/x86_64-suse-linux] ==> [/usr/include/c++/14/x86_64-suse-linux]
+        collapse include dir [/usr/lib64/gcc/x86_64-suse-linux/14/../../../../include/c++/14/backward] ==> [/usr/include/c++/14/backward]
+        collapse include dir [/usr/local/include] ==> [/usr/local/include]
+        collapse include dir [/usr/lib64/gcc/x86_64-suse-linux/14/../../../../x86_64-suse-linux/include] ==> [/usr/x86_64-suse-linux/include]
+        collapse include dir [/usr/include] ==> [/usr/include]
+        implicit include dirs: [/opt/cray/pe/mpich/9.0.1/ofi/cray/20.0/include;/opt/cray/pe/libsci/25.09.0/CRAY/20.0/x86_64/include;/opt/cray/pe/dsmml/0.3.1/dsmml/include;/opt/cray/pe/cce/20.0.0/cce-clang/x86_64/lib/clang/20/include;/opt/cray/pe/cce/20.0.0/cce/x86_64/include/craylibs;/usr/include/c++/14;/usr/include/c++/14/x86_64-suse-linux;/usr/include/c++/14/backward;/usr/local/include;/usr/x86_64-suse-linux/include;/usr/include]
+      
+      
+  -
+    kind: "message-v1"
+    backtrace:
+      - "/usr/share/cmake/Modules/CMakeDetermineCompilerABI.cmake:159 (message)"
+      - "/usr/share/cmake/Modules/CMakeTestCXXCompiler.cmake:26 (CMAKE_DETERMINE_COMPILER_ABI)"
+      - "CMakeLists.txt:7 (project)"
+    message: |
+      Parsed CXX implicit link information:
+        link line regex: [^( *|.*[/\\])(ld|CMAKE_LINK_STARTFILE-NOTFOUND|([^/\\]+-)?ld|collect2)[^/\\]*( |$)]
+        ignore line: [Change Dir: '/users/mariotcl/Validation-Tcheby/ThirdParty/fftw-3.3.10-cray/build/CMakeFiles/CMakeScratch/TryCompile-E5TYEO']
+        ignore line: []
+        ignore line: [Run Build Command(s): /usr/bin/cmake -E env VERBOSE=1 /usr/bin/gmake -f Makefile cmTC_e642f/fast]
+        ignore line: [/usr/bin/gmake  -f CMakeFiles/cmTC_e642f.dir/build.make CMakeFiles/cmTC_e642f.dir/build]
+        ignore line: [gmake[1]: Entering directory '/pfs/lustrep4/users/mariotcl/Validation-Tcheby/ThirdParty/fftw-3.3.10-cray/build/CMakeFiles/CMakeScratch/TryCompile-E5TYEO']
+        ignore line: [Building CXX object CMakeFiles/cmTC_e642f.dir/CMakeCXXCompilerABI.cpp.o]
+        ignore line: [/opt/cray/pe/craype/2.7.34/bin/CC   -v -o CMakeFiles/cmTC_e642f.dir/CMakeCXXCompilerABI.cpp.o -c /usr/share/cmake/Modules/CMakeCXXCompilerABI.cpp]
+        ignore line: [Cray clang version 20.0.0  (8a1c0a28f36ae0bf2fce3f49eb977f008b7bbf87)]
+        ignore line: [Target: x86_64-unknown-linux-gnu]
+        ignore line: [Thread model: posix]
+        ignore line: [InstalledDir: /opt/cray/pe/cce/20.0.0/cce-clang/x86_64/bin]
+        ignore line: [Build config: +assertions]
+        ignore line: [Found candidate GCC installation: /usr/lib64/gcc/x86_64-suse-linux/12]
+        ignore line: [Found candidate GCC installation: /usr/lib64/gcc/x86_64-suse-linux/13]
+        ignore line: [Found candidate GCC installation: /usr/lib64/gcc/x86_64-suse-linux/14]
+        ignore line: [Found candidate GCC installation: /usr/lib64/gcc/x86_64-suse-linux/7]
+        ignore line: [Selected GCC installation: /usr/lib64/gcc/x86_64-suse-linux/14]
+        ignore line: [Candidate multilib: .]
+        ignore line: [@m64]
+        ignore line: [Selected multilib: .]
+        ignore line: [@m64]
+        ignore line: [Found HIP installation: /opt/rocm  version 6.3.42134]
+        ignore line: [ (in-process)]
+        ignore line: [ "/opt/cray/pe/cce/20.0.0/cce-clang/x86_64/bin/clang-20" -cc1 -triple x86_64-unknown-linux-gnu -mllvm -cray-omp-opt-fork-call -mllvm -cray-omp-parallel-opt-call -mllvm -cray-openmp-rename-outlined -fcray-gpu -flocal-restrict -mllvm -cray-enhanced-asm=1 -fenhanced-asm=1 -mllvm -cray-enhanced-ir=1 -fenhanced-ir=1 -fomp-local-offload-table -ffortran -emit-obj -disable-free -clear-ast-before-backend -main-file-name CMakeCXXCompilerABI.cpp -mrelocation-model static -mframe-pointer=all -fmath-errno -ffp-contract=on -fno-rounding-math -mconstructor-aliases -funwind-tables=2 -target-cpu znver2 -debugger-tuning=gdb -fdebug-compilation-dir=/pfs/lustrep4/users/mariotcl/Validation-Tcheby/ThirdParty/fftw-3.3.10-cray/build/CMakeFiles/CMakeScratch/TryCompile-E5TYEO -v -fcoverage-compilation-dir=/pfs/lustrep4/users/mariotcl/Validation-Tcheby/ThirdParty/fftw-3.3.10-cray/build/CMakeFiles/CMakeScratch/TryCompile-E5TYEO -resource-dir /opt/cray/pe/cce/20.0.0/cce-clang/x86_64/lib/clang/20 -isystem /opt/cray/pe/cce/20.0.0/cce-clang/x86_64/lib/clang/20/include -isystem /opt/cray/pe/cce/20.0.0/cce/x86_64/include/craylibs -D __CRAY_X86_ROME -D __CRAY_NONE -D __CRAYXT_COMPUTE_LINUX_TARGET -I /opt/cray/pe/mpich/9.0.1/ofi/cray/20.0/include -I /opt/cray/pe/libsci/25.09.0/CRAY/20.0/x86_64/include -I /opt/cray/pe/dsmml/0.3.1/dsmml//include -internal-isystem /usr/lib64/gcc/x86_64-suse-linux/14/../../../../include/c++/14 -internal-isystem /usr/lib64/gcc/x86_64-suse-linux/14/../../../../include/c++/14/x86_64-suse-linux -internal-isystem /usr/lib64/gcc/x86_64-suse-linux/14/../../../../include/c++/14/backward -internal-isystem /opt/cray/pe/cce/20.0.0/cce-clang/x86_64/lib/clang/20/include -internal-isystem /usr/local/include -internal-isystem /usr/lib64/gcc/x86_64-suse-linux/14/../../../../x86_64-suse-linux/include -internal-externc-isystem /include -internal-externc-isystem /usr/include -fdeprecated-macro -ferror-limit 19 -fgnuc-version=4.2.1 -fskip-odr-check-in-gmf -fcxx-exceptions -fexceptions -faddrsig -D__GCC_HAVE_DWARF2_CFI_ASM=1 -o CMakeFiles/cmTC_e642f.dir/CMakeCXXCompilerABI.cpp.o -x c++ /usr/share/cmake/Modules/CMakeCXXCompilerABI.cpp]
+        ignore line: [clang -cc1 version 20.1.6 based upon LLVM 20.1.6 default target x86_64-unknown-linux-gnu]
+        ignore line: [ignoring nonexistent directory "/include"]
+        ignore line: [ignoring duplicate directory "/opt/cray/pe/cce/20.0.0/cce-clang/x86_64/lib/clang/20/include"]
+        ignore line: [#include "..." search starts here:]
+        ignore line: [#include <...> search starts here:]
+        ignore line: [ /opt/cray/pe/mpich/9.0.1/ofi/cray/20.0/include]
+        ignore line: [ /opt/cray/pe/libsci/25.09.0/CRAY/20.0/x86_64/include]
+        ignore line: [ /opt/cray/pe/dsmml/0.3.1/dsmml//include]
+        ignore line: [ /opt/cray/pe/cce/20.0.0/cce-clang/x86_64/lib/clang/20/include]
+        ignore line: [ /opt/cray/pe/cce/20.0.0/cce/x86_64/include/craylibs]
+        ignore line: [ /usr/lib64/gcc/x86_64-suse-linux/14/../../../../include/c++/14]
+        ignore line: [ /usr/lib64/gcc/x86_64-suse-linux/14/../../../../include/c++/14/x86_64-suse-linux]
+        ignore line: [ /usr/lib64/gcc/x86_64-suse-linux/14/../../../../include/c++/14/backward]
+        ignore line: [ /usr/local/include]
+        ignore line: [ /usr/lib64/gcc/x86_64-suse-linux/14/../../../../x86_64-suse-linux/include]
+        ignore line: [ /usr/include]
+        ignore line: [End of search list.]
+        ignore line: [Linking CXX executable cmTC_e642f]
+        ignore line: [/usr/bin/cmake -E cmake_link_script CMakeFiles/cmTC_e642f.dir/link.txt --verbose=1]
+        ignore line: [/opt/cray/pe/craype/2.7.34/bin/CC  -v -dynamic CMakeFiles/cmTC_e642f.dir/CMakeCXXCompilerABI.cpp.o -o cmTC_e642f ]
+        ignore line: [Cray clang version 20.0.0  (8a1c0a28f36ae0bf2fce3f49eb977f008b7bbf87)]
+        ignore line: [Target: x86_64-unknown-linux-gnu]
+        ignore line: [Thread model: posix]
+        ignore line: [InstalledDir: /opt/cray/pe/cce/20.0.0/cce-clang/x86_64/bin]
+        ignore line: [Build config: +assertions]
+        ignore line: [Found candidate GCC installation: /usr/lib64/gcc/x86_64-suse-linux/12]
+        ignore line: [Found candidate GCC installation: /usr/lib64/gcc/x86_64-suse-linux/13]
+        ignore line: [Found candidate GCC installation: /usr/lib64/gcc/x86_64-suse-linux/14]
+        ignore line: [Found candidate GCC installation: /usr/lib64/gcc/x86_64-suse-linux/7]
+        ignore line: [Selected GCC installation: /usr/lib64/gcc/x86_64-suse-linux/14]
+        ignore line: [Candidate multilib: .]
+        ignore line: [@m64]
+        ignore line: [Selected multilib: .]
+        ignore line: [@m64]
+        ignore line: [Found HIP installation: /opt/rocm  version 6.3.42134]
+        link line: [ "/opt/cray/pe/cce/20.0.0/cce-clang/x86_64/bin/ld.lld" --hash-style=gnu --eh-frame-hdr -m elf_x86_64 -dynamic-linker /lib64/ld-linux-x86-64.so.2 -o cmTC_e642f /usr/lib64/gcc/x86_64-suse-linux/14/../../../../lib64/crt1.o /usr/lib64/gcc/x86_64-suse-linux/14/../../../../lib64/crti.o /opt/cray/pe/cce/20.0.0/cce-clang/x86_64/lib/clang/20/lib/linux/clang_rt.crtbegin-x86_64.o /usr/lib64/gcc/x86_64-suse-linux/14/crtfastmath.o -L/opt/cray/pe/mpich/9.0.1/ofi/cray/20.0/lib -L/opt/cray/pe/libsci/25.09.0/CRAY/20.0/x86_64/lib -L/opt/cray/pe/dsmml/0.3.1/dsmml//lib -L/opt/cray/pe/cce/20.0.0/cce/x86_64/lib/pkgconfig/../ -L/usr/lib64/gcc/x86_64-suse-linux/14 -L/usr/lib64/gcc/x86_64-suse-linux/14/../../../../lib64 -L/lib/../lib64 -L/usr/lib/../lib64 -L/usr/lib64/gcc/x86_64-suse-linux/14/../../../../x86_64-suse-linux/lib -L/lib -L/usr/lib -plugin-opt=mcpu=znver2 -plugin-opt=lto=0 -plugin-opt=defaults=cray -plugin-opt=mllvm=-cray-math-precision=none -rpath=/opt/cray/pe/cce/20.0.0/cce/x86_64/lib CMakeFiles/cmTC_e642f.dir/CMakeCXXCompilerABI.cpp.o --as-needed -lsci_cray_mpi --no-as-needed --as-needed -lmpi_cray --no-as-needed --as-needed -lsci_cray --no-as-needed -ldl --as-needed -ldsmml --no-as-needed -lxpmem -lstdc++ --as-needed -lpgas-shmem --no-as-needed -lquadmath -lmodules -lfi -lcraymath -lf -lu -lcsup --as-needed -lpthread -latomic --no-as-needed --as-needed -lm --no-as-needed --disable-new-dtags /opt/cray/pe/cce/20.0.0/cce/x86_64/lib/no_mmap.o -lstdc++ -lm /opt/cray/pe/cce/20.0.0/cce-clang/x86_64/lib/clang/20/lib/linux/libclang_rt.builtins-x86_64.a --as-needed -L/opt/cray/pe/cce/20.0.0/cce-clang/x86_64/lib -rpath=/opt/cray/pe/cce/20.0.0/cce-clang/x86_64/lib /opt/cray/pe/cce/20.0.0/cce-clang/x86_64/lib/libunwind.so -lunwind --no-as-needed -lc /opt/cray/pe/cce/20.0.0/cce-clang/x86_64/lib/clang/20/lib/linux/libclang_rt.builtins-x86_64.a --as-needed -L/opt/cray/pe/cce/20.0.0/cce-clang/x86_64/lib -rpath=/opt/cray/pe/cce/20.0.0/cce-clang/x86_64/lib /opt/cray/pe/cce/20.0.0/cce-clang/x86_64/lib/libunwind.so -lunwind --no-as-needed /opt/cray/pe/cce/20.0.0/cce-clang/x86_64/lib/clang/20/lib/linux/clang_rt.crtend-x86_64.o /usr/lib64/gcc/x86_64-suse-linux/14/../../../../lib64/crtn.o]
+          arg [/opt/cray/pe/cce/20.0.0/cce-clang/x86_64/bin/ld.lld] ==> ignore
+          arg [--hash-style=gnu] ==> ignore
+          arg [--eh-frame-hdr] ==> ignore
+          arg [-m] ==> ignore
+          arg [elf_x86_64] ==> ignore
+          arg [-dynamic-linker] ==> ignore
+          arg [/lib64/ld-linux-x86-64.so.2] ==> ignore
+          arg [-o] ==> ignore
+          arg [cmTC_e642f] ==> ignore
+          arg [/usr/lib64/gcc/x86_64-suse-linux/14/../../../../lib64/crt1.o] ==> obj [/usr/lib64/gcc/x86_64-suse-linux/14/../../../../lib64/crt1.o]
+          arg [/usr/lib64/gcc/x86_64-suse-linux/14/../../../../lib64/crti.o] ==> obj [/usr/lib64/gcc/x86_64-suse-linux/14/../../../../lib64/crti.o]
+          arg [/opt/cray/pe/cce/20.0.0/cce-clang/x86_64/lib/clang/20/lib/linux/clang_rt.crtbegin-x86_64.o] ==> obj [/opt/cray/pe/cce/20.0.0/cce-clang/x86_64/lib/clang/20/lib/linux/clang_rt.crtbegin-x86_64.o]
+          arg [/usr/lib64/gcc/x86_64-suse-linux/14/crtfastmath.o] ==> obj [/usr/lib64/gcc/x86_64-suse-linux/14/crtfastmath.o]
+          arg [-L/opt/cray/pe/mpich/9.0.1/ofi/cray/20.0/lib] ==> dir [/opt/cray/pe/mpich/9.0.1/ofi/cray/20.0/lib]
+          arg [-L/opt/cray/pe/libsci/25.09.0/CRAY/20.0/x86_64/lib] ==> dir [/opt/cray/pe/libsci/25.09.0/CRAY/20.0/x86_64/lib]
+          arg [-L/opt/cray/pe/dsmml/0.3.1/dsmml//lib] ==> dir [/opt/cray/pe/dsmml/0.3.1/dsmml//lib]
+          arg [-L/opt/cray/pe/cce/20.0.0/cce/x86_64/lib/pkgconfig/../] ==> dir [/opt/cray/pe/cce/20.0.0/cce/x86_64/lib/pkgconfig/../]
+          arg [-L/usr/lib64/gcc/x86_64-suse-linux/14] ==> dir [/usr/lib64/gcc/x86_64-suse-linux/14]
+          arg [-L/usr/lib64/gcc/x86_64-suse-linux/14/../../../../lib64] ==> dir [/usr/lib64/gcc/x86_64-suse-linux/14/../../../../lib64]
+          arg [-L/lib/../lib64] ==> dir [/lib/../lib64]
+          arg [-L/usr/lib/../lib64] ==> dir [/usr/lib/../lib64]
+          arg [-L/usr/lib64/gcc/x86_64-suse-linux/14/../../../../x86_64-suse-linux/lib] ==> dir [/usr/lib64/gcc/x86_64-suse-linux/14/../../../../x86_64-suse-linux/lib]
+          arg [-L/lib] ==> dir [/lib]
+          arg [-L/usr/lib] ==> dir [/usr/lib]
+          arg [-plugin-opt=mcpu=znver2] ==> ignore
+          arg [-plugin-opt=lto=0] ==> ignore
+          arg [-plugin-opt=defaults=cray] ==> ignore
+          arg [-plugin-opt=mllvm=-cray-math-precision=none] ==> ignore
+          arg [-rpath=/opt/cray/pe/cce/20.0.0/cce/x86_64/lib] ==> ignore
+          arg [CMakeFiles/cmTC_e642f.dir/CMakeCXXCompilerABI.cpp.o] ==> ignore
+          arg [--as-needed] ==> ignore
+          arg [-lsci_cray_mpi] ==> lib [sci_cray_mpi]
+          arg [--no-as-needed] ==> ignore
+          arg [--as-needed] ==> ignore
+          arg [-lmpi_cray] ==> lib [mpi_cray]
+          arg [--no-as-needed] ==> ignore
+          arg [--as-needed] ==> ignore
+          arg [-lsci_cray] ==> lib [sci_cray]
+          arg [--no-as-needed] ==> ignore
+          arg [-ldl] ==> lib [dl]
+          arg [--as-needed] ==> ignore
+          arg [-ldsmml] ==> lib [dsmml]
+          arg [--no-as-needed] ==> ignore
+          arg [-lxpmem] ==> lib [xpmem]
+          arg [-lstdc++] ==> lib [stdc++]
+          arg [--as-needed] ==> ignore
+          arg [-lpgas-shmem] ==> lib [pgas-shmem]
+          arg [--no-as-needed] ==> ignore
+          arg [-lquadmath] ==> lib [quadmath]
+          arg [-lmodules] ==> lib [modules]
+          arg [-lfi] ==> lib [fi]
+          arg [-lcraymath] ==> lib [craymath]
+          arg [-lf] ==> lib [f]
+          arg [-lu] ==> lib [u]
+          arg [-lcsup] ==> lib [csup]
+          arg [--as-needed] ==> ignore
+          arg [-lpthread] ==> lib [pthread]
+          arg [-latomic] ==> lib [atomic]
+          arg [--no-as-needed] ==> ignore
+          arg [--as-needed] ==> ignore
+          arg [-lm] ==> lib [m]
+          arg [--no-as-needed] ==> ignore
+          arg [--disable-new-dtags] ==> ignore
+          arg [/opt/cray/pe/cce/20.0.0/cce/x86_64/lib/no_mmap.o] ==> obj [/opt/cray/pe/cce/20.0.0/cce/x86_64/lib/no_mmap.o]
+          arg [-lstdc++] ==> lib [stdc++]
+          arg [-lm] ==> lib [m]
+          arg [/opt/cray/pe/cce/20.0.0/cce-clang/x86_64/lib/clang/20/lib/linux/libclang_rt.builtins-x86_64.a] ==> lib [/opt/cray/pe/cce/20.0.0/cce-clang/x86_64/lib/clang/20/lib/linux/libclang_rt.builtins-x86_64.a]
+          arg [--as-needed] ==> ignore
+          arg [-L/opt/cray/pe/cce/20.0.0/cce-clang/x86_64/lib] ==> dir [/opt/cray/pe/cce/20.0.0/cce-clang/x86_64/lib]
+          arg [-rpath=/opt/cray/pe/cce/20.0.0/cce-clang/x86_64/lib] ==> ignore
+          arg [/opt/cray/pe/cce/20.0.0/cce-clang/x86_64/lib/libunwind.so] ==> ignore
+          arg [-lunwind] ==> lib [unwind]
+          arg [--no-as-needed] ==> ignore
+          arg [-lc] ==> lib [c]
+          arg [/opt/cray/pe/cce/20.0.0/cce-clang/x86_64/lib/clang/20/lib/linux/libclang_rt.builtins-x86_64.a] ==> lib [/opt/cray/pe/cce/20.0.0/cce-clang/x86_64/lib/clang/20/lib/linux/libclang_rt.builtins-x86_64.a]
+          arg [--as-needed] ==> ignore
+          arg [-L/opt/cray/pe/cce/20.0.0/cce-clang/x86_64/lib] ==> dir [/opt/cray/pe/cce/20.0.0/cce-clang/x86_64/lib]
+          arg [-rpath=/opt/cray/pe/cce/20.0.0/cce-clang/x86_64/lib] ==> ignore
+          arg [/opt/cray/pe/cce/20.0.0/cce-clang/x86_64/lib/libunwind.so] ==> ignore
+          arg [-lunwind] ==> lib [unwind]
+          arg [--no-as-needed] ==> ignore
+          arg [/opt/cray/pe/cce/20.0.0/cce-clang/x86_64/lib/clang/20/lib/linux/clang_rt.crtend-x86_64.o] ==> obj [/opt/cray/pe/cce/20.0.0/cce-clang/x86_64/lib/clang/20/lib/linux/clang_rt.crtend-x86_64.o]
+          arg [/usr/lib64/gcc/x86_64-suse-linux/14/../../../../lib64/crtn.o] ==> obj [/usr/lib64/gcc/x86_64-suse-linux/14/../../../../lib64/crtn.o]
+        remove lib [/opt/cray/pe/cce/20.0.0/cce-clang/x86_64/lib/clang/20/lib/linux/libclang_rt.builtins-x86_64.a]
+        remove lib [/opt/cray/pe/cce/20.0.0/cce-clang/x86_64/lib/clang/20/lib/linux/libclang_rt.builtins-x86_64.a]
+        collapse obj [/usr/lib64/gcc/x86_64-suse-linux/14/../../../../lib64/crt1.o] ==> [/usr/lib64/crt1.o]
+        collapse obj [/usr/lib64/gcc/x86_64-suse-linux/14/../../../../lib64/crti.o] ==> [/usr/lib64/crti.o]
+        collapse obj [/usr/lib64/gcc/x86_64-suse-linux/14/../../../../lib64/crtn.o] ==> [/usr/lib64/crtn.o]
+        collapse library dir [/opt/cray/pe/mpich/9.0.1/ofi/cray/20.0/lib] ==> [/opt/cray/pe/mpich/9.0.1/ofi/cray/20.0/lib]
+        collapse library dir [/opt/cray/pe/libsci/25.09.0/CRAY/20.0/x86_64/lib] ==> [/opt/cray/pe/libsci/25.09.0/CRAY/20.0/x86_64/lib]
+        collapse library dir [/opt/cray/pe/dsmml/0.3.1/dsmml//lib] ==> [/opt/cray/pe/dsmml/0.3.1/dsmml/lib]
+        collapse library dir [/opt/cray/pe/cce/20.0.0/cce/x86_64/lib/pkgconfig/../] ==> [/opt/cray/pe/cce/20.0.0/cce/x86_64/lib]
+        collapse library dir [/usr/lib64/gcc/x86_64-suse-linux/14] ==> [/usr/lib64/gcc/x86_64-suse-linux/14]
+        collapse library dir [/usr/lib64/gcc/x86_64-suse-linux/14/../../../../lib64] ==> [/usr/lib64]
+        collapse library dir [/lib/../lib64] ==> [/lib64]
+        collapse library dir [/usr/lib/../lib64] ==> [/usr/lib64]
+        collapse library dir [/usr/lib64/gcc/x86_64-suse-linux/14/../../../../x86_64-suse-linux/lib] ==> [/usr/x86_64-suse-linux/lib]
+        collapse library dir [/lib] ==> [/lib]
+        collapse library dir [/usr/lib] ==> [/usr/lib]
+        collapse library dir [/opt/cray/pe/cce/20.0.0/cce-clang/x86_64/lib] ==> [/opt/cray/pe/cce/20.0.0/cce-clang/x86_64/lib]
+        collapse library dir [/opt/cray/pe/cce/20.0.0/cce-clang/x86_64/lib] ==> [/opt/cray/pe/cce/20.0.0/cce-clang/x86_64/lib]
+        implicit libs: [sci_cray_mpi;mpi_cray;sci_cray;dl;dsmml;xpmem;stdc++;pgas-shmem;quadmath;modules;fi;craymath;f;u;csup;pthread;atomic;m;stdc++;m;unwind;c;unwind]
+        implicit objs: [/usr/lib64/crt1.o;/usr/lib64/crti.o;/opt/cray/pe/cce/20.0.0/cce-clang/x86_64/lib/clang/20/lib/linux/clang_rt.crtbegin-x86_64.o;/usr/lib64/gcc/x86_64-suse-linux/14/crtfastmath.o;/opt/cray/pe/cce/20.0.0/cce/x86_64/lib/no_mmap.o;/opt/cray/pe/cce/20.0.0/cce-clang/x86_64/lib/clang/20/lib/linux/clang_rt.crtend-x86_64.o;/usr/lib64/crtn.o]
+        implicit dirs: [/opt/cray/pe/mpich/9.0.1/ofi/cray/20.0/lib;/opt/cray/pe/libsci/25.09.0/CRAY/20.0/x86_64/lib;/opt/cray/pe/dsmml/0.3.1/dsmml/lib;/opt/cray/pe/cce/20.0.0/cce/x86_64/lib;/usr/lib64/gcc/x86_64-suse-linux/14;/usr/lib64;/lib64;/usr/x86_64-suse-linux/lib;/lib;/usr/lib;/opt/cray/pe/cce/20.0.0/cce-clang/x86_64/lib]
+        implicit fwks: []
+      
+      
+  -
+    kind: "try_compile-v1"
+    backtrace:
+      - "/usr/share/cmake/Modules/CheckIncludeFile.cmake:90 (try_compile)"
+      - "CMakeLists.txt:35 (check_include_file)"
+    checks:
+      - "Looking for alloca.h"
+    directories:
+      source: "/users/mariotcl/Validation-Tcheby/ThirdParty/fftw-3.3.10-cray/build/CMakeFiles/CMakeScratch/TryCompile-nh5Byh"
+      binary: "/users/mariotcl/Validation-Tcheby/ThirdParty/fftw-3.3.10-cray/build/CMakeFiles/CMakeScratch/TryCompile-nh5Byh"
+    cmakeVariables:
+      CMAKE_C_FLAGS: ""
+    buildResult:
+      variable: "HAVE_ALLOCA_H"
+      cached: true
+      stdout: |
+        Change Dir: '/users/mariotcl/Validation-Tcheby/ThirdParty/fftw-3.3.10-cray/build/CMakeFiles/CMakeScratch/TryCompile-nh5Byh'
+        
+        Run Build Command(s): /usr/bin/cmake -E env VERBOSE=1 /usr/bin/gmake -f Makefile cmTC_41342/fast
+        /usr/bin/gmake  -f CMakeFiles/cmTC_41342.dir/build.make CMakeFiles/cmTC_41342.dir/build
+        gmake[1]: Entering directory '/pfs/lustrep4/users/mariotcl/Validation-Tcheby/ThirdParty/fftw-3.3.10-cray/build/CMakeFiles/CMakeScratch/TryCompile-nh5Byh'
+        Building C object CMakeFiles/cmTC_41342.dir/CheckIncludeFile.c.o
+        /opt/cray/pe/craype/2.7.34/bin/cc    -o CMakeFiles/cmTC_41342.dir/CheckIncludeFile.c.o -c /users/mariotcl/Validation-Tcheby/ThirdParty/fftw-3.3.10-cray/build/CMakeFiles/CMakeScratch/TryCompile-nh5Byh/CheckIncludeFile.c
+        Linking C executable cmTC_41342
+        /usr/bin/cmake -E cmake_link_script CMakeFiles/cmTC_41342.dir/link.txt --verbose=1
+        /opt/cray/pe/craype/2.7.34/bin/cc -dynamic CMakeFiles/cmTC_41342.dir/CheckIncludeFile.c.o -o cmTC_41342 
+        gmake[1]: Leaving directory '/pfs/lustrep4/users/mariotcl/Validation-Tcheby/ThirdParty/fftw-3.3.10-cray/build/CMakeFiles/CMakeScratch/TryCompile-nh5Byh'
+        
+      exitCode: 0
+  -
+    kind: "try_compile-v1"
+    backtrace:
+      - "/usr/share/cmake/Modules/CheckIncludeFile.cmake:90 (try_compile)"
+      - "CMakeLists.txt:36 (check_include_file)"
+    checks:
+      - "Looking for altivec.h"
+    directories:
+      source: "/users/mariotcl/Validation-Tcheby/ThirdParty/fftw-3.3.10-cray/build/CMakeFiles/CMakeScratch/TryCompile-xEwBts"
+      binary: "/users/mariotcl/Validation-Tcheby/ThirdParty/fftw-3.3.10-cray/build/CMakeFiles/CMakeScratch/TryCompile-xEwBts"
+    cmakeVariables:
+      CMAKE_C_FLAGS: ""
+    buildResult:
+      variable: "HAVE_ALTIVEC_H"
+      cached: true
+      stdout: |
+        Change Dir: '/users/mariotcl/Validation-Tcheby/ThirdParty/fftw-3.3.10-cray/build/CMakeFiles/CMakeScratch/TryCompile-xEwBts'
+        
+        Run Build Command(s): /usr/bin/cmake -E env VERBOSE=1 /usr/bin/gmake -f Makefile cmTC_9e383/fast
+        /usr/bin/gmake  -f CMakeFiles/cmTC_9e383.dir/build.make CMakeFiles/cmTC_9e383.dir/build
+        gmake[1]: Entering directory '/pfs/lustrep4/users/mariotcl/Validation-Tcheby/ThirdParty/fftw-3.3.10-cray/build/CMakeFiles/CMakeScratch/TryCompile-xEwBts'
+        Building C object CMakeFiles/cmTC_9e383.dir/CheckIncludeFile.c.o
+        /opt/cray/pe/craype/2.7.34/bin/cc    -o CMakeFiles/cmTC_9e383.dir/CheckIncludeFile.c.o -c /users/mariotcl/Validation-Tcheby/ThirdParty/fftw-3.3.10-cray/build/CMakeFiles/CMakeScratch/TryCompile-xEwBts/CheckIncludeFile.c
+        In file included from /users/mariotcl/Validation-Tcheby/ThirdParty/fftw-3.3.10-cray/build/CMakeFiles/CMakeScratch/TryCompile-xEwBts/CheckIncludeFile.c:1:
+        /opt/cray/pe/cce/20.0.0/cce-clang/x86_64/lib/clang/20/include/altivec.h:13:2: error: "AltiVec support not enabled"
+           13 | #error "AltiVec support not enabled"
+              |  ^
+        /opt/cray/pe/cce/20.0.0/cce-clang/x86_64/lib/clang/20/include/altivec.h:50:19: error: unknown type name 'vector'
+           50 | static __inline__ vector signed char __ATTRS_o_ai vec_perm(
+              |                   ^
+        /opt/cray/pe/cce/20.0.0/cce-clang/x86_64/lib/clang/20/include/altivec.h:51:5: error: unknown type name 'vector'
+           51 |     vector signed char __a, vector signed char __b, vector unsigned char __c);
+              |     ^
+        /opt/cray/pe/cce/20.0.0/cce-clang/x86_64/lib/clang/20/include/altivec.h:51:29: error: unknown type name 'vector'
+           51 |     vector signed char __a, vector signed char __b, vector unsigned char __c);
+              |                             ^
+        /opt/cray/pe/cce/20.0.0/cce-clang/x86_64/lib/clang/20/include/altivec.h:51:53: error: unknown type name 'vector'
+           51 |     vector signed char __a, vector signed char __b, vector unsigned char __c);
+              |                                                     ^
+        /opt/cray/pe/cce/20.0.0/cce-clang/x86_64/lib/clang/20/include/altivec.h:53:19: error: unknown type name 'vector'
+           53 | static __inline__ vector unsigned char __ATTRS_o_ai
+              |                   ^
+        /opt/cray/pe/cce/20.0.0/cce-clang/x86_64/lib/clang/20/include/altivec.h:54:10: error: unknown type name 'vector'
+           54 | vec_perm(vector unsigned char __a, vector unsigned char __b,
+              |          ^
+        /opt/cray/pe/cce/20.0.0/cce-clang/x86_64/lib/clang/20/include/altivec.h:54:36: error: unknown type name 'vector'
+           54 | vec_perm(vector unsigned char __a, vector unsigned char __b,
+              |                                    ^
+        /opt/cray/pe/cce/20.0.0/cce-clang/x86_64/lib/clang/20/include/altivec.h:55:10: error: unknown type name 'vector'
+           55 |          vector unsigned char __c);
+              |          ^
+        /opt/cray/pe/cce/20.0.0/cce-clang/x86_64/lib/clang/20/include/altivec.h:57:19: error: unknown type name 'vector'
+           57 | static __inline__ vector bool char __ATTRS_o_ai
+              |                   ^
+        /opt/cray/pe/cce/20.0.0/cce-clang/x86_64/lib/clang/20/include/altivec.h:57:8: error: 'inline' can only appear on functions
+           57 | static __inline__ vector bool char __ATTRS_o_ai
+              |        ^
+        /opt/cray/pe/cce/20.0.0/cce-clang/x86_64/lib/clang/20/include/altivec.h:57:30: error: expected ';' after top level declarator
+           57 | static __inline__ vector bool char __ATTRS_o_ai
+              |                              ^
+        /opt/cray/pe/cce/20.0.0/cce-clang/x86_64/lib/clang/20/include/altivec.h:58:10: error: unknown type name 'vector'
+           58 | vec_perm(vector bool char __a, vector bool char __b, vector unsigned char __c);
+              |          ^
+        /opt/cray/pe/cce/20.0.0/cce-clang/x86_64/lib/clang/20/include/altivec.h:58:22: error: expected ')'
+           58 | vec_perm(vector bool char __a, vector bool char __b, vector unsigned char __c);
+              |                      ^
+        /opt/cray/pe/cce/20.0.0/cce-clang/x86_64/lib/clang/20/include/altivec.h:58:9: note: to match this '('
+           58 | vec_perm(vector bool char __a, vector bool char __b, vector unsigned char __c);
+              |         ^
+        /opt/cray/pe/cce/20.0.0/cce-clang/x86_64/lib/clang/20/include/altivec.h:60:19: error: unknown type name 'vector'
+           60 | static __inline__ vector short __ATTRS_o_ai vec_perm(vector signed short __a,
+              |                   ^
+        /opt/cray/pe/cce/20.0.0/cce-clang/x86_64/lib/clang/20/include/altivec.h:60:54: error: unknown type name 'vector'
+           60 | static __inline__ vector short __ATTRS_o_ai vec_perm(vector signed short __a,
+              |                                                      ^
+        /opt/cray/pe/cce/20.0.0/cce-clang/x86_64/lib/clang/20/include/altivec.h:61:54: error: unknown type name 'vector'
+           61 |                                                      vector signed short __b,
+              |                                                      ^
+        /opt/cray/pe/cce/20.0.0/cce-clang/x86_64/lib/clang/20/include/altivec.h:62:54: error: unknown type name 'vector'
+           62 |                                                      vector unsigned char __c);
+              |                                                      ^
+        /opt/cray/pe/cce/20.0.0/cce-clang/x86_64/lib/clang/20/include/altivec.h:64:19: error: unknown type name 'vector'
+           64 | static __inline__ vector unsigned short __ATTRS_o_ai
+              |                   ^
+        fatal error: too many errors emitted, stopping now [-ferror-limit=]
+        20 errors generated.
+        gmake[1]: *** [CMakeFiles/cmTC_9e383.dir/build.make:78: CMakeFiles/cmTC_9e383.dir/CheckIncludeFile.c.o] Error 1
+        gmake[1]: Leaving directory '/pfs/lustrep4/users/mariotcl/Validation-Tcheby/ThirdParty/fftw-3.3.10-cray/build/CMakeFiles/CMakeScratch/TryCompile-xEwBts'
+        gmake: *** [Makefile:127: cmTC_9e383/fast] Error 2
+        
+      exitCode: 2
+  -
+    kind: "try_compile-v1"
+    backtrace:
+      - "/usr/share/cmake/Modules/CheckIncludeFile.cmake:90 (try_compile)"
+      - "CMakeLists.txt:37 (check_include_file)"
+    checks:
+      - "Looking for c_asm.h"
+    directories:
+      source: "/users/mariotcl/Validation-Tcheby/ThirdParty/fftw-3.3.10-cray/build/CMakeFiles/CMakeScratch/TryCompile-2ruJPz"
+      binary: "/users/mariotcl/Validation-Tcheby/ThirdParty/fftw-3.3.10-cray/build/CMakeFiles/CMakeScratch/TryCompile-2ruJPz"
+    cmakeVariables:
+      CMAKE_C_FLAGS: ""
+    buildResult:
+      variable: "HAVE_C_ASM_H"
+      cached: true
+      stdout: |
+        Change Dir: '/users/mariotcl/Validation-Tcheby/ThirdParty/fftw-3.3.10-cray/build/CMakeFiles/CMakeScratch/TryCompile-2ruJPz'
+        
+        Run Build Command(s): /usr/bin/cmake -E env VERBOSE=1 /usr/bin/gmake -f Makefile cmTC_d9dd5/fast
+        /usr/bin/gmake  -f CMakeFiles/cmTC_d9dd5.dir/build.make CMakeFiles/cmTC_d9dd5.dir/build
+        gmake[1]: Entering directory '/pfs/lustrep4/users/mariotcl/Validation-Tcheby/ThirdParty/fftw-3.3.10-cray/build/CMakeFiles/CMakeScratch/TryCompile-2ruJPz'
+        Building C object CMakeFiles/cmTC_d9dd5.dir/CheckIncludeFile.c.o
+        /opt/cray/pe/craype/2.7.34/bin/cc    -o CMakeFiles/cmTC_d9dd5.dir/CheckIncludeFile.c.o -c /users/mariotcl/Validation-Tcheby/ThirdParty/fftw-3.3.10-cray/build/CMakeFiles/CMakeScratch/TryCompile-2ruJPz/CheckIncludeFile.c
+        /users/mariotcl/Validation-Tcheby/ThirdParty/fftw-3.3.10-cray/build/CMakeFiles/CMakeScratch/TryCompile-2ruJPz/CheckIncludeFile.c:1:10: fatal error: 'c_asm.h' file not found
+            1 | #include <c_asm.h>
+              |          ^~~~~~~~~
+        1 error generated.
+        gmake[1]: *** [CMakeFiles/cmTC_d9dd5.dir/build.make:78: CMakeFiles/cmTC_d9dd5.dir/CheckIncludeFile.c.o] Error 1
+        gmake[1]: Leaving directory '/pfs/lustrep4/users/mariotcl/Validation-Tcheby/ThirdParty/fftw-3.3.10-cray/build/CMakeFiles/CMakeScratch/TryCompile-2ruJPz'
+        gmake: *** [Makefile:127: cmTC_d9dd5/fast] Error 2
+        
+      exitCode: 2
+  -
+    kind: "try_compile-v1"
+    backtrace:
+      - "/usr/share/cmake/Modules/CheckIncludeFile.cmake:90 (try_compile)"
+      - "CMakeLists.txt:38 (check_include_file)"
+    checks:
+      - "Looking for dlfcn.h"
+    directories:
+      source: "/users/mariotcl/Validation-Tcheby/ThirdParty/fftw-3.3.10-cray/build/CMakeFiles/CMakeScratch/TryCompile-kWKEni"
+      binary: "/users/mariotcl/Validation-Tcheby/ThirdParty/fftw-3.3.10-cray/build/CMakeFiles/CMakeScratch/TryCompile-kWKEni"
+    cmakeVariables:
+      CMAKE_C_FLAGS: ""
+    buildResult:
+      variable: "HAVE_DLFCN_H"
+      cached: true
+      stdout: |
+        Change Dir: '/users/mariotcl/Validation-Tcheby/ThirdParty/fftw-3.3.10-cray/build/CMakeFiles/CMakeScratch/TryCompile-kWKEni'
+        
+        Run Build Command(s): /usr/bin/cmake -E env VERBOSE=1 /usr/bin/gmake -f Makefile cmTC_6cbb8/fast
+        /usr/bin/gmake  -f CMakeFiles/cmTC_6cbb8.dir/build.make CMakeFiles/cmTC_6cbb8.dir/build
+        gmake[1]: Entering directory '/pfs/lustrep4/users/mariotcl/Validation-Tcheby/ThirdParty/fftw-3.3.10-cray/build/CMakeFiles/CMakeScratch/TryCompile-kWKEni'
+        Building C object CMakeFiles/cmTC_6cbb8.dir/CheckIncludeFile.c.o
+        /opt/cray/pe/craype/2.7.34/bin/cc    -o CMakeFiles/cmTC_6cbb8.dir/CheckIncludeFile.c.o -c /users/mariotcl/Validation-Tcheby/ThirdParty/fftw-3.3.10-cray/build/CMakeFiles/CMakeScratch/TryCompile-kWKEni/CheckIncludeFile.c
+        Linking C executable cmTC_6cbb8
+        /usr/bin/cmake -E cmake_link_script CMakeFiles/cmTC_6cbb8.dir/link.txt --verbose=1
+        /opt/cray/pe/craype/2.7.34/bin/cc -dynamic CMakeFiles/cmTC_6cbb8.dir/CheckIncludeFile.c.o -o cmTC_6cbb8 
+        gmake[1]: Leaving directory '/pfs/lustrep4/users/mariotcl/Validation-Tcheby/ThirdParty/fftw-3.3.10-cray/build/CMakeFiles/CMakeScratch/TryCompile-kWKEni'
+        
+      exitCode: 0
+  -
+    kind: "try_compile-v1"
+    backtrace:
+      - "/usr/share/cmake/Modules/CheckIncludeFile.cmake:90 (try_compile)"
+      - "CMakeLists.txt:39 (check_include_file)"
+    checks:
+      - "Looking for intrinsics.h"
+    directories:
+      source: "/users/mariotcl/Validation-Tcheby/ThirdParty/fftw-3.3.10-cray/build/CMakeFiles/CMakeScratch/TryCompile-QZbc3s"
+      binary: "/users/mariotcl/Validation-Tcheby/ThirdParty/fftw-3.3.10-cray/build/CMakeFiles/CMakeScratch/TryCompile-QZbc3s"
+    cmakeVariables:
+      CMAKE_C_FLAGS: ""
+    buildResult:
+      variable: "HAVE_INTRINSICS_H"
+      cached: true
+      stdout: |
+        Change Dir: '/users/mariotcl/Validation-Tcheby/ThirdParty/fftw-3.3.10-cray/build/CMakeFiles/CMakeScratch/TryCompile-QZbc3s'
+        
+        Run Build Command(s): /usr/bin/cmake -E env VERBOSE=1 /usr/bin/gmake -f Makefile cmTC_c27e5/fast
+        /usr/bin/gmake  -f CMakeFiles/cmTC_c27e5.dir/build.make CMakeFiles/cmTC_c27e5.dir/build
+        gmake[1]: Entering directory '/pfs/lustrep4/users/mariotcl/Validation-Tcheby/ThirdParty/fftw-3.3.10-cray/build/CMakeFiles/CMakeScratch/TryCompile-QZbc3s'
+        Building C object CMakeFiles/cmTC_c27e5.dir/CheckIncludeFile.c.o
+        /opt/cray/pe/craype/2.7.34/bin/cc    -o CMakeFiles/cmTC_c27e5.dir/CheckIncludeFile.c.o -c /users/mariotcl/Validation-Tcheby/ThirdParty/fftw-3.3.10-cray/build/CMakeFiles/CMakeScratch/TryCompile-QZbc3s/CheckIncludeFile.c
+        Linking C executable cmTC_c27e5
+        /usr/bin/cmake -E cmake_link_script CMakeFiles/cmTC_c27e5.dir/link.txt --verbose=1
+        /opt/cray/pe/craype/2.7.34/bin/cc -dynamic CMakeFiles/cmTC_c27e5.dir/CheckIncludeFile.c.o -o cmTC_c27e5 
+        gmake[1]: Leaving directory '/pfs/lustrep4/users/mariotcl/Validation-Tcheby/ThirdParty/fftw-3.3.10-cray/build/CMakeFiles/CMakeScratch/TryCompile-QZbc3s'
+        
+      exitCode: 0
+  -
+    kind: "try_compile-v1"
+    backtrace:
+      - "/usr/share/cmake/Modules/CheckIncludeFile.cmake:90 (try_compile)"
+      - "CMakeLists.txt:40 (check_include_file)"
+    checks:
+      - "Looking for inttypes.h"
+    directories:
+      source: "/users/mariotcl/Validation-Tcheby/ThirdParty/fftw-3.3.10-cray/build/CMakeFiles/CMakeScratch/TryCompile-07U3MH"
+      binary: "/users/mariotcl/Validation-Tcheby/ThirdParty/fftw-3.3.10-cray/build/CMakeFiles/CMakeScratch/TryCompile-07U3MH"
+    cmakeVariables:
+      CMAKE_C_FLAGS: ""
+    buildResult:
+      variable: "HAVE_INTTYPES_H"
+      cached: true
+      stdout: |
+        Change Dir: '/users/mariotcl/Validation-Tcheby/ThirdParty/fftw-3.3.10-cray/build/CMakeFiles/CMakeScratch/TryCompile-07U3MH'
+        
+        Run Build Command(s): /usr/bin/cmake -E env VERBOSE=1 /usr/bin/gmake -f Makefile cmTC_aa871/fast
+        /usr/bin/gmake  -f CMakeFiles/cmTC_aa871.dir/build.make CMakeFiles/cmTC_aa871.dir/build
+        gmake[1]: Entering directory '/pfs/lustrep4/users/mariotcl/Validation-Tcheby/ThirdParty/fftw-3.3.10-cray/build/CMakeFiles/CMakeScratch/TryCompile-07U3MH'
+        Building C object CMakeFiles/cmTC_aa871.dir/CheckIncludeFile.c.o
+        /opt/cray/pe/craype/2.7.34/bin/cc    -o CMakeFiles/cmTC_aa871.dir/CheckIncludeFile.c.o -c /users/mariotcl/Validation-Tcheby/ThirdParty/fftw-3.3.10-cray/build/CMakeFiles/CMakeScratch/TryCompile-07U3MH/CheckIncludeFile.c
+        Linking C executable cmTC_aa871
+        /usr/bin/cmake -E cmake_link_script CMakeFiles/cmTC_aa871.dir/link.txt --verbose=1
+        /opt/cray/pe/craype/2.7.34/bin/cc -dynamic CMakeFiles/cmTC_aa871.dir/CheckIncludeFile.c.o -o cmTC_aa871 
+        gmake[1]: Leaving directory '/pfs/lustrep4/users/mariotcl/Validation-Tcheby/ThirdParty/fftw-3.3.10-cray/build/CMakeFiles/CMakeScratch/TryCompile-07U3MH'
+        
+      exitCode: 0
+  -
+    kind: "try_compile-v1"
+    backtrace:
+      - "/usr/share/cmake/Modules/CheckIncludeFile.cmake:90 (try_compile)"
+      - "CMakeLists.txt:41 (check_include_file)"
+    checks:
+      - "Looking for libintl.h"
+    directories:
+      source: "/users/mariotcl/Validation-Tcheby/ThirdParty/fftw-3.3.10-cray/build/CMakeFiles/CMakeScratch/TryCompile-vRAgab"
+      binary: "/users/mariotcl/Validation-Tcheby/ThirdParty/fftw-3.3.10-cray/build/CMakeFiles/CMakeScratch/TryCompile-vRAgab"
+    cmakeVariables:
+      CMAKE_C_FLAGS: ""
+    buildResult:
+      variable: "HAVE_LIBINTL_H"
+      cached: true
+      stdout: |
+        Change Dir: '/users/mariotcl/Validation-Tcheby/ThirdParty/fftw-3.3.10-cray/build/CMakeFiles/CMakeScratch/TryCompile-vRAgab'
+        
+        Run Build Command(s): /usr/bin/cmake -E env VERBOSE=1 /usr/bin/gmake -f Makefile cmTC_52a79/fast
+        /usr/bin/gmake  -f CMakeFiles/cmTC_52a79.dir/build.make CMakeFiles/cmTC_52a79.dir/build
+        gmake[1]: Entering directory '/pfs/lustrep4/users/mariotcl/Validation-Tcheby/ThirdParty/fftw-3.3.10-cray/build/CMakeFiles/CMakeScratch/TryCompile-vRAgab'
+        Building C object CMakeFiles/cmTC_52a79.dir/CheckIncludeFile.c.o
+        /opt/cray/pe/craype/2.7.34/bin/cc    -o CMakeFiles/cmTC_52a79.dir/CheckIncludeFile.c.o -c /users/mariotcl/Validation-Tcheby/ThirdParty/fftw-3.3.10-cray/build/CMakeFiles/CMakeScratch/TryCompile-vRAgab/CheckIncludeFile.c
+        Linking C executable cmTC_52a79
+        /usr/bin/cmake -E cmake_link_script CMakeFiles/cmTC_52a79.dir/link.txt --verbose=1
+        /opt/cray/pe/craype/2.7.34/bin/cc -dynamic CMakeFiles/cmTC_52a79.dir/CheckIncludeFile.c.o -o cmTC_52a79 
+        gmake[1]: Leaving directory '/pfs/lustrep4/users/mariotcl/Validation-Tcheby/ThirdParty/fftw-3.3.10-cray/build/CMakeFiles/CMakeScratch/TryCompile-vRAgab'
+        
+      exitCode: 0
+  -
+    kind: "try_compile-v1"
+    backtrace:
+      - "/usr/share/cmake/Modules/CheckIncludeFile.cmake:90 (try_compile)"
+      - "CMakeLists.txt:42 (check_include_file)"
+    checks:
+      - "Looking for limits.h"
+    directories:
+      source: "/users/mariotcl/Validation-Tcheby/ThirdParty/fftw-3.3.10-cray/build/CMakeFiles/CMakeScratch/TryCompile-RUzxcx"
+      binary: "/users/mariotcl/Validation-Tcheby/ThirdParty/fftw-3.3.10-cray/build/CMakeFiles/CMakeScratch/TryCompile-RUzxcx"
+    cmakeVariables:
+      CMAKE_C_FLAGS: ""
+    buildResult:
+      variable: "HAVE_LIMITS_H"
+      cached: true
+      stdout: |
+        Change Dir: '/users/mariotcl/Validation-Tcheby/ThirdParty/fftw-3.3.10-cray/build/CMakeFiles/CMakeScratch/TryCompile-RUzxcx'
+        
+        Run Build Command(s): /usr/bin/cmake -E env VERBOSE=1 /usr/bin/gmake -f Makefile cmTC_137a5/fast
+        /usr/bin/gmake  -f CMakeFiles/cmTC_137a5.dir/build.make CMakeFiles/cmTC_137a5.dir/build
+        gmake[1]: Entering directory '/pfs/lustrep4/users/mariotcl/Validation-Tcheby/ThirdParty/fftw-3.3.10-cray/build/CMakeFiles/CMakeScratch/TryCompile-RUzxcx'
+        Building C object CMakeFiles/cmTC_137a5.dir/CheckIncludeFile.c.o
+        /opt/cray/pe/craype/2.7.34/bin/cc    -o CMakeFiles/cmTC_137a5.dir/CheckIncludeFile.c.o -c /users/mariotcl/Validation-Tcheby/ThirdParty/fftw-3.3.10-cray/build/CMakeFiles/CMakeScratch/TryCompile-RUzxcx/CheckIncludeFile.c
+        Linking C executable cmTC_137a5
+        /usr/bin/cmake -E cmake_link_script CMakeFiles/cmTC_137a5.dir/link.txt --verbose=1
+        /opt/cray/pe/craype/2.7.34/bin/cc -dynamic CMakeFiles/cmTC_137a5.dir/CheckIncludeFile.c.o -o cmTC_137a5 
+        gmake[1]: Leaving directory '/pfs/lustrep4/users/mariotcl/Validation-Tcheby/ThirdParty/fftw-3.3.10-cray/build/CMakeFiles/CMakeScratch/TryCompile-RUzxcx'
+        
+      exitCode: 0
+  -
+    kind: "try_compile-v1"
+    backtrace:
+      - "/usr/share/cmake/Modules/CheckIncludeFile.cmake:90 (try_compile)"
+      - "CMakeLists.txt:43 (check_include_file)"
+    checks:
+      - "Looking for mach/mach_time.h"
+    directories:
+      source: "/users/mariotcl/Validation-Tcheby/ThirdParty/fftw-3.3.10-cray/build/CMakeFiles/CMakeScratch/TryCompile-YH9KlX"
+      binary: "/users/mariotcl/Validation-Tcheby/ThirdParty/fftw-3.3.10-cray/build/CMakeFiles/CMakeScratch/TryCompile-YH9KlX"
+    cmakeVariables:
+      CMAKE_C_FLAGS: ""
+    buildResult:
+      variable: "HAVE_MACH_MACH_TIME_H"
+      cached: true
+      stdout: |
+        Change Dir: '/users/mariotcl/Validation-Tcheby/ThirdParty/fftw-3.3.10-cray/build/CMakeFiles/CMakeScratch/TryCompile-YH9KlX'
+        
+        Run Build Command(s): /usr/bin/cmake -E env VERBOSE=1 /usr/bin/gmake -f Makefile cmTC_3f3d2/fast
+        /usr/bin/gmake  -f CMakeFiles/cmTC_3f3d2.dir/build.make CMakeFiles/cmTC_3f3d2.dir/build
+        gmake[1]: Entering directory '/pfs/lustrep4/users/mariotcl/Validation-Tcheby/ThirdParty/fftw-3.3.10-cray/build/CMakeFiles/CMakeScratch/TryCompile-YH9KlX'
+        Building C object CMakeFiles/cmTC_3f3d2.dir/CheckIncludeFile.c.o
+        /opt/cray/pe/craype/2.7.34/bin/cc    -o CMakeFiles/cmTC_3f3d2.dir/CheckIncludeFile.c.o -c /users/mariotcl/Validation-Tcheby/ThirdParty/fftw-3.3.10-cray/build/CMakeFiles/CMakeScratch/TryCompile-YH9KlX/CheckIncludeFile.c
+        /users/mariotcl/Validation-Tcheby/ThirdParty/fftw-3.3.10-cray/build/CMakeFiles/CMakeScratch/TryCompile-YH9KlX/CheckIncludeFile.c:1:10: fatal error: 'mach/mach_time.h' file not found
+            1 | #include <mach/mach_time.h>
+              |          ^~~~~~~~~~~~~~~~~~
+        1 error generated.
+        gmake[1]: *** [CMakeFiles/cmTC_3f3d2.dir/build.make:78: CMakeFiles/cmTC_3f3d2.dir/CheckIncludeFile.c.o] Error 1
+        gmake[1]: Leaving directory '/pfs/lustrep4/users/mariotcl/Validation-Tcheby/ThirdParty/fftw-3.3.10-cray/build/CMakeFiles/CMakeScratch/TryCompile-YH9KlX'
+        gmake: *** [Makefile:127: cmTC_3f3d2/fast] Error 2
+        
+      exitCode: 2
+  -
+    kind: "try_compile-v1"
+    backtrace:
+      - "/usr/share/cmake/Modules/CheckIncludeFile.cmake:90 (try_compile)"
+      - "CMakeLists.txt:44 (check_include_file)"
+    checks:
+      - "Looking for malloc.h"
+    directories:
+      source: "/users/mariotcl/Validation-Tcheby/ThirdParty/fftw-3.3.10-cray/build/CMakeFiles/CMakeScratch/TryCompile-4qznKS"
+      binary: "/users/mariotcl/Validation-Tcheby/ThirdParty/fftw-3.3.10-cray/build/CMakeFiles/CMakeScratch/TryCompile-4qznKS"
+    cmakeVariables:
+      CMAKE_C_FLAGS: ""
+    buildResult:
+      variable: "HAVE_MALLOC_H"
+      cached: true
+      stdout: |
+        Change Dir: '/users/mariotcl/Validation-Tcheby/ThirdParty/fftw-3.3.10-cray/build/CMakeFiles/CMakeScratch/TryCompile-4qznKS'
+        
+        Run Build Command(s): /usr/bin/cmake -E env VERBOSE=1 /usr/bin/gmake -f Makefile cmTC_7d132/fast
+        /usr/bin/gmake  -f CMakeFiles/cmTC_7d132.dir/build.make CMakeFiles/cmTC_7d132.dir/build
+        gmake[1]: Entering directory '/pfs/lustrep4/users/mariotcl/Validation-Tcheby/ThirdParty/fftw-3.3.10-cray/build/CMakeFiles/CMakeScratch/TryCompile-4qznKS'
+        Building C object CMakeFiles/cmTC_7d132.dir/CheckIncludeFile.c.o
+        /opt/cray/pe/craype/2.7.34/bin/cc    -o CMakeFiles/cmTC_7d132.dir/CheckIncludeFile.c.o -c /users/mariotcl/Validation-Tcheby/ThirdParty/fftw-3.3.10-cray/build/CMakeFiles/CMakeScratch/TryCompile-4qznKS/CheckIncludeFile.c
+        Linking C executable cmTC_7d132
+        /usr/bin/cmake -E cmake_link_script CMakeFiles/cmTC_7d132.dir/link.txt --verbose=1
+        /opt/cray/pe/craype/2.7.34/bin/cc -dynamic CMakeFiles/cmTC_7d132.dir/CheckIncludeFile.c.o -o cmTC_7d132 
+        gmake[1]: Leaving directory '/pfs/lustrep4/users/mariotcl/Validation-Tcheby/ThirdParty/fftw-3.3.10-cray/build/CMakeFiles/CMakeScratch/TryCompile-4qznKS'
+        
+      exitCode: 0
+  -
+    kind: "try_compile-v1"
+    backtrace:
+      - "/usr/share/cmake/Modules/CheckIncludeFile.cmake:90 (try_compile)"
+      - "CMakeLists.txt:45 (check_include_file)"
+    checks:
+      - "Looking for memory.h"
+    directories:
+      source: "/users/mariotcl/Validation-Tcheby/ThirdParty/fftw-3.3.10-cray/build/CMakeFiles/CMakeScratch/TryCompile-VVPxfZ"
+      binary: "/users/mariotcl/Validation-Tcheby/ThirdParty/fftw-3.3.10-cray/build/CMakeFiles/CMakeScratch/TryCompile-VVPxfZ"
+    cmakeVariables:
+      CMAKE_C_FLAGS: ""
+    buildResult:
+      variable: "HAVE_MEMORY_H"
+      cached: true
+      stdout: |
+        Change Dir: '/users/mariotcl/Validation-Tcheby/ThirdParty/fftw-3.3.10-cray/build/CMakeFiles/CMakeScratch/TryCompile-VVPxfZ'
+        
+        Run Build Command(s): /usr/bin/cmake -E env VERBOSE=1 /usr/bin/gmake -f Makefile cmTC_0ed44/fast
+        /usr/bin/gmake  -f CMakeFiles/cmTC_0ed44.dir/build.make CMakeFiles/cmTC_0ed44.dir/build
+        gmake[1]: Entering directory '/pfs/lustrep4/users/mariotcl/Validation-Tcheby/ThirdParty/fftw-3.3.10-cray/build/CMakeFiles/CMakeScratch/TryCompile-VVPxfZ'
+        Building C object CMakeFiles/cmTC_0ed44.dir/CheckIncludeFile.c.o
+        /opt/cray/pe/craype/2.7.34/bin/cc    -o CMakeFiles/cmTC_0ed44.dir/CheckIncludeFile.c.o -c /users/mariotcl/Validation-Tcheby/ThirdParty/fftw-3.3.10-cray/build/CMakeFiles/CMakeScratch/TryCompile-VVPxfZ/CheckIncludeFile.c
+        Linking C executable cmTC_0ed44
+        /usr/bin/cmake -E cmake_link_script CMakeFiles/cmTC_0ed44.dir/link.txt --verbose=1
+        /opt/cray/pe/craype/2.7.34/bin/cc -dynamic CMakeFiles/cmTC_0ed44.dir/CheckIncludeFile.c.o -o cmTC_0ed44 
+        gmake[1]: Leaving directory '/pfs/lustrep4/users/mariotcl/Validation-Tcheby/ThirdParty/fftw-3.3.10-cray/build/CMakeFiles/CMakeScratch/TryCompile-VVPxfZ'
+        
+      exitCode: 0
+  -
+    kind: "try_compile-v1"
+    backtrace:
+      - "/usr/share/cmake/Modules/CheckIncludeFile.cmake:90 (try_compile)"
+      - "CMakeLists.txt:46 (check_include_file)"
+    checks:
+      - "Looking for stddef.h"
+    directories:
+      source: "/users/mariotcl/Validation-Tcheby/ThirdParty/fftw-3.3.10-cray/build/CMakeFiles/CMakeScratch/TryCompile-10seZM"
+      binary: "/users/mariotcl/Validation-Tcheby/ThirdParty/fftw-3.3.10-cray/build/CMakeFiles/CMakeScratch/TryCompile-10seZM"
+    cmakeVariables:
+      CMAKE_C_FLAGS: ""
+    buildResult:
+      variable: "HAVE_STDDEF_H"
+      cached: true
+      stdout: |
+        Change Dir: '/users/mariotcl/Validation-Tcheby/ThirdParty/fftw-3.3.10-cray/build/CMakeFiles/CMakeScratch/TryCompile-10seZM'
+        
+        Run Build Command(s): /usr/bin/cmake -E env VERBOSE=1 /usr/bin/gmake -f Makefile cmTC_e8439/fast
+        /usr/bin/gmake  -f CMakeFiles/cmTC_e8439.dir/build.make CMakeFiles/cmTC_e8439.dir/build
+        gmake[1]: Entering directory '/pfs/lustrep4/users/mariotcl/Validation-Tcheby/ThirdParty/fftw-3.3.10-cray/build/CMakeFiles/CMakeScratch/TryCompile-10seZM'
+        Building C object CMakeFiles/cmTC_e8439.dir/CheckIncludeFile.c.o
+        /opt/cray/pe/craype/2.7.34/bin/cc    -o CMakeFiles/cmTC_e8439.dir/CheckIncludeFile.c.o -c /users/mariotcl/Validation-Tcheby/ThirdParty/fftw-3.3.10-cray/build/CMakeFiles/CMakeScratch/TryCompile-10seZM/CheckIncludeFile.c
+        Linking C executable cmTC_e8439
+        /usr/bin/cmake -E cmake_link_script CMakeFiles/cmTC_e8439.dir/link.txt --verbose=1
+        /opt/cray/pe/craype/2.7.34/bin/cc -dynamic CMakeFiles/cmTC_e8439.dir/CheckIncludeFile.c.o -o cmTC_e8439 
+        gmake[1]: Leaving directory '/pfs/lustrep4/users/mariotcl/Validation-Tcheby/ThirdParty/fftw-3.3.10-cray/build/CMakeFiles/CMakeScratch/TryCompile-10seZM'
+        
+      exitCode: 0
+  -
+    kind: "try_compile-v1"
+    backtrace:
+      - "/usr/share/cmake/Modules/CheckIncludeFile.cmake:90 (try_compile)"
+      - "CMakeLists.txt:47 (check_include_file)"
+    checks:
+      - "Looking for stdint.h"
+    directories:
+      source: "/users/mariotcl/Validation-Tcheby/ThirdParty/fftw-3.3.10-cray/build/CMakeFiles/CMakeScratch/TryCompile-XE63NS"
+      binary: "/users/mariotcl/Validation-Tcheby/ThirdParty/fftw-3.3.10-cray/build/CMakeFiles/CMakeScratch/TryCompile-XE63NS"
+    cmakeVariables:
+      CMAKE_C_FLAGS: ""
+    buildResult:
+      variable: "HAVE_STDINT_H"
+      cached: true
+      stdout: |
+        Change Dir: '/users/mariotcl/Validation-Tcheby/ThirdParty/fftw-3.3.10-cray/build/CMakeFiles/CMakeScratch/TryCompile-XE63NS'
+        
+        Run Build Command(s): /usr/bin/cmake -E env VERBOSE=1 /usr/bin/gmake -f Makefile cmTC_85cc9/fast
+        /usr/bin/gmake  -f CMakeFiles/cmTC_85cc9.dir/build.make CMakeFiles/cmTC_85cc9.dir/build
+        gmake[1]: Entering directory '/pfs/lustrep4/users/mariotcl/Validation-Tcheby/ThirdParty/fftw-3.3.10-cray/build/CMakeFiles/CMakeScratch/TryCompile-XE63NS'
+        Building C object CMakeFiles/cmTC_85cc9.dir/CheckIncludeFile.c.o
+        /opt/cray/pe/craype/2.7.34/bin/cc    -o CMakeFiles/cmTC_85cc9.dir/CheckIncludeFile.c.o -c /users/mariotcl/Validation-Tcheby/ThirdParty/fftw-3.3.10-cray/build/CMakeFiles/CMakeScratch/TryCompile-XE63NS/CheckIncludeFile.c
+        Linking C executable cmTC_85cc9
+        /usr/bin/cmake -E cmake_link_script CMakeFiles/cmTC_85cc9.dir/link.txt --verbose=1
+        /opt/cray/pe/craype/2.7.34/bin/cc -dynamic CMakeFiles/cmTC_85cc9.dir/CheckIncludeFile.c.o -o cmTC_85cc9 
+        gmake[1]: Leaving directory '/pfs/lustrep4/users/mariotcl/Validation-Tcheby/ThirdParty/fftw-3.3.10-cray/build/CMakeFiles/CMakeScratch/TryCompile-XE63NS'
+        
+      exitCode: 0
+  -
+    kind: "try_compile-v1"
+    backtrace:
+      - "/usr/share/cmake/Modules/CheckIncludeFile.cmake:90 (try_compile)"
+      - "CMakeLists.txt:48 (check_include_file)"
+    checks:
+      - "Looking for stdlib.h"
+    directories:
+      source: "/users/mariotcl/Validation-Tcheby/ThirdParty/fftw-3.3.10-cray/build/CMakeFiles/CMakeScratch/TryCompile-R3Mzwj"
+      binary: "/users/mariotcl/Validation-Tcheby/ThirdParty/fftw-3.3.10-cray/build/CMakeFiles/CMakeScratch/TryCompile-R3Mzwj"
+    cmakeVariables:
+      CMAKE_C_FLAGS: ""
+    buildResult:
+      variable: "HAVE_STDLIB_H"
+      cached: true
+      stdout: |
+        Change Dir: '/users/mariotcl/Validation-Tcheby/ThirdParty/fftw-3.3.10-cray/build/CMakeFiles/CMakeScratch/TryCompile-R3Mzwj'
+        
+        Run Build Command(s): /usr/bin/cmake -E env VERBOSE=1 /usr/bin/gmake -f Makefile cmTC_4a109/fast
+        /usr/bin/gmake  -f CMakeFiles/cmTC_4a109.dir/build.make CMakeFiles/cmTC_4a109.dir/build
+        gmake[1]: Entering directory '/pfs/lustrep4/users/mariotcl/Validation-Tcheby/ThirdParty/fftw-3.3.10-cray/build/CMakeFiles/CMakeScratch/TryCompile-R3Mzwj'
+        Building C object CMakeFiles/cmTC_4a109.dir/CheckIncludeFile.c.o
+        /opt/cray/pe/craype/2.7.34/bin/cc    -o CMakeFiles/cmTC_4a109.dir/CheckIncludeFile.c.o -c /users/mariotcl/Validation-Tcheby/ThirdParty/fftw-3.3.10-cray/build/CMakeFiles/CMakeScratch/TryCompile-R3Mzwj/CheckIncludeFile.c
+        Linking C executable cmTC_4a109
+        /usr/bin/cmake -E cmake_link_script CMakeFiles/cmTC_4a109.dir/link.txt --verbose=1
+        /opt/cray/pe/craype/2.7.34/bin/cc -dynamic CMakeFiles/cmTC_4a109.dir/CheckIncludeFile.c.o -o cmTC_4a109 
+        gmake[1]: Leaving directory '/pfs/lustrep4/users/mariotcl/Validation-Tcheby/ThirdParty/fftw-3.3.10-cray/build/CMakeFiles/CMakeScratch/TryCompile-R3Mzwj'
+        
+      exitCode: 0
+  -
+    kind: "try_compile-v1"
+    backtrace:
+      - "/usr/share/cmake/Modules/CheckIncludeFile.cmake:90 (try_compile)"
+      - "CMakeLists.txt:49 (check_include_file)"
+    checks:
+      - "Looking for string.h"
+    directories:
+      source: "/users/mariotcl/Validation-Tcheby/ThirdParty/fftw-3.3.10-cray/build/CMakeFiles/CMakeScratch/TryCompile-WmlgjL"
+      binary: "/users/mariotcl/Validation-Tcheby/ThirdParty/fftw-3.3.10-cray/build/CMakeFiles/CMakeScratch/TryCompile-WmlgjL"
+    cmakeVariables:
+      CMAKE_C_FLAGS: ""
+    buildResult:
+      variable: "HAVE_STRING_H"
+      cached: true
+      stdout: |
+        Change Dir: '/users/mariotcl/Validation-Tcheby/ThirdParty/fftw-3.3.10-cray/build/CMakeFiles/CMakeScratch/TryCompile-WmlgjL'
+        
+        Run Build Command(s): /usr/bin/cmake -E env VERBOSE=1 /usr/bin/gmake -f Makefile cmTC_280dc/fast
+        /usr/bin/gmake  -f CMakeFiles/cmTC_280dc.dir/build.make CMakeFiles/cmTC_280dc.dir/build
+        gmake[1]: Entering directory '/pfs/lustrep4/users/mariotcl/Validation-Tcheby/ThirdParty/fftw-3.3.10-cray/build/CMakeFiles/CMakeScratch/TryCompile-WmlgjL'
+        Building C object CMakeFiles/cmTC_280dc.dir/CheckIncludeFile.c.o
+        /opt/cray/pe/craype/2.7.34/bin/cc    -o CMakeFiles/cmTC_280dc.dir/CheckIncludeFile.c.o -c /users/mariotcl/Validation-Tcheby/ThirdParty/fftw-3.3.10-cray/build/CMakeFiles/CMakeScratch/TryCompile-WmlgjL/CheckIncludeFile.c
+        Linking C executable cmTC_280dc
+        /usr/bin/cmake -E cmake_link_script CMakeFiles/cmTC_280dc.dir/link.txt --verbose=1
+        /opt/cray/pe/craype/2.7.34/bin/cc -dynamic CMakeFiles/cmTC_280dc.dir/CheckIncludeFile.c.o -o cmTC_280dc 
+        gmake[1]: Leaving directory '/pfs/lustrep4/users/mariotcl/Validation-Tcheby/ThirdParty/fftw-3.3.10-cray/build/CMakeFiles/CMakeScratch/TryCompile-WmlgjL'
+        
+      exitCode: 0
+  -
+    kind: "try_compile-v1"
+    backtrace:
+      - "/usr/share/cmake/Modules/CheckIncludeFile.cmake:90 (try_compile)"
+      - "CMakeLists.txt:50 (check_include_file)"
+    checks:
+      - "Looking for strings.h"
+    directories:
+      source: "/users/mariotcl/Validation-Tcheby/ThirdParty/fftw-3.3.10-cray/build/CMakeFiles/CMakeScratch/TryCompile-EnyRMy"
+      binary: "/users/mariotcl/Validation-Tcheby/ThirdParty/fftw-3.3.10-cray/build/CMakeFiles/CMakeScratch/TryCompile-EnyRMy"
+    cmakeVariables:
+      CMAKE_C_FLAGS: ""
+    buildResult:
+      variable: "HAVE_STRINGS_H"
+      cached: true
+      stdout: |
+        Change Dir: '/users/mariotcl/Validation-Tcheby/ThirdParty/fftw-3.3.10-cray/build/CMakeFiles/CMakeScratch/TryCompile-EnyRMy'
+        
+        Run Build Command(s): /usr/bin/cmake -E env VERBOSE=1 /usr/bin/gmake -f Makefile cmTC_1e618/fast
+        /usr/bin/gmake  -f CMakeFiles/cmTC_1e618.dir/build.make CMakeFiles/cmTC_1e618.dir/build
+        gmake[1]: Entering directory '/pfs/lustrep4/users/mariotcl/Validation-Tcheby/ThirdParty/fftw-3.3.10-cray/build/CMakeFiles/CMakeScratch/TryCompile-EnyRMy'
+        Building C object CMakeFiles/cmTC_1e618.dir/CheckIncludeFile.c.o
+        /opt/cray/pe/craype/2.7.34/bin/cc    -o CMakeFiles/cmTC_1e618.dir/CheckIncludeFile.c.o -c /users/mariotcl/Validation-Tcheby/ThirdParty/fftw-3.3.10-cray/build/CMakeFiles/CMakeScratch/TryCompile-EnyRMy/CheckIncludeFile.c
+        Linking C executable cmTC_1e618
+        /usr/bin/cmake -E cmake_link_script CMakeFiles/cmTC_1e618.dir/link.txt --verbose=1
+        /opt/cray/pe/craype/2.7.34/bin/cc -dynamic CMakeFiles/cmTC_1e618.dir/CheckIncludeFile.c.o -o cmTC_1e618 
+        gmake[1]: Leaving directory '/pfs/lustrep4/users/mariotcl/Validation-Tcheby/ThirdParty/fftw-3.3.10-cray/build/CMakeFiles/CMakeScratch/TryCompile-EnyRMy'
+        
+      exitCode: 0
+  -
+    kind: "try_compile-v1"
+    backtrace:
+      - "/usr/share/cmake/Modules/CheckIncludeFile.cmake:90 (try_compile)"
+      - "CMakeLists.txt:51 (check_include_file)"
+    checks:
+      - "Looking for sys/types.h"
+    directories:
+      source: "/users/mariotcl/Validation-Tcheby/ThirdParty/fftw-3.3.10-cray/build/CMakeFiles/CMakeScratch/TryCompile-YTVUVC"
+      binary: "/users/mariotcl/Validation-Tcheby/ThirdParty/fftw-3.3.10-cray/build/CMakeFiles/CMakeScratch/TryCompile-YTVUVC"
+    cmakeVariables:
+      CMAKE_C_FLAGS: ""
+    buildResult:
+      variable: "HAVE_SYS_TYPES_H"
+      cached: true
+      stdout: |
+        Change Dir: '/users/mariotcl/Validation-Tcheby/ThirdParty/fftw-3.3.10-cray/build/CMakeFiles/CMakeScratch/TryCompile-YTVUVC'
+        
+        Run Build Command(s): /usr/bin/cmake -E env VERBOSE=1 /usr/bin/gmake -f Makefile cmTC_942f7/fast
+        /usr/bin/gmake  -f CMakeFiles/cmTC_942f7.dir/build.make CMakeFiles/cmTC_942f7.dir/build
+        gmake[1]: Entering directory '/pfs/lustrep4/users/mariotcl/Validation-Tcheby/ThirdParty/fftw-3.3.10-cray/build/CMakeFiles/CMakeScratch/TryCompile-YTVUVC'
+        Building C object CMakeFiles/cmTC_942f7.dir/CheckIncludeFile.c.o
+        /opt/cray/pe/craype/2.7.34/bin/cc    -o CMakeFiles/cmTC_942f7.dir/CheckIncludeFile.c.o -c /users/mariotcl/Validation-Tcheby/ThirdParty/fftw-3.3.10-cray/build/CMakeFiles/CMakeScratch/TryCompile-YTVUVC/CheckIncludeFile.c
+        Linking C executable cmTC_942f7
+        /usr/bin/cmake -E cmake_link_script CMakeFiles/cmTC_942f7.dir/link.txt --verbose=1
+        /opt/cray/pe/craype/2.7.34/bin/cc -dynamic CMakeFiles/cmTC_942f7.dir/CheckIncludeFile.c.o -o cmTC_942f7 
+        gmake[1]: Leaving directory '/pfs/lustrep4/users/mariotcl/Validation-Tcheby/ThirdParty/fftw-3.3.10-cray/build/CMakeFiles/CMakeScratch/TryCompile-YTVUVC'
+        
+      exitCode: 0
+  -
+    kind: "try_compile-v1"
+    backtrace:
+      - "/usr/share/cmake/Modules/CheckIncludeFile.cmake:90 (try_compile)"
+      - "CMakeLists.txt:52 (check_include_file)"
+    checks:
+      - "Looking for sys/time.h"
+    directories:
+      source: "/users/mariotcl/Validation-Tcheby/ThirdParty/fftw-3.3.10-cray/build/CMakeFiles/CMakeScratch/TryCompile-l56xyn"
+      binary: "/users/mariotcl/Validation-Tcheby/ThirdParty/fftw-3.3.10-cray/build/CMakeFiles/CMakeScratch/TryCompile-l56xyn"
+    cmakeVariables:
+      CMAKE_C_FLAGS: ""
+    buildResult:
+      variable: "HAVE_SYS_TIME_H"
+      cached: true
+      stdout: |
+        Change Dir: '/users/mariotcl/Validation-Tcheby/ThirdParty/fftw-3.3.10-cray/build/CMakeFiles/CMakeScratch/TryCompile-l56xyn'
+        
+        Run Build Command(s): /usr/bin/cmake -E env VERBOSE=1 /usr/bin/gmake -f Makefile cmTC_de8bd/fast
+        /usr/bin/gmake  -f CMakeFiles/cmTC_de8bd.dir/build.make CMakeFiles/cmTC_de8bd.dir/build
+        gmake[1]: Entering directory '/pfs/lustrep4/users/mariotcl/Validation-Tcheby/ThirdParty/fftw-3.3.10-cray/build/CMakeFiles/CMakeScratch/TryCompile-l56xyn'
+        Building C object CMakeFiles/cmTC_de8bd.dir/CheckIncludeFile.c.o
+        /opt/cray/pe/craype/2.7.34/bin/cc    -o CMakeFiles/cmTC_de8bd.dir/CheckIncludeFile.c.o -c /users/mariotcl/Validation-Tcheby/ThirdParty/fftw-3.3.10-cray/build/CMakeFiles/CMakeScratch/TryCompile-l56xyn/CheckIncludeFile.c
+        Linking C executable cmTC_de8bd
+        /usr/bin/cmake -E cmake_link_script CMakeFiles/cmTC_de8bd.dir/link.txt --verbose=1
+        /opt/cray/pe/craype/2.7.34/bin/cc -dynamic CMakeFiles/cmTC_de8bd.dir/CheckIncludeFile.c.o -o cmTC_de8bd 
+        gmake[1]: Leaving directory '/pfs/lustrep4/users/mariotcl/Validation-Tcheby/ThirdParty/fftw-3.3.10-cray/build/CMakeFiles/CMakeScratch/TryCompile-l56xyn'
+        
+      exitCode: 0
+  -
+    kind: "try_compile-v1"
+    backtrace:
+      - "/usr/share/cmake/Modules/CheckIncludeFile.cmake:90 (try_compile)"
+      - "CMakeLists.txt:53 (check_include_file)"
+    checks:
+      - "Looking for sys/stat.h"
+    directories:
+      source: "/users/mariotcl/Validation-Tcheby/ThirdParty/fftw-3.3.10-cray/build/CMakeFiles/CMakeScratch/TryCompile-MSzCkg"
+      binary: "/users/mariotcl/Validation-Tcheby/ThirdParty/fftw-3.3.10-cray/build/CMakeFiles/CMakeScratch/TryCompile-MSzCkg"
+    cmakeVariables:
+      CMAKE_C_FLAGS: ""
+    buildResult:
+      variable: "HAVE_SYS_STAT_H"
+      cached: true
+      stdout: |
+        Change Dir: '/users/mariotcl/Validation-Tcheby/ThirdParty/fftw-3.3.10-cray/build/CMakeFiles/CMakeScratch/TryCompile-MSzCkg'
+        
+        Run Build Command(s): /usr/bin/cmake -E env VERBOSE=1 /usr/bin/gmake -f Makefile cmTC_ed6d1/fast
+        /usr/bin/gmake  -f CMakeFiles/cmTC_ed6d1.dir/build.make CMakeFiles/cmTC_ed6d1.dir/build
+        gmake[1]: Entering directory '/pfs/lustrep4/users/mariotcl/Validation-Tcheby/ThirdParty/fftw-3.3.10-cray/build/CMakeFiles/CMakeScratch/TryCompile-MSzCkg'
+        Building C object CMakeFiles/cmTC_ed6d1.dir/CheckIncludeFile.c.o
+        /opt/cray/pe/craype/2.7.34/bin/cc    -o CMakeFiles/cmTC_ed6d1.dir/CheckIncludeFile.c.o -c /users/mariotcl/Validation-Tcheby/ThirdParty/fftw-3.3.10-cray/build/CMakeFiles/CMakeScratch/TryCompile-MSzCkg/CheckIncludeFile.c
+        Linking C executable cmTC_ed6d1
+        /usr/bin/cmake -E cmake_link_script CMakeFiles/cmTC_ed6d1.dir/link.txt --verbose=1
+        /opt/cray/pe/craype/2.7.34/bin/cc -dynamic CMakeFiles/cmTC_ed6d1.dir/CheckIncludeFile.c.o -o cmTC_ed6d1 
+        gmake[1]: Leaving directory '/pfs/lustrep4/users/mariotcl/Validation-Tcheby/ThirdParty/fftw-3.3.10-cray/build/CMakeFiles/CMakeScratch/TryCompile-MSzCkg'
+        
+      exitCode: 0
+  -
+    kind: "try_compile-v1"
+    backtrace:
+      - "/usr/share/cmake/Modules/CheckIncludeFile.cmake:90 (try_compile)"
+      - "CMakeLists.txt:54 (check_include_file)"
+    checks:
+      - "Looking for sys/sysctl.h"
+    directories:
+      source: "/users/mariotcl/Validation-Tcheby/ThirdParty/fftw-3.3.10-cray/build/CMakeFiles/CMakeScratch/TryCompile-S0Z522"
+      binary: "/users/mariotcl/Validation-Tcheby/ThirdParty/fftw-3.3.10-cray/build/CMakeFiles/CMakeScratch/TryCompile-S0Z522"
+    cmakeVariables:
+      CMAKE_C_FLAGS: ""
+    buildResult:
+      variable: "HAVE_SYS_SYSCTL_H"
+      cached: true
+      stdout: |
+        Change Dir: '/users/mariotcl/Validation-Tcheby/ThirdParty/fftw-3.3.10-cray/build/CMakeFiles/CMakeScratch/TryCompile-S0Z522'
+        
+        Run Build Command(s): /usr/bin/cmake -E env VERBOSE=1 /usr/bin/gmake -f Makefile cmTC_2e16a/fast
+        /usr/bin/gmake  -f CMakeFiles/cmTC_2e16a.dir/build.make CMakeFiles/cmTC_2e16a.dir/build
+        gmake[1]: Entering directory '/pfs/lustrep4/users/mariotcl/Validation-Tcheby/ThirdParty/fftw-3.3.10-cray/build/CMakeFiles/CMakeScratch/TryCompile-S0Z522'
+        Building C object CMakeFiles/cmTC_2e16a.dir/CheckIncludeFile.c.o
+        /opt/cray/pe/craype/2.7.34/bin/cc    -o CMakeFiles/cmTC_2e16a.dir/CheckIncludeFile.c.o -c /users/mariotcl/Validation-Tcheby/ThirdParty/fftw-3.3.10-cray/build/CMakeFiles/CMakeScratch/TryCompile-S0Z522/CheckIncludeFile.c
+        /users/mariotcl/Validation-Tcheby/ThirdParty/fftw-3.3.10-cray/build/CMakeFiles/CMakeScratch/TryCompile-S0Z522/CheckIncludeFile.c:1:10: fatal error: 'sys/sysctl.h' file not found
+            1 | #include <sys/sysctl.h>
+              |          ^~~~~~~~~~~~~~
+        1 error generated.
+        gmake[1]: *** [CMakeFiles/cmTC_2e16a.dir/build.make:78: CMakeFiles/cmTC_2e16a.dir/CheckIncludeFile.c.o] Error 1
+        gmake[1]: Leaving directory '/pfs/lustrep4/users/mariotcl/Validation-Tcheby/ThirdParty/fftw-3.3.10-cray/build/CMakeFiles/CMakeScratch/TryCompile-S0Z522'
+        gmake: *** [Makefile:127: cmTC_2e16a/fast] Error 2
+        
+      exitCode: 2
+  -
+    kind: "try_compile-v1"
+    backtrace:
+      - "/usr/share/cmake/Modules/CheckIncludeFile.cmake:90 (try_compile)"
+      - "CMakeLists.txt:55 (check_include_file)"
+    checks:
+      - "Looking for time.h"
+    directories:
+      source: "/users/mariotcl/Validation-Tcheby/ThirdParty/fftw-3.3.10-cray/build/CMakeFiles/CMakeScratch/TryCompile-czZb5A"
+      binary: "/users/mariotcl/Validation-Tcheby/ThirdParty/fftw-3.3.10-cray/build/CMakeFiles/CMakeScratch/TryCompile-czZb5A"
+    cmakeVariables:
+      CMAKE_C_FLAGS: ""
+    buildResult:
+      variable: "HAVE_TIME_H"
+      cached: true
+      stdout: |
+        Change Dir: '/users/mariotcl/Validation-Tcheby/ThirdParty/fftw-3.3.10-cray/build/CMakeFiles/CMakeScratch/TryCompile-czZb5A'
+        
+        Run Build Command(s): /usr/bin/cmake -E env VERBOSE=1 /usr/bin/gmake -f Makefile cmTC_9fad7/fast
+        /usr/bin/gmake  -f CMakeFiles/cmTC_9fad7.dir/build.make CMakeFiles/cmTC_9fad7.dir/build
+        gmake[1]: Entering directory '/pfs/lustrep4/users/mariotcl/Validation-Tcheby/ThirdParty/fftw-3.3.10-cray/build/CMakeFiles/CMakeScratch/TryCompile-czZb5A'
+        Building C object CMakeFiles/cmTC_9fad7.dir/CheckIncludeFile.c.o
+        /opt/cray/pe/craype/2.7.34/bin/cc    -o CMakeFiles/cmTC_9fad7.dir/CheckIncludeFile.c.o -c /users/mariotcl/Validation-Tcheby/ThirdParty/fftw-3.3.10-cray/build/CMakeFiles/CMakeScratch/TryCompile-czZb5A/CheckIncludeFile.c
+        Linking C executable cmTC_9fad7
+        /usr/bin/cmake -E cmake_link_script CMakeFiles/cmTC_9fad7.dir/link.txt --verbose=1
+        /opt/cray/pe/craype/2.7.34/bin/cc -dynamic CMakeFiles/cmTC_9fad7.dir/CheckIncludeFile.c.o -o cmTC_9fad7 
+        gmake[1]: Leaving directory '/pfs/lustrep4/users/mariotcl/Validation-Tcheby/ThirdParty/fftw-3.3.10-cray/build/CMakeFiles/CMakeScratch/TryCompile-czZb5A'
+        
+      exitCode: 0
+  -
+    kind: "try_compile-v1"
+    backtrace:
+      - "/usr/share/cmake/Modules/CheckIncludeFile.cmake:90 (try_compile)"
+      - "CMakeLists.txt:56 (check_include_file)"
+    checks:
+      - "Looking for uintptr.h"
+    directories:
+      source: "/users/mariotcl/Validation-Tcheby/ThirdParty/fftw-3.3.10-cray/build/CMakeFiles/CMakeScratch/TryCompile-GrPnlA"
+      binary: "/users/mariotcl/Validation-Tcheby/ThirdParty/fftw-3.3.10-cray/build/CMakeFiles/CMakeScratch/TryCompile-GrPnlA"
+    cmakeVariables:
+      CMAKE_C_FLAGS: ""
+    buildResult:
+      variable: "HAVE_UINTPTR_H"
+      cached: true
+      stdout: |
+        Change Dir: '/users/mariotcl/Validation-Tcheby/ThirdParty/fftw-3.3.10-cray/build/CMakeFiles/CMakeScratch/TryCompile-GrPnlA'
+        
+        Run Build Command(s): /usr/bin/cmake -E env VERBOSE=1 /usr/bin/gmake -f Makefile cmTC_2b001/fast
+        /usr/bin/gmake  -f CMakeFiles/cmTC_2b001.dir/build.make CMakeFiles/cmTC_2b001.dir/build
+        gmake[1]: Entering directory '/pfs/lustrep4/users/mariotcl/Validation-Tcheby/ThirdParty/fftw-3.3.10-cray/build/CMakeFiles/CMakeScratch/TryCompile-GrPnlA'
+        Building C object CMakeFiles/cmTC_2b001.dir/CheckIncludeFile.c.o
+        /opt/cray/pe/craype/2.7.34/bin/cc    -o CMakeFiles/cmTC_2b001.dir/CheckIncludeFile.c.o -c /users/mariotcl/Validation-Tcheby/ThirdParty/fftw-3.3.10-cray/build/CMakeFiles/CMakeScratch/TryCompile-GrPnlA/CheckIncludeFile.c
+        /users/mariotcl/Validation-Tcheby/ThirdParty/fftw-3.3.10-cray/build/CMakeFiles/CMakeScratch/TryCompile-GrPnlA/CheckIncludeFile.c:1:10: fatal error: 'uintptr.h' file not found
+            1 | #include <uintptr.h>
+              |          ^~~~~~~~~~~
+        1 error generated.
+        gmake[1]: *** [CMakeFiles/cmTC_2b001.dir/build.make:78: CMakeFiles/cmTC_2b001.dir/CheckIncludeFile.c.o] Error 1
+        gmake[1]: Leaving directory '/pfs/lustrep4/users/mariotcl/Validation-Tcheby/ThirdParty/fftw-3.3.10-cray/build/CMakeFiles/CMakeScratch/TryCompile-GrPnlA'
+        gmake: *** [Makefile:127: cmTC_2b001/fast] Error 2
+        
+      exitCode: 2
+  -
+    kind: "try_compile-v1"
+    backtrace:
+      - "/usr/share/cmake/Modules/CheckIncludeFile.cmake:90 (try_compile)"
+      - "CMakeLists.txt:57 (check_include_file)"
+    checks:
+      - "Looking for unistd.h"
+    directories:
+      source: "/users/mariotcl/Validation-Tcheby/ThirdParty/fftw-3.3.10-cray/build/CMakeFiles/CMakeScratch/TryCompile-TRd1wH"
+      binary: "/users/mariotcl/Validation-Tcheby/ThirdParty/fftw-3.3.10-cray/build/CMakeFiles/CMakeScratch/TryCompile-TRd1wH"
+    cmakeVariables:
+      CMAKE_C_FLAGS: ""
+    buildResult:
+      variable: "HAVE_UNISTD_H"
+      cached: true
+      stdout: |
+        Change Dir: '/users/mariotcl/Validation-Tcheby/ThirdParty/fftw-3.3.10-cray/build/CMakeFiles/CMakeScratch/TryCompile-TRd1wH'
+        
+        Run Build Command(s): /usr/bin/cmake -E env VERBOSE=1 /usr/bin/gmake -f Makefile cmTC_f2be5/fast
+        /usr/bin/gmake  -f CMakeFiles/cmTC_f2be5.dir/build.make CMakeFiles/cmTC_f2be5.dir/build
+        gmake[1]: Entering directory '/pfs/lustrep4/users/mariotcl/Validation-Tcheby/ThirdParty/fftw-3.3.10-cray/build/CMakeFiles/CMakeScratch/TryCompile-TRd1wH'
+        Building C object CMakeFiles/cmTC_f2be5.dir/CheckIncludeFile.c.o
+        /opt/cray/pe/craype/2.7.34/bin/cc    -o CMakeFiles/cmTC_f2be5.dir/CheckIncludeFile.c.o -c /users/mariotcl/Validation-Tcheby/ThirdParty/fftw-3.3.10-cray/build/CMakeFiles/CMakeScratch/TryCompile-TRd1wH/CheckIncludeFile.c
+        Linking C executable cmTC_f2be5
+        /usr/bin/cmake -E cmake_link_script CMakeFiles/cmTC_f2be5.dir/link.txt --verbose=1
+        /opt/cray/pe/craype/2.7.34/bin/cc -dynamic CMakeFiles/cmTC_f2be5.dir/CheckIncludeFile.c.o -o cmTC_f2be5 
+        gmake[1]: Leaving directory '/pfs/lustrep4/users/mariotcl/Validation-Tcheby/ThirdParty/fftw-3.3.10-cray/build/CMakeFiles/CMakeScratch/TryCompile-TRd1wH'
+        
+      exitCode: 0
+  -
+    kind: "try_compile-v1"
+    backtrace:
+      - "/usr/share/cmake/Modules/CheckPrototypeDefinition.cmake:98 (try_compile)"
+      - "CMakeLists.txt:63 (check_prototype_definition)"
+    checks:
+      - "Checking prototype drand48 for HAVE_DECL_DRAND48"
+    directories:
+      source: "/users/mariotcl/Validation-Tcheby/ThirdParty/fftw-3.3.10-cray/build/CMakeFiles/CMakeScratch/TryCompile-CS6SmT"
+      binary: "/users/mariotcl/Validation-Tcheby/ThirdParty/fftw-3.3.10-cray/build/CMakeFiles/CMakeScratch/TryCompile-CS6SmT"
+    cmakeVariables:
+      CMAKE_C_FLAGS: ""
+    buildResult:
+      variable: "HAVE_DECL_DRAND48"
+      cached: true
+      stdout: |
+        Change Dir: '/users/mariotcl/Validation-Tcheby/ThirdParty/fftw-3.3.10-cray/build/CMakeFiles/CMakeScratch/TryCompile-CS6SmT'
+        
+        Run Build Command(s): /usr/bin/cmake -E env VERBOSE=1 /usr/bin/gmake -f Makefile cmTC_0939a/fast
+        /usr/bin/gmake  -f CMakeFiles/cmTC_0939a.dir/build.make CMakeFiles/cmTC_0939a.dir/build
+        gmake[1]: Entering directory '/pfs/lustrep4/users/mariotcl/Validation-Tcheby/ThirdParty/fftw-3.3.10-cray/build/CMakeFiles/CMakeScratch/TryCompile-CS6SmT'
+        Building C object CMakeFiles/cmTC_0939a.dir/CheckPrototypeDefinition.c.o
+        /opt/cray/pe/craype/2.7.34/bin/cc    -o CMakeFiles/cmTC_0939a.dir/CheckPrototypeDefinition.c.o -c /users/mariotcl/Validation-Tcheby/ThirdParty/fftw-3.3.10-cray/build/CMakeFiles/CMakeScratch/TryCompile-CS6SmT/CheckPrototypeDefinition.c
+        Linking C executable cmTC_0939a
+        /usr/bin/cmake -E cmake_link_script CMakeFiles/cmTC_0939a.dir/link.txt --verbose=1
+        /opt/cray/pe/craype/2.7.34/bin/cc -dynamic CMakeFiles/cmTC_0939a.dir/CheckPrototypeDefinition.c.o -o cmTC_0939a 
+        gmake[1]: Leaving directory '/pfs/lustrep4/users/mariotcl/Validation-Tcheby/ThirdParty/fftw-3.3.10-cray/build/CMakeFiles/CMakeScratch/TryCompile-CS6SmT'
+        
+      exitCode: 0
+  -
+    kind: "try_compile-v1"
+    backtrace:
+      - "/usr/share/cmake/Modules/CheckPrototypeDefinition.cmake:98 (try_compile)"
+      - "CMakeLists.txt:64 (check_prototype_definition)"
+    checks:
+      - "Checking prototype srand48 for HAVE_DECL_SRAND48"
+    directories:
+      source: "/users/mariotcl/Validation-Tcheby/ThirdParty/fftw-3.3.10-cray/build/CMakeFiles/CMakeScratch/TryCompile-9Uj9sb"
+      binary: "/users/mariotcl/Validation-Tcheby/ThirdParty/fftw-3.3.10-cray/build/CMakeFiles/CMakeScratch/TryCompile-9Uj9sb"
+    cmakeVariables:
+      CMAKE_C_FLAGS: ""
+    buildResult:
+      variable: "HAVE_DECL_SRAND48"
+      cached: true
+      stdout: |
+        Change Dir: '/users/mariotcl/Validation-Tcheby/ThirdParty/fftw-3.3.10-cray/build/CMakeFiles/CMakeScratch/TryCompile-9Uj9sb'
+        
+        Run Build Command(s): /usr/bin/cmake -E env VERBOSE=1 /usr/bin/gmake -f Makefile cmTC_e8221/fast
+        /usr/bin/gmake  -f CMakeFiles/cmTC_e8221.dir/build.make CMakeFiles/cmTC_e8221.dir/build
+        gmake[1]: Entering directory '/pfs/lustrep4/users/mariotcl/Validation-Tcheby/ThirdParty/fftw-3.3.10-cray/build/CMakeFiles/CMakeScratch/TryCompile-9Uj9sb'
+        Building C object CMakeFiles/cmTC_e8221.dir/CheckPrototypeDefinition.c.o
+        /opt/cray/pe/craype/2.7.34/bin/cc    -o CMakeFiles/cmTC_e8221.dir/CheckPrototypeDefinition.c.o -c /users/mariotcl/Validation-Tcheby/ThirdParty/fftw-3.3.10-cray/build/CMakeFiles/CMakeScratch/TryCompile-9Uj9sb/CheckPrototypeDefinition.c
+        /users/mariotcl/Validation-Tcheby/ThirdParty/fftw-3.3.10-cray/build/CMakeFiles/CMakeScratch/TryCompile-9Uj9sb/CheckPrototypeDefinition.c:15:3: error: void function 'srand48' should not return a value [-Wreturn-mismatch]
+           15 |   return 0;
+              |   ^      ~
+        1 error generated.
+        gmake[1]: *** [CMakeFiles/cmTC_e8221.dir/build.make:78: CMakeFiles/cmTC_e8221.dir/CheckPrototypeDefinition.c.o] Error 1
+        gmake[1]: Leaving directory '/pfs/lustrep4/users/mariotcl/Validation-Tcheby/ThirdParty/fftw-3.3.10-cray/build/CMakeFiles/CMakeScratch/TryCompile-9Uj9sb'
+        gmake: *** [Makefile:127: cmTC_e8221/fast] Error 2
+        
+      exitCode: 2
+  -
+    kind: "try_compile-v1"
+    backtrace:
+      - "/usr/share/cmake/Modules/CheckPrototypeDefinition.cmake:98 (try_compile)"
+      - "CMakeLists.txt:65 (check_prototype_definition)"
+    checks:
+      - "Checking prototype cosl for HAVE_DECL_COSL"
+    directories:
+      source: "/users/mariotcl/Validation-Tcheby/ThirdParty/fftw-3.3.10-cray/build/CMakeFiles/CMakeScratch/TryCompile-yw9F9j"
+      binary: "/users/mariotcl/Validation-Tcheby/ThirdParty/fftw-3.3.10-cray/build/CMakeFiles/CMakeScratch/TryCompile-yw9F9j"
+    cmakeVariables:
+      CMAKE_C_FLAGS: ""
+    buildResult:
+      variable: "HAVE_DECL_COSL"
+      cached: true
+      stdout: |
+        Change Dir: '/users/mariotcl/Validation-Tcheby/ThirdParty/fftw-3.3.10-cray/build/CMakeFiles/CMakeScratch/TryCompile-yw9F9j'
+        
+        Run Build Command(s): /usr/bin/cmake -E env VERBOSE=1 /usr/bin/gmake -f Makefile cmTC_5e1b1/fast
+        /usr/bin/gmake  -f CMakeFiles/cmTC_5e1b1.dir/build.make CMakeFiles/cmTC_5e1b1.dir/build
+        gmake[1]: Entering directory '/pfs/lustrep4/users/mariotcl/Validation-Tcheby/ThirdParty/fftw-3.3.10-cray/build/CMakeFiles/CMakeScratch/TryCompile-yw9F9j'
+        Building C object CMakeFiles/cmTC_5e1b1.dir/CheckPrototypeDefinition.c.o
+        /opt/cray/pe/craype/2.7.34/bin/cc    -o CMakeFiles/cmTC_5e1b1.dir/CheckPrototypeDefinition.c.o -c /users/mariotcl/Validation-Tcheby/ThirdParty/fftw-3.3.10-cray/build/CMakeFiles/CMakeScratch/TryCompile-yw9F9j/CheckPrototypeDefinition.c
+        Linking C executable cmTC_5e1b1
+        /usr/bin/cmake -E cmake_link_script CMakeFiles/cmTC_5e1b1.dir/link.txt --verbose=1
+        /opt/cray/pe/craype/2.7.34/bin/cc -dynamic CMakeFiles/cmTC_5e1b1.dir/CheckPrototypeDefinition.c.o -o cmTC_5e1b1 
+        gmake[1]: Leaving directory '/pfs/lustrep4/users/mariotcl/Validation-Tcheby/ThirdParty/fftw-3.3.10-cray/build/CMakeFiles/CMakeScratch/TryCompile-yw9F9j'
+        
+      exitCode: 0
+  -
+    kind: "try_compile-v1"
+    backtrace:
+      - "/usr/share/cmake/Modules/CheckPrototypeDefinition.cmake:98 (try_compile)"
+      - "CMakeLists.txt:66 (check_prototype_definition)"
+    checks:
+      - "Checking prototype sinl for HAVE_DECL_SINL"
+    directories:
+      source: "/users/mariotcl/Validation-Tcheby/ThirdParty/fftw-3.3.10-cray/build/CMakeFiles/CMakeScratch/TryCompile-r49h1m"
+      binary: "/users/mariotcl/Validation-Tcheby/ThirdParty/fftw-3.3.10-cray/build/CMakeFiles/CMakeScratch/TryCompile-r49h1m"
+    cmakeVariables:
+      CMAKE_C_FLAGS: ""
+    buildResult:
+      variable: "HAVE_DECL_SINL"
+      cached: true
+      stdout: |
+        Change Dir: '/users/mariotcl/Validation-Tcheby/ThirdParty/fftw-3.3.10-cray/build/CMakeFiles/CMakeScratch/TryCompile-r49h1m'
+        
+        Run Build Command(s): /usr/bin/cmake -E env VERBOSE=1 /usr/bin/gmake -f Makefile cmTC_ab344/fast
+        /usr/bin/gmake  -f CMakeFiles/cmTC_ab344.dir/build.make CMakeFiles/cmTC_ab344.dir/build
+        gmake[1]: Entering directory '/pfs/lustrep4/users/mariotcl/Validation-Tcheby/ThirdParty/fftw-3.3.10-cray/build/CMakeFiles/CMakeScratch/TryCompile-r49h1m'
+        Building C object CMakeFiles/cmTC_ab344.dir/CheckPrototypeDefinition.c.o
+        /opt/cray/pe/craype/2.7.34/bin/cc    -o CMakeFiles/cmTC_ab344.dir/CheckPrototypeDefinition.c.o -c /users/mariotcl/Validation-Tcheby/ThirdParty/fftw-3.3.10-cray/build/CMakeFiles/CMakeScratch/TryCompile-r49h1m/CheckPrototypeDefinition.c
+        Linking C executable cmTC_ab344
+        /usr/bin/cmake -E cmake_link_script CMakeFiles/cmTC_ab344.dir/link.txt --verbose=1
+        /opt/cray/pe/craype/2.7.34/bin/cc -dynamic CMakeFiles/cmTC_ab344.dir/CheckPrototypeDefinition.c.o -o cmTC_ab344 
+        gmake[1]: Leaving directory '/pfs/lustrep4/users/mariotcl/Validation-Tcheby/ThirdParty/fftw-3.3.10-cray/build/CMakeFiles/CMakeScratch/TryCompile-r49h1m'
+        
+      exitCode: 0
+  -
+    kind: "try_compile-v1"
+    backtrace:
+      - "/usr/share/cmake/Modules/CheckPrototypeDefinition.cmake:98 (try_compile)"
+      - "CMakeLists.txt:67 (check_prototype_definition)"
+    checks:
+      - "Checking prototype memalign for HAVE_DECL_MEMALIGN"
+    directories:
+      source: "/users/mariotcl/Validation-Tcheby/ThirdParty/fftw-3.3.10-cray/build/CMakeFiles/CMakeScratch/TryCompile-3bGfJ9"
+      binary: "/users/mariotcl/Validation-Tcheby/ThirdParty/fftw-3.3.10-cray/build/CMakeFiles/CMakeScratch/TryCompile-3bGfJ9"
+    cmakeVariables:
+      CMAKE_C_FLAGS: ""
+    buildResult:
+      variable: "HAVE_DECL_MEMALIGN"
+      cached: true
+      stdout: |
+        Change Dir: '/users/mariotcl/Validation-Tcheby/ThirdParty/fftw-3.3.10-cray/build/CMakeFiles/CMakeScratch/TryCompile-3bGfJ9'
+        
+        Run Build Command(s): /usr/bin/cmake -E env VERBOSE=1 /usr/bin/gmake -f Makefile cmTC_2feea/fast
+        /usr/bin/gmake  -f CMakeFiles/cmTC_2feea.dir/build.make CMakeFiles/cmTC_2feea.dir/build
+        gmake[1]: Entering directory '/pfs/lustrep4/users/mariotcl/Validation-Tcheby/ThirdParty/fftw-3.3.10-cray/build/CMakeFiles/CMakeScratch/TryCompile-3bGfJ9'
+        Building C object CMakeFiles/cmTC_2feea.dir/CheckPrototypeDefinition.c.o
+        /opt/cray/pe/craype/2.7.34/bin/cc    -o CMakeFiles/cmTC_2feea.dir/CheckPrototypeDefinition.c.o -c /users/mariotcl/Validation-Tcheby/ThirdParty/fftw-3.3.10-cray/build/CMakeFiles/CMakeScratch/TryCompile-3bGfJ9/CheckPrototypeDefinition.c
+        Linking C executable cmTC_2feea
+        /usr/bin/cmake -E cmake_link_script CMakeFiles/cmTC_2feea.dir/link.txt --verbose=1
+        /opt/cray/pe/craype/2.7.34/bin/cc -dynamic CMakeFiles/cmTC_2feea.dir/CheckPrototypeDefinition.c.o -o cmTC_2feea 
+        gmake[1]: Leaving directory '/pfs/lustrep4/users/mariotcl/Validation-Tcheby/ThirdParty/fftw-3.3.10-cray/build/CMakeFiles/CMakeScratch/TryCompile-3bGfJ9'
+        
+      exitCode: 0
+  -
+    kind: "try_compile-v1"
+    backtrace:
+      - "/usr/share/cmake/Modules/CheckPrototypeDefinition.cmake:98 (try_compile)"
+      - "CMakeLists.txt:68 (check_prototype_definition)"
+    checks:
+      - "Checking prototype posix_memalign for HAVE_DECL_POSIX_MEMALIGN"
+    directories:
+      source: "/users/mariotcl/Validation-Tcheby/ThirdParty/fftw-3.3.10-cray/build/CMakeFiles/CMakeScratch/TryCompile-XouUkV"
+      binary: "/users/mariotcl/Validation-Tcheby/ThirdParty/fftw-3.3.10-cray/build/CMakeFiles/CMakeScratch/TryCompile-XouUkV"
+    cmakeVariables:
+      CMAKE_C_FLAGS: ""
+    buildResult:
+      variable: "HAVE_DECL_POSIX_MEMALIGN"
+      cached: true
+      stdout: |
+        Change Dir: '/users/mariotcl/Validation-Tcheby/ThirdParty/fftw-3.3.10-cray/build/CMakeFiles/CMakeScratch/TryCompile-XouUkV'
+        
+        Run Build Command(s): /usr/bin/cmake -E env VERBOSE=1 /usr/bin/gmake -f Makefile cmTC_2044e/fast
+        /usr/bin/gmake  -f CMakeFiles/cmTC_2044e.dir/build.make CMakeFiles/cmTC_2044e.dir/build
+        gmake[1]: Entering directory '/pfs/lustrep4/users/mariotcl/Validation-Tcheby/ThirdParty/fftw-3.3.10-cray/build/CMakeFiles/CMakeScratch/TryCompile-XouUkV'
+        Building C object CMakeFiles/cmTC_2044e.dir/CheckPrototypeDefinition.c.o
+        /opt/cray/pe/craype/2.7.34/bin/cc    -o CMakeFiles/cmTC_2044e.dir/CheckPrototypeDefinition.c.o -c /users/mariotcl/Validation-Tcheby/ThirdParty/fftw-3.3.10-cray/build/CMakeFiles/CMakeScratch/TryCompile-XouUkV/CheckPrototypeDefinition.c
+        Linking C executable cmTC_2044e
+        /usr/bin/cmake -E cmake_link_script CMakeFiles/cmTC_2044e.dir/link.txt --verbose=1
+        /opt/cray/pe/craype/2.7.34/bin/cc -dynamic CMakeFiles/cmTC_2044e.dir/CheckPrototypeDefinition.c.o -o cmTC_2044e 
+        gmake[1]: Leaving directory '/pfs/lustrep4/users/mariotcl/Validation-Tcheby/ThirdParty/fftw-3.3.10-cray/build/CMakeFiles/CMakeScratch/TryCompile-XouUkV'
+        
+      exitCode: 0
+  -
+    kind: "try_compile-v1"
+    backtrace:
+      - "/usr/share/cmake/Modules/CheckSymbolExists.cmake:140 (try_compile)"
+      - "/usr/share/cmake/Modules/CheckSymbolExists.cmake:66 (__CHECK_SYMBOL_EXISTS_IMPL)"
+      - "CMakeLists.txt:71 (check_symbol_exists)"
+    checks:
+      - "Looking for clock_gettime"
+    directories:
+      source: "/users/mariotcl/Validation-Tcheby/ThirdParty/fftw-3.3.10-cray/build/CMakeFiles/CMakeScratch/TryCompile-Abxjez"
+      binary: "/users/mariotcl/Validation-Tcheby/ThirdParty/fftw-3.3.10-cray/build/CMakeFiles/CMakeScratch/TryCompile-Abxjez"
+    cmakeVariables:
+      CMAKE_C_FLAGS: ""
+    buildResult:
+      variable: "HAVE_CLOCK_GETTIME"
+      cached: true
+      stdout: |
+        Change Dir: '/users/mariotcl/Validation-Tcheby/ThirdParty/fftw-3.3.10-cray/build/CMakeFiles/CMakeScratch/TryCompile-Abxjez'
+        
+        Run Build Command(s): /usr/bin/cmake -E env VERBOSE=1 /usr/bin/gmake -f Makefile cmTC_50a75/fast
+        /usr/bin/gmake  -f CMakeFiles/cmTC_50a75.dir/build.make CMakeFiles/cmTC_50a75.dir/build
+        gmake[1]: Entering directory '/pfs/lustrep4/users/mariotcl/Validation-Tcheby/ThirdParty/fftw-3.3.10-cray/build/CMakeFiles/CMakeScratch/TryCompile-Abxjez'
+        Building C object CMakeFiles/cmTC_50a75.dir/CheckSymbolExists.c.o
+        /opt/cray/pe/craype/2.7.34/bin/cc    -o CMakeFiles/cmTC_50a75.dir/CheckSymbolExists.c.o -c /users/mariotcl/Validation-Tcheby/ThirdParty/fftw-3.3.10-cray/build/CMakeFiles/CMakeScratch/TryCompile-Abxjez/CheckSymbolExists.c
+        Linking C executable cmTC_50a75
+        /usr/bin/cmake -E cmake_link_script CMakeFiles/cmTC_50a75.dir/link.txt --verbose=1
+        /opt/cray/pe/craype/2.7.34/bin/cc -dynamic CMakeFiles/cmTC_50a75.dir/CheckSymbolExists.c.o -o cmTC_50a75 
+        gmake[1]: Leaving directory '/pfs/lustrep4/users/mariotcl/Validation-Tcheby/ThirdParty/fftw-3.3.10-cray/build/CMakeFiles/CMakeScratch/TryCompile-Abxjez'
+        
+      exitCode: 0
+  -
+    kind: "try_compile-v1"
+    backtrace:
+      - "/usr/share/cmake/Modules/CheckSymbolExists.cmake:140 (try_compile)"
+      - "/usr/share/cmake/Modules/CheckSymbolExists.cmake:66 (__CHECK_SYMBOL_EXISTS_IMPL)"
+      - "CMakeLists.txt:72 (check_symbol_exists)"
+    checks:
+      - "Looking for gettimeofday"
+    directories:
+      source: "/users/mariotcl/Validation-Tcheby/ThirdParty/fftw-3.3.10-cray/build/CMakeFiles/CMakeScratch/TryCompile-sS6Vwt"
+      binary: "/users/mariotcl/Validation-Tcheby/ThirdParty/fftw-3.3.10-cray/build/CMakeFiles/CMakeScratch/TryCompile-sS6Vwt"
+    cmakeVariables:
+      CMAKE_C_FLAGS: ""
+    buildResult:
+      variable: "HAVE_GETTIMEOFDAY"
+      cached: true
+      stdout: |
+        Change Dir: '/users/mariotcl/Validation-Tcheby/ThirdParty/fftw-3.3.10-cray/build/CMakeFiles/CMakeScratch/TryCompile-sS6Vwt'
+        
+        Run Build Command(s): /usr/bin/cmake -E env VERBOSE=1 /usr/bin/gmake -f Makefile cmTC_01715/fast
+        /usr/bin/gmake  -f CMakeFiles/cmTC_01715.dir/build.make CMakeFiles/cmTC_01715.dir/build
+        gmake[1]: Entering directory '/pfs/lustrep4/users/mariotcl/Validation-Tcheby/ThirdParty/fftw-3.3.10-cray/build/CMakeFiles/CMakeScratch/TryCompile-sS6Vwt'
+        Building C object CMakeFiles/cmTC_01715.dir/CheckSymbolExists.c.o
+        /opt/cray/pe/craype/2.7.34/bin/cc    -o CMakeFiles/cmTC_01715.dir/CheckSymbolExists.c.o -c /users/mariotcl/Validation-Tcheby/ThirdParty/fftw-3.3.10-cray/build/CMakeFiles/CMakeScratch/TryCompile-sS6Vwt/CheckSymbolExists.c
+        Linking C executable cmTC_01715
+        /usr/bin/cmake -E cmake_link_script CMakeFiles/cmTC_01715.dir/link.txt --verbose=1
+        /opt/cray/pe/craype/2.7.34/bin/cc -dynamic CMakeFiles/cmTC_01715.dir/CheckSymbolExists.c.o -o cmTC_01715 
+        gmake[1]: Leaving directory '/pfs/lustrep4/users/mariotcl/Validation-Tcheby/ThirdParty/fftw-3.3.10-cray/build/CMakeFiles/CMakeScratch/TryCompile-sS6Vwt'
+        
+      exitCode: 0
+  -
+    kind: "try_compile-v1"
+    backtrace:
+      - "/usr/share/cmake/Modules/CheckSymbolExists.cmake:140 (try_compile)"
+      - "/usr/share/cmake/Modules/CheckSymbolExists.cmake:66 (__CHECK_SYMBOL_EXISTS_IMPL)"
+      - "CMakeLists.txt:73 (check_symbol_exists)"
+    checks:
+      - "Looking for getpagesize"
+    directories:
+      source: "/users/mariotcl/Validation-Tcheby/ThirdParty/fftw-3.3.10-cray/build/CMakeFiles/CMakeScratch/TryCompile-TgTzf8"
+      binary: "/users/mariotcl/Validation-Tcheby/ThirdParty/fftw-3.3.10-cray/build/CMakeFiles/CMakeScratch/TryCompile-TgTzf8"
+    cmakeVariables:
+      CMAKE_C_FLAGS: ""
+    buildResult:
+      variable: "HAVE_GETPAGESIZE"
+      cached: true
+      stdout: |
+        Change Dir: '/users/mariotcl/Validation-Tcheby/ThirdParty/fftw-3.3.10-cray/build/CMakeFiles/CMakeScratch/TryCompile-TgTzf8'
+        
+        Run Build Command(s): /usr/bin/cmake -E env VERBOSE=1 /usr/bin/gmake -f Makefile cmTC_9d430/fast
+        /usr/bin/gmake  -f CMakeFiles/cmTC_9d430.dir/build.make CMakeFiles/cmTC_9d430.dir/build
+        gmake[1]: Entering directory '/pfs/lustrep4/users/mariotcl/Validation-Tcheby/ThirdParty/fftw-3.3.10-cray/build/CMakeFiles/CMakeScratch/TryCompile-TgTzf8'
+        Building C object CMakeFiles/cmTC_9d430.dir/CheckSymbolExists.c.o
+        /opt/cray/pe/craype/2.7.34/bin/cc    -o CMakeFiles/cmTC_9d430.dir/CheckSymbolExists.c.o -c /users/mariotcl/Validation-Tcheby/ThirdParty/fftw-3.3.10-cray/build/CMakeFiles/CMakeScratch/TryCompile-TgTzf8/CheckSymbolExists.c
+        Linking C executable cmTC_9d430
+        /usr/bin/cmake -E cmake_link_script CMakeFiles/cmTC_9d430.dir/link.txt --verbose=1
+        /opt/cray/pe/craype/2.7.34/bin/cc -dynamic CMakeFiles/cmTC_9d430.dir/CheckSymbolExists.c.o -o cmTC_9d430 
+        gmake[1]: Leaving directory '/pfs/lustrep4/users/mariotcl/Validation-Tcheby/ThirdParty/fftw-3.3.10-cray/build/CMakeFiles/CMakeScratch/TryCompile-TgTzf8'
+        
+      exitCode: 0
+  -
+    kind: "try_compile-v1"
+    backtrace:
+      - "/usr/share/cmake/Modules/CheckSymbolExists.cmake:140 (try_compile)"
+      - "/usr/share/cmake/Modules/CheckSymbolExists.cmake:66 (__CHECK_SYMBOL_EXISTS_IMPL)"
+      - "CMakeLists.txt:74 (check_symbol_exists)"
+    checks:
+      - "Looking for drand48"
+    directories:
+      source: "/users/mariotcl/Validation-Tcheby/ThirdParty/fftw-3.3.10-cray/build/CMakeFiles/CMakeScratch/TryCompile-LnTDgJ"
+      binary: "/users/mariotcl/Validation-Tcheby/ThirdParty/fftw-3.3.10-cray/build/CMakeFiles/CMakeScratch/TryCompile-LnTDgJ"
+    cmakeVariables:
+      CMAKE_C_FLAGS: ""
+    buildResult:
+      variable: "HAVE_DRAND48"
+      cached: true
+      stdout: |
+        Change Dir: '/users/mariotcl/Validation-Tcheby/ThirdParty/fftw-3.3.10-cray/build/CMakeFiles/CMakeScratch/TryCompile-LnTDgJ'
+        
+        Run Build Command(s): /usr/bin/cmake -E env VERBOSE=1 /usr/bin/gmake -f Makefile cmTC_213fd/fast
+        /usr/bin/gmake  -f CMakeFiles/cmTC_213fd.dir/build.make CMakeFiles/cmTC_213fd.dir/build
+        gmake[1]: Entering directory '/pfs/lustrep4/users/mariotcl/Validation-Tcheby/ThirdParty/fftw-3.3.10-cray/build/CMakeFiles/CMakeScratch/TryCompile-LnTDgJ'
+        Building C object CMakeFiles/cmTC_213fd.dir/CheckSymbolExists.c.o
+        /opt/cray/pe/craype/2.7.34/bin/cc    -o CMakeFiles/cmTC_213fd.dir/CheckSymbolExists.c.o -c /users/mariotcl/Validation-Tcheby/ThirdParty/fftw-3.3.10-cray/build/CMakeFiles/CMakeScratch/TryCompile-LnTDgJ/CheckSymbolExists.c
+        Linking C executable cmTC_213fd
+        /usr/bin/cmake -E cmake_link_script CMakeFiles/cmTC_213fd.dir/link.txt --verbose=1
+        /opt/cray/pe/craype/2.7.34/bin/cc -dynamic CMakeFiles/cmTC_213fd.dir/CheckSymbolExists.c.o -o cmTC_213fd 
+        gmake[1]: Leaving directory '/pfs/lustrep4/users/mariotcl/Validation-Tcheby/ThirdParty/fftw-3.3.10-cray/build/CMakeFiles/CMakeScratch/TryCompile-LnTDgJ'
+        
+      exitCode: 0
+  -
+    kind: "try_compile-v1"
+    backtrace:
+      - "/usr/share/cmake/Modules/CheckSymbolExists.cmake:140 (try_compile)"
+      - "/usr/share/cmake/Modules/CheckSymbolExists.cmake:66 (__CHECK_SYMBOL_EXISTS_IMPL)"
+      - "CMakeLists.txt:75 (check_symbol_exists)"
+    checks:
+      - "Looking for srand48"
+    directories:
+      source: "/users/mariotcl/Validation-Tcheby/ThirdParty/fftw-3.3.10-cray/build/CMakeFiles/CMakeScratch/TryCompile-rbYVVa"
+      binary: "/users/mariotcl/Validation-Tcheby/ThirdParty/fftw-3.3.10-cray/build/CMakeFiles/CMakeScratch/TryCompile-rbYVVa"
+    cmakeVariables:
+      CMAKE_C_FLAGS: ""
+    buildResult:
+      variable: "HAVE_SRAND48"
+      cached: true
+      stdout: |
+        Change Dir: '/users/mariotcl/Validation-Tcheby/ThirdParty/fftw-3.3.10-cray/build/CMakeFiles/CMakeScratch/TryCompile-rbYVVa'
+        
+        Run Build Command(s): /usr/bin/cmake -E env VERBOSE=1 /usr/bin/gmake -f Makefile cmTC_30532/fast
+        /usr/bin/gmake  -f CMakeFiles/cmTC_30532.dir/build.make CMakeFiles/cmTC_30532.dir/build
+        gmake[1]: Entering directory '/pfs/lustrep4/users/mariotcl/Validation-Tcheby/ThirdParty/fftw-3.3.10-cray/build/CMakeFiles/CMakeScratch/TryCompile-rbYVVa'
+        Building C object CMakeFiles/cmTC_30532.dir/CheckSymbolExists.c.o
+        /opt/cray/pe/craype/2.7.34/bin/cc    -o CMakeFiles/cmTC_30532.dir/CheckSymbolExists.c.o -c /users/mariotcl/Validation-Tcheby/ThirdParty/fftw-3.3.10-cray/build/CMakeFiles/CMakeScratch/TryCompile-rbYVVa/CheckSymbolExists.c
+        Linking C executable cmTC_30532
+        /usr/bin/cmake -E cmake_link_script CMakeFiles/cmTC_30532.dir/link.txt --verbose=1
+        /opt/cray/pe/craype/2.7.34/bin/cc -dynamic CMakeFiles/cmTC_30532.dir/CheckSymbolExists.c.o -o cmTC_30532 
+        gmake[1]: Leaving directory '/pfs/lustrep4/users/mariotcl/Validation-Tcheby/ThirdParty/fftw-3.3.10-cray/build/CMakeFiles/CMakeScratch/TryCompile-rbYVVa'
+        
+      exitCode: 0
+  -
+    kind: "try_compile-v1"
+    backtrace:
+      - "/usr/share/cmake/Modules/CheckSymbolExists.cmake:140 (try_compile)"
+      - "/usr/share/cmake/Modules/CheckSymbolExists.cmake:66 (__CHECK_SYMBOL_EXISTS_IMPL)"
+      - "CMakeLists.txt:76 (check_symbol_exists)"
+    checks:
+      - "Looking for memalign"
+    directories:
+      source: "/users/mariotcl/Validation-Tcheby/ThirdParty/fftw-3.3.10-cray/build/CMakeFiles/CMakeScratch/TryCompile-nTKOpH"
+      binary: "/users/mariotcl/Validation-Tcheby/ThirdParty/fftw-3.3.10-cray/build/CMakeFiles/CMakeScratch/TryCompile-nTKOpH"
+    cmakeVariables:
+      CMAKE_C_FLAGS: ""
+    buildResult:
+      variable: "HAVE_MEMALIGN"
+      cached: true
+      stdout: |
+        Change Dir: '/users/mariotcl/Validation-Tcheby/ThirdParty/fftw-3.3.10-cray/build/CMakeFiles/CMakeScratch/TryCompile-nTKOpH'
+        
+        Run Build Command(s): /usr/bin/cmake -E env VERBOSE=1 /usr/bin/gmake -f Makefile cmTC_fc52e/fast
+        /usr/bin/gmake  -f CMakeFiles/cmTC_fc52e.dir/build.make CMakeFiles/cmTC_fc52e.dir/build
+        gmake[1]: Entering directory '/pfs/lustrep4/users/mariotcl/Validation-Tcheby/ThirdParty/fftw-3.3.10-cray/build/CMakeFiles/CMakeScratch/TryCompile-nTKOpH'
+        Building C object CMakeFiles/cmTC_fc52e.dir/CheckSymbolExists.c.o
+        /opt/cray/pe/craype/2.7.34/bin/cc    -o CMakeFiles/cmTC_fc52e.dir/CheckSymbolExists.c.o -c /users/mariotcl/Validation-Tcheby/ThirdParty/fftw-3.3.10-cray/build/CMakeFiles/CMakeScratch/TryCompile-nTKOpH/CheckSymbolExists.c
+        Linking C executable cmTC_fc52e
+        /usr/bin/cmake -E cmake_link_script CMakeFiles/cmTC_fc52e.dir/link.txt --verbose=1
+        /opt/cray/pe/craype/2.7.34/bin/cc -dynamic CMakeFiles/cmTC_fc52e.dir/CheckSymbolExists.c.o -o cmTC_fc52e 
+        gmake[1]: Leaving directory '/pfs/lustrep4/users/mariotcl/Validation-Tcheby/ThirdParty/fftw-3.3.10-cray/build/CMakeFiles/CMakeScratch/TryCompile-nTKOpH'
+        
+      exitCode: 0
+  -
+    kind: "try_compile-v1"
+    backtrace:
+      - "/usr/share/cmake/Modules/CheckSymbolExists.cmake:140 (try_compile)"
+      - "/usr/share/cmake/Modules/CheckSymbolExists.cmake:66 (__CHECK_SYMBOL_EXISTS_IMPL)"
+      - "CMakeLists.txt:77 (check_symbol_exists)"
+    checks:
+      - "Looking for posix_memalign"
+    directories:
+      source: "/users/mariotcl/Validation-Tcheby/ThirdParty/fftw-3.3.10-cray/build/CMakeFiles/CMakeScratch/TryCompile-OCDiN8"
+      binary: "/users/mariotcl/Validation-Tcheby/ThirdParty/fftw-3.3.10-cray/build/CMakeFiles/CMakeScratch/TryCompile-OCDiN8"
+    cmakeVariables:
+      CMAKE_C_FLAGS: ""
+    buildResult:
+      variable: "HAVE_POSIX_MEMALIGN"
+      cached: true
+      stdout: |
+        Change Dir: '/users/mariotcl/Validation-Tcheby/ThirdParty/fftw-3.3.10-cray/build/CMakeFiles/CMakeScratch/TryCompile-OCDiN8'
+        
+        Run Build Command(s): /usr/bin/cmake -E env VERBOSE=1 /usr/bin/gmake -f Makefile cmTC_dbd34/fast
+        /usr/bin/gmake  -f CMakeFiles/cmTC_dbd34.dir/build.make CMakeFiles/cmTC_dbd34.dir/build
+        gmake[1]: Entering directory '/pfs/lustrep4/users/mariotcl/Validation-Tcheby/ThirdParty/fftw-3.3.10-cray/build/CMakeFiles/CMakeScratch/TryCompile-OCDiN8'
+        Building C object CMakeFiles/cmTC_dbd34.dir/CheckSymbolExists.c.o
+        /opt/cray/pe/craype/2.7.34/bin/cc    -o CMakeFiles/cmTC_dbd34.dir/CheckSymbolExists.c.o -c /users/mariotcl/Validation-Tcheby/ThirdParty/fftw-3.3.10-cray/build/CMakeFiles/CMakeScratch/TryCompile-OCDiN8/CheckSymbolExists.c
+        Linking C executable cmTC_dbd34
+        /usr/bin/cmake -E cmake_link_script CMakeFiles/cmTC_dbd34.dir/link.txt --verbose=1
+        /opt/cray/pe/craype/2.7.34/bin/cc -dynamic CMakeFiles/cmTC_dbd34.dir/CheckSymbolExists.c.o -o cmTC_dbd34 
+        gmake[1]: Leaving directory '/pfs/lustrep4/users/mariotcl/Validation-Tcheby/ThirdParty/fftw-3.3.10-cray/build/CMakeFiles/CMakeScratch/TryCompile-OCDiN8'
+        
+      exitCode: 0
+  -
+    kind: "try_compile-v1"
+    backtrace:
+      - "/usr/share/cmake/Modules/CheckSymbolExists.cmake:140 (try_compile)"
+      - "/usr/share/cmake/Modules/CheckSymbolExists.cmake:66 (__CHECK_SYMBOL_EXISTS_IMPL)"
+      - "CMakeLists.txt:78 (check_symbol_exists)"
+    checks:
+      - "Looking for mach_absolute_time"
+    directories:
+      source: "/users/mariotcl/Validation-Tcheby/ThirdParty/fftw-3.3.10-cray/build/CMakeFiles/CMakeScratch/TryCompile-sxoNef"
+      binary: "/users/mariotcl/Validation-Tcheby/ThirdParty/fftw-3.3.10-cray/build/CMakeFiles/CMakeScratch/TryCompile-sxoNef"
+    cmakeVariables:
+      CMAKE_C_FLAGS: ""
+    buildResult:
+      variable: "HAVE_MACH_ABSOLUTE_TIME"
+      cached: true
+      stdout: |
+        Change Dir: '/users/mariotcl/Validation-Tcheby/ThirdParty/fftw-3.3.10-cray/build/CMakeFiles/CMakeScratch/TryCompile-sxoNef'
+        
+        Run Build Command(s): /usr/bin/cmake -E env VERBOSE=1 /usr/bin/gmake -f Makefile cmTC_b8ec5/fast
+        /usr/bin/gmake  -f CMakeFiles/cmTC_b8ec5.dir/build.make CMakeFiles/cmTC_b8ec5.dir/build
+        gmake[1]: Entering directory '/pfs/lustrep4/users/mariotcl/Validation-Tcheby/ThirdParty/fftw-3.3.10-cray/build/CMakeFiles/CMakeScratch/TryCompile-sxoNef'
+        Building C object CMakeFiles/cmTC_b8ec5.dir/CheckSymbolExists.c.o
+        /opt/cray/pe/craype/2.7.34/bin/cc    -o CMakeFiles/cmTC_b8ec5.dir/CheckSymbolExists.c.o -c /users/mariotcl/Validation-Tcheby/ThirdParty/fftw-3.3.10-cray/build/CMakeFiles/CMakeScratch/TryCompile-sxoNef/CheckSymbolExists.c
+        /users/mariotcl/Validation-Tcheby/ThirdParty/fftw-3.3.10-cray/build/CMakeFiles/CMakeScratch/TryCompile-sxoNef/CheckSymbolExists.c:2:10: fatal error: 'mach/mach_time.h' file not found
+            2 | #include <mach/mach_time.h>
+              |          ^~~~~~~~~~~~~~~~~~
+        1 error generated.
+        gmake[1]: *** [CMakeFiles/cmTC_b8ec5.dir/build.make:78: CMakeFiles/cmTC_b8ec5.dir/CheckSymbolExists.c.o] Error 1
+        gmake[1]: Leaving directory '/pfs/lustrep4/users/mariotcl/Validation-Tcheby/ThirdParty/fftw-3.3.10-cray/build/CMakeFiles/CMakeScratch/TryCompile-sxoNef'
+        gmake: *** [Makefile:127: cmTC_b8ec5/fast] Error 2
+        
+      exitCode: 2
+  -
+    kind: "try_compile-v1"
+    backtrace:
+      - "/usr/share/cmake/Modules/CheckSymbolExists.cmake:140 (try_compile)"
+      - "/usr/share/cmake/Modules/CheckSymbolExists.cmake:66 (__CHECK_SYMBOL_EXISTS_IMPL)"
+      - "CMakeLists.txt:79 (check_symbol_exists)"
+    checks:
+      - "Looking for alloca"
+    directories:
+      source: "/users/mariotcl/Validation-Tcheby/ThirdParty/fftw-3.3.10-cray/build/CMakeFiles/CMakeScratch/TryCompile-CaDNLM"
+      binary: "/users/mariotcl/Validation-Tcheby/ThirdParty/fftw-3.3.10-cray/build/CMakeFiles/CMakeScratch/TryCompile-CaDNLM"
+    cmakeVariables:
+      CMAKE_C_FLAGS: ""
+    buildResult:
+      variable: "HAVE_ALLOCA"
+      cached: true
+      stdout: |
+        Change Dir: '/users/mariotcl/Validation-Tcheby/ThirdParty/fftw-3.3.10-cray/build/CMakeFiles/CMakeScratch/TryCompile-CaDNLM'
+        
+        Run Build Command(s): /usr/bin/cmake -E env VERBOSE=1 /usr/bin/gmake -f Makefile cmTC_9de39/fast
+        /usr/bin/gmake  -f CMakeFiles/cmTC_9de39.dir/build.make CMakeFiles/cmTC_9de39.dir/build
+        gmake[1]: Entering directory '/pfs/lustrep4/users/mariotcl/Validation-Tcheby/ThirdParty/fftw-3.3.10-cray/build/CMakeFiles/CMakeScratch/TryCompile-CaDNLM'
+        Building C object CMakeFiles/cmTC_9de39.dir/CheckSymbolExists.c.o
+        /opt/cray/pe/craype/2.7.34/bin/cc    -o CMakeFiles/cmTC_9de39.dir/CheckSymbolExists.c.o -c /users/mariotcl/Validation-Tcheby/ThirdParty/fftw-3.3.10-cray/build/CMakeFiles/CMakeScratch/TryCompile-CaDNLM/CheckSymbolExists.c
+        Linking C executable cmTC_9de39
+        /usr/bin/cmake -E cmake_link_script CMakeFiles/cmTC_9de39.dir/link.txt --verbose=1
+        /opt/cray/pe/craype/2.7.34/bin/cc -dynamic CMakeFiles/cmTC_9de39.dir/CheckSymbolExists.c.o -o cmTC_9de39 
+        gmake[1]: Leaving directory '/pfs/lustrep4/users/mariotcl/Validation-Tcheby/ThirdParty/fftw-3.3.10-cray/build/CMakeFiles/CMakeScratch/TryCompile-CaDNLM'
+        
+      exitCode: 0
+  -
+    kind: "try_compile-v1"
+    backtrace:
+      - "/usr/share/cmake/Modules/CheckSymbolExists.cmake:140 (try_compile)"
+      - "/usr/share/cmake/Modules/CheckSymbolExists.cmake:66 (__CHECK_SYMBOL_EXISTS_IMPL)"
+      - "CMakeLists.txt:84 (check_symbol_exists)"
+    checks:
+      - "Looking for isnan"
+    directories:
+      source: "/users/mariotcl/Validation-Tcheby/ThirdParty/fftw-3.3.10-cray/build/CMakeFiles/CMakeScratch/TryCompile-QZP32q"
+      binary: "/users/mariotcl/Validation-Tcheby/ThirdParty/fftw-3.3.10-cray/build/CMakeFiles/CMakeScratch/TryCompile-QZP32q"
+    cmakeVariables:
+      CMAKE_C_FLAGS: ""
+    buildResult:
+      variable: "HAVE_ISNAN"
+      cached: true
+      stdout: |
+        Change Dir: '/users/mariotcl/Validation-Tcheby/ThirdParty/fftw-3.3.10-cray/build/CMakeFiles/CMakeScratch/TryCompile-QZP32q'
+        
+        Run Build Command(s): /usr/bin/cmake -E env VERBOSE=1 /usr/bin/gmake -f Makefile cmTC_d0bbc/fast
+        /usr/bin/gmake  -f CMakeFiles/cmTC_d0bbc.dir/build.make CMakeFiles/cmTC_d0bbc.dir/build
+        gmake[1]: Entering directory '/pfs/lustrep4/users/mariotcl/Validation-Tcheby/ThirdParty/fftw-3.3.10-cray/build/CMakeFiles/CMakeScratch/TryCompile-QZP32q'
+        Building C object CMakeFiles/cmTC_d0bbc.dir/CheckSymbolExists.c.o
+        /opt/cray/pe/craype/2.7.34/bin/cc    -o CMakeFiles/cmTC_d0bbc.dir/CheckSymbolExists.c.o -c /users/mariotcl/Validation-Tcheby/ThirdParty/fftw-3.3.10-cray/build/CMakeFiles/CMakeScratch/TryCompile-QZP32q/CheckSymbolExists.c
+        Linking C executable cmTC_d0bbc
+        /usr/bin/cmake -E cmake_link_script CMakeFiles/cmTC_d0bbc.dir/link.txt --verbose=1
+        /opt/cray/pe/craype/2.7.34/bin/cc -dynamic CMakeFiles/cmTC_d0bbc.dir/CheckSymbolExists.c.o -o cmTC_d0bbc 
+        gmake[1]: Leaving directory '/pfs/lustrep4/users/mariotcl/Validation-Tcheby/ThirdParty/fftw-3.3.10-cray/build/CMakeFiles/CMakeScratch/TryCompile-QZP32q'
+        
+      exitCode: 0
+  -
+    kind: "try_compile-v1"
+    backtrace:
+      - "/usr/share/cmake/Modules/CheckSymbolExists.cmake:140 (try_compile)"
+      - "/usr/share/cmake/Modules/CheckSymbolExists.cmake:66 (__CHECK_SYMBOL_EXISTS_IMPL)"
+      - "CMakeLists.txt:85 (check_symbol_exists)"
+    checks:
+      - "Looking for snprintf"
+    directories:
+      source: "/users/mariotcl/Validation-Tcheby/ThirdParty/fftw-3.3.10-cray/build/CMakeFiles/CMakeScratch/TryCompile-xDQ3ac"
+      binary: "/users/mariotcl/Validation-Tcheby/ThirdParty/fftw-3.3.10-cray/build/CMakeFiles/CMakeScratch/TryCompile-xDQ3ac"
+    cmakeVariables:
+      CMAKE_C_FLAGS: ""
+    buildResult:
+      variable: "HAVE_SNPRINTF"
+      cached: true
+      stdout: |
+        Change Dir: '/users/mariotcl/Validation-Tcheby/ThirdParty/fftw-3.3.10-cray/build/CMakeFiles/CMakeScratch/TryCompile-xDQ3ac'
+        
+        Run Build Command(s): /usr/bin/cmake -E env VERBOSE=1 /usr/bin/gmake -f Makefile cmTC_d6979/fast
+        /usr/bin/gmake  -f CMakeFiles/cmTC_d6979.dir/build.make CMakeFiles/cmTC_d6979.dir/build
+        gmake[1]: Entering directory '/pfs/lustrep4/users/mariotcl/Validation-Tcheby/ThirdParty/fftw-3.3.10-cray/build/CMakeFiles/CMakeScratch/TryCompile-xDQ3ac'
+        Building C object CMakeFiles/cmTC_d6979.dir/CheckSymbolExists.c.o
+        /opt/cray/pe/craype/2.7.34/bin/cc    -o CMakeFiles/cmTC_d6979.dir/CheckSymbolExists.c.o -c /users/mariotcl/Validation-Tcheby/ThirdParty/fftw-3.3.10-cray/build/CMakeFiles/CMakeScratch/TryCompile-xDQ3ac/CheckSymbolExists.c
+        Linking C executable cmTC_d6979
+        /usr/bin/cmake -E cmake_link_script CMakeFiles/cmTC_d6979.dir/link.txt --verbose=1
+        /opt/cray/pe/craype/2.7.34/bin/cc -dynamic CMakeFiles/cmTC_d6979.dir/CheckSymbolExists.c.o -o cmTC_d6979 
+        gmake[1]: Leaving directory '/pfs/lustrep4/users/mariotcl/Validation-Tcheby/ThirdParty/fftw-3.3.10-cray/build/CMakeFiles/CMakeScratch/TryCompile-xDQ3ac'
+        
+      exitCode: 0
+  -
+    kind: "try_compile-v1"
+    backtrace:
+      - "/usr/share/cmake/Modules/CheckSymbolExists.cmake:140 (try_compile)"
+      - "/usr/share/cmake/Modules/CheckSymbolExists.cmake:66 (__CHECK_SYMBOL_EXISTS_IMPL)"
+      - "CMakeLists.txt:86 (check_symbol_exists)"
+    checks:
+      - "Looking for strchr"
+    directories:
+      source: "/users/mariotcl/Validation-Tcheby/ThirdParty/fftw-3.3.10-cray/build/CMakeFiles/CMakeScratch/TryCompile-4COa6P"
+      binary: "/users/mariotcl/Validation-Tcheby/ThirdParty/fftw-3.3.10-cray/build/CMakeFiles/CMakeScratch/TryCompile-4COa6P"
+    cmakeVariables:
+      CMAKE_C_FLAGS: ""
+    buildResult:
+      variable: "HAVE_STRCHR"
+      cached: true
+      stdout: |
+        Change Dir: '/users/mariotcl/Validation-Tcheby/ThirdParty/fftw-3.3.10-cray/build/CMakeFiles/CMakeScratch/TryCompile-4COa6P'
+        
+        Run Build Command(s): /usr/bin/cmake -E env VERBOSE=1 /usr/bin/gmake -f Makefile cmTC_23864/fast
+        /usr/bin/gmake  -f CMakeFiles/cmTC_23864.dir/build.make CMakeFiles/cmTC_23864.dir/build
+        gmake[1]: Entering directory '/pfs/lustrep4/users/mariotcl/Validation-Tcheby/ThirdParty/fftw-3.3.10-cray/build/CMakeFiles/CMakeScratch/TryCompile-4COa6P'
+        Building C object CMakeFiles/cmTC_23864.dir/CheckSymbolExists.c.o
+        /opt/cray/pe/craype/2.7.34/bin/cc    -o CMakeFiles/cmTC_23864.dir/CheckSymbolExists.c.o -c /users/mariotcl/Validation-Tcheby/ThirdParty/fftw-3.3.10-cray/build/CMakeFiles/CMakeScratch/TryCompile-4COa6P/CheckSymbolExists.c
+        Linking C executable cmTC_23864
+        /usr/bin/cmake -E cmake_link_script CMakeFiles/cmTC_23864.dir/link.txt --verbose=1
+        /opt/cray/pe/craype/2.7.34/bin/cc -dynamic CMakeFiles/cmTC_23864.dir/CheckSymbolExists.c.o -o cmTC_23864 
+        gmake[1]: Leaving directory '/pfs/lustrep4/users/mariotcl/Validation-Tcheby/ThirdParty/fftw-3.3.10-cray/build/CMakeFiles/CMakeScratch/TryCompile-4COa6P'
+        
+      exitCode: 0
+  -
+    kind: "try_compile-v1"
+    backtrace:
+      - "/usr/share/cmake/Modules/CheckSymbolExists.cmake:140 (try_compile)"
+      - "/usr/share/cmake/Modules/CheckSymbolExists.cmake:66 (__CHECK_SYMBOL_EXISTS_IMPL)"
+      - "CMakeLists.txt:87 (check_symbol_exists)"
+    checks:
+      - "Looking for sysctl"
+    directories:
+      source: "/users/mariotcl/Validation-Tcheby/ThirdParty/fftw-3.3.10-cray/build/CMakeFiles/CMakeScratch/TryCompile-b9VogL"
+      binary: "/users/mariotcl/Validation-Tcheby/ThirdParty/fftw-3.3.10-cray/build/CMakeFiles/CMakeScratch/TryCompile-b9VogL"
+    cmakeVariables:
+      CMAKE_C_FLAGS: ""
+    buildResult:
+      variable: "HAVE_SYSCTL"
+      cached: true
+      stdout: |
+        Change Dir: '/users/mariotcl/Validation-Tcheby/ThirdParty/fftw-3.3.10-cray/build/CMakeFiles/CMakeScratch/TryCompile-b9VogL'
+        
+        Run Build Command(s): /usr/bin/cmake -E env VERBOSE=1 /usr/bin/gmake -f Makefile cmTC_4aa2b/fast
+        /usr/bin/gmake  -f CMakeFiles/cmTC_4aa2b.dir/build.make CMakeFiles/cmTC_4aa2b.dir/build
+        gmake[1]: Entering directory '/pfs/lustrep4/users/mariotcl/Validation-Tcheby/ThirdParty/fftw-3.3.10-cray/build/CMakeFiles/CMakeScratch/TryCompile-b9VogL'
+        Building C object CMakeFiles/cmTC_4aa2b.dir/CheckSymbolExists.c.o
+        /opt/cray/pe/craype/2.7.34/bin/cc    -o CMakeFiles/cmTC_4aa2b.dir/CheckSymbolExists.c.o -c /users/mariotcl/Validation-Tcheby/ThirdParty/fftw-3.3.10-cray/build/CMakeFiles/CMakeScratch/TryCompile-b9VogL/CheckSymbolExists.c
+        /users/mariotcl/Validation-Tcheby/ThirdParty/fftw-3.3.10-cray/build/CMakeFiles/CMakeScratch/TryCompile-b9VogL/CheckSymbolExists.c:8:19: error: use of undeclared identifier 'sysctl'; did you mean 'syscall'?
+            8 |   return ((int*)(&sysctl))[argc];
+              |                   ^~~~~~
+              |                   syscall
+        /usr/include/unistd.h:1091:17: note: 'syscall' declared here
+         1091 | extern long int syscall (long int __sysno, ...) __THROW;
+              |                 ^
+        1 error generated.
+        gmake[1]: *** [CMakeFiles/cmTC_4aa2b.dir/build.make:78: CMakeFiles/cmTC_4aa2b.dir/CheckSymbolExists.c.o] Error 1
+        gmake[1]: Leaving directory '/pfs/lustrep4/users/mariotcl/Validation-Tcheby/ThirdParty/fftw-3.3.10-cray/build/CMakeFiles/CMakeScratch/TryCompile-b9VogL'
+        gmake: *** [Makefile:127: cmTC_4aa2b/fast] Error 2
+        
+      exitCode: 2
+  -
+    kind: "try_compile-v1"
+    backtrace:
+      - "/usr/share/cmake/Modules/CheckSymbolExists.cmake:140 (try_compile)"
+      - "/usr/share/cmake/Modules/CheckSymbolExists.cmake:66 (__CHECK_SYMBOL_EXISTS_IMPL)"
+      - "CMakeLists.txt:92 (check_symbol_exists)"
+    checks:
+      - "Looking for cosl"
+    directories:
+      source: "/users/mariotcl/Validation-Tcheby/ThirdParty/fftw-3.3.10-cray/build/CMakeFiles/CMakeScratch/TryCompile-rJpxsn"
+      binary: "/users/mariotcl/Validation-Tcheby/ThirdParty/fftw-3.3.10-cray/build/CMakeFiles/CMakeScratch/TryCompile-rJpxsn"
+    cmakeVariables:
+      CMAKE_C_FLAGS: ""
+    buildResult:
+      variable: "HAVE_COSL"
+      cached: true
+      stdout: |
+        Change Dir: '/users/mariotcl/Validation-Tcheby/ThirdParty/fftw-3.3.10-cray/build/CMakeFiles/CMakeScratch/TryCompile-rJpxsn'
+        
+        Run Build Command(s): /usr/bin/cmake -E env VERBOSE=1 /usr/bin/gmake -f Makefile cmTC_611c2/fast
+        /usr/bin/gmake  -f CMakeFiles/cmTC_611c2.dir/build.make CMakeFiles/cmTC_611c2.dir/build
+        gmake[1]: Entering directory '/pfs/lustrep4/users/mariotcl/Validation-Tcheby/ThirdParty/fftw-3.3.10-cray/build/CMakeFiles/CMakeScratch/TryCompile-rJpxsn'
+        Building C object CMakeFiles/cmTC_611c2.dir/CheckSymbolExists.c.o
+        /opt/cray/pe/craype/2.7.34/bin/cc    -o CMakeFiles/cmTC_611c2.dir/CheckSymbolExists.c.o -c /users/mariotcl/Validation-Tcheby/ThirdParty/fftw-3.3.10-cray/build/CMakeFiles/CMakeScratch/TryCompile-rJpxsn/CheckSymbolExists.c
+        Linking C executable cmTC_611c2
+        /usr/bin/cmake -E cmake_link_script CMakeFiles/cmTC_611c2.dir/link.txt --verbose=1
+        /opt/cray/pe/craype/2.7.34/bin/cc -dynamic CMakeFiles/cmTC_611c2.dir/CheckSymbolExists.c.o -o cmTC_611c2  -lm 
+        gmake[1]: Leaving directory '/pfs/lustrep4/users/mariotcl/Validation-Tcheby/ThirdParty/fftw-3.3.10-cray/build/CMakeFiles/CMakeScratch/TryCompile-rJpxsn'
+        
+      exitCode: 0
+  -
+    kind: "try_compile-v1"
+    backtrace:
+      - "/usr/share/cmake/Modules/CheckSymbolExists.cmake:140 (try_compile)"
+      - "/usr/share/cmake/Modules/CheckSymbolExists.cmake:66 (__CHECK_SYMBOL_EXISTS_IMPL)"
+      - "CMakeLists.txt:93 (check_symbol_exists)"
+    checks:
+      - "Looking for sinl"
+    directories:
+      source: "/users/mariotcl/Validation-Tcheby/ThirdParty/fftw-3.3.10-cray/build/CMakeFiles/CMakeScratch/TryCompile-UBgYXI"
+      binary: "/users/mariotcl/Validation-Tcheby/ThirdParty/fftw-3.3.10-cray/build/CMakeFiles/CMakeScratch/TryCompile-UBgYXI"
+    cmakeVariables:
+      CMAKE_C_FLAGS: ""
+    buildResult:
+      variable: "HAVE_SINL"
+      cached: true
+      stdout: |
+        Change Dir: '/users/mariotcl/Validation-Tcheby/ThirdParty/fftw-3.3.10-cray/build/CMakeFiles/CMakeScratch/TryCompile-UBgYXI'
+        
+        Run Build Command(s): /usr/bin/cmake -E env VERBOSE=1 /usr/bin/gmake -f Makefile cmTC_b6cd9/fast
+        /usr/bin/gmake  -f CMakeFiles/cmTC_b6cd9.dir/build.make CMakeFiles/cmTC_b6cd9.dir/build
+        gmake[1]: Entering directory '/pfs/lustrep4/users/mariotcl/Validation-Tcheby/ThirdParty/fftw-3.3.10-cray/build/CMakeFiles/CMakeScratch/TryCompile-UBgYXI'
+        Building C object CMakeFiles/cmTC_b6cd9.dir/CheckSymbolExists.c.o
+        /opt/cray/pe/craype/2.7.34/bin/cc    -o CMakeFiles/cmTC_b6cd9.dir/CheckSymbolExists.c.o -c /users/mariotcl/Validation-Tcheby/ThirdParty/fftw-3.3.10-cray/build/CMakeFiles/CMakeScratch/TryCompile-UBgYXI/CheckSymbolExists.c
+        Linking C executable cmTC_b6cd9
+        /usr/bin/cmake -E cmake_link_script CMakeFiles/cmTC_b6cd9.dir/link.txt --verbose=1
+        /opt/cray/pe/craype/2.7.34/bin/cc -dynamic CMakeFiles/cmTC_b6cd9.dir/CheckSymbolExists.c.o -o cmTC_b6cd9  -lm 
+        gmake[1]: Leaving directory '/pfs/lustrep4/users/mariotcl/Validation-Tcheby/ThirdParty/fftw-3.3.10-cray/build/CMakeFiles/CMakeScratch/TryCompile-UBgYXI'
+        
+      exitCode: 0
+  -
+    kind: "try_compile-v1"
+    backtrace:
+      - "/usr/share/cmake/Modules/CheckTypeSize.cmake:146 (try_compile)"
+      - "/usr/share/cmake/Modules/CheckTypeSize.cmake:271 (__check_type_size_impl)"
+      - "CMakeLists.txt:96 (check_type_size)"
+    checks:
+      - "Check size of float"
+    directories:
+      source: "/users/mariotcl/Validation-Tcheby/ThirdParty/fftw-3.3.10-cray/build/CMakeFiles/CMakeScratch/TryCompile-iLUo0t"
+      binary: "/users/mariotcl/Validation-Tcheby/ThirdParty/fftw-3.3.10-cray/build/CMakeFiles/CMakeScratch/TryCompile-iLUo0t"
+    cmakeVariables:
+      CMAKE_C_FLAGS: ""
+    buildResult:
+      variable: "HAVE_SIZEOF_FLOAT"
+      cached: true
+      stdout: |
+        Change Dir: '/users/mariotcl/Validation-Tcheby/ThirdParty/fftw-3.3.10-cray/build/CMakeFiles/CMakeScratch/TryCompile-iLUo0t'
+        
+        Run Build Command(s): /usr/bin/cmake -E env VERBOSE=1 /usr/bin/gmake -f Makefile cmTC_9f3ec/fast
+        /usr/bin/gmake  -f CMakeFiles/cmTC_9f3ec.dir/build.make CMakeFiles/cmTC_9f3ec.dir/build
+        gmake[1]: Entering directory '/pfs/lustrep4/users/mariotcl/Validation-Tcheby/ThirdParty/fftw-3.3.10-cray/build/CMakeFiles/CMakeScratch/TryCompile-iLUo0t'
+        Building C object CMakeFiles/cmTC_9f3ec.dir/SIZEOF_FLOAT.c.o
+        /opt/cray/pe/craype/2.7.34/bin/cc    -o CMakeFiles/cmTC_9f3ec.dir/SIZEOF_FLOAT.c.o -c /users/mariotcl/Validation-Tcheby/ThirdParty/fftw-3.3.10-cray/build/CMakeFiles/CMakeScratch/TryCompile-iLUo0t/SIZEOF_FLOAT.c
+        Linking C executable cmTC_9f3ec
+        /usr/bin/cmake -E cmake_link_script CMakeFiles/cmTC_9f3ec.dir/link.txt --verbose=1
+        /opt/cray/pe/craype/2.7.34/bin/cc -dynamic CMakeFiles/cmTC_9f3ec.dir/SIZEOF_FLOAT.c.o -o cmTC_9f3ec  -lm 
+        gmake[1]: Leaving directory '/pfs/lustrep4/users/mariotcl/Validation-Tcheby/ThirdParty/fftw-3.3.10-cray/build/CMakeFiles/CMakeScratch/TryCompile-iLUo0t'
+        
+      exitCode: 0
+  -
+    kind: "try_compile-v1"
+    backtrace:
+      - "/usr/share/cmake/Modules/CheckTypeSize.cmake:146 (try_compile)"
+      - "/usr/share/cmake/Modules/CheckTypeSize.cmake:271 (__check_type_size_impl)"
+      - "CMakeLists.txt:97 (check_type_size)"
+    checks:
+      - "Check size of double"
+    directories:
+      source: "/users/mariotcl/Validation-Tcheby/ThirdParty/fftw-3.3.10-cray/build/CMakeFiles/CMakeScratch/TryCompile-ljw2BN"
+      binary: "/users/mariotcl/Validation-Tcheby/ThirdParty/fftw-3.3.10-cray/build/CMakeFiles/CMakeScratch/TryCompile-ljw2BN"
+    cmakeVariables:
+      CMAKE_C_FLAGS: ""
+    buildResult:
+      variable: "HAVE_SIZEOF_DOUBLE"
+      cached: true
+      stdout: |
+        Change Dir: '/users/mariotcl/Validation-Tcheby/ThirdParty/fftw-3.3.10-cray/build/CMakeFiles/CMakeScratch/TryCompile-ljw2BN'
+        
+        Run Build Command(s): /usr/bin/cmake -E env VERBOSE=1 /usr/bin/gmake -f Makefile cmTC_77c48/fast
+        /usr/bin/gmake  -f CMakeFiles/cmTC_77c48.dir/build.make CMakeFiles/cmTC_77c48.dir/build
+        gmake[1]: Entering directory '/pfs/lustrep4/users/mariotcl/Validation-Tcheby/ThirdParty/fftw-3.3.10-cray/build/CMakeFiles/CMakeScratch/TryCompile-ljw2BN'
+        Building C object CMakeFiles/cmTC_77c48.dir/SIZEOF_DOUBLE.c.o
+        /opt/cray/pe/craype/2.7.34/bin/cc    -o CMakeFiles/cmTC_77c48.dir/SIZEOF_DOUBLE.c.o -c /users/mariotcl/Validation-Tcheby/ThirdParty/fftw-3.3.10-cray/build/CMakeFiles/CMakeScratch/TryCompile-ljw2BN/SIZEOF_DOUBLE.c
+        Linking C executable cmTC_77c48
+        /usr/bin/cmake -E cmake_link_script CMakeFiles/cmTC_77c48.dir/link.txt --verbose=1
+        /opt/cray/pe/craype/2.7.34/bin/cc -dynamic CMakeFiles/cmTC_77c48.dir/SIZEOF_DOUBLE.c.o -o cmTC_77c48  -lm 
+        gmake[1]: Leaving directory '/pfs/lustrep4/users/mariotcl/Validation-Tcheby/ThirdParty/fftw-3.3.10-cray/build/CMakeFiles/CMakeScratch/TryCompile-ljw2BN'
+        
+      exitCode: 0
+  -
+    kind: "try_compile-v1"
+    backtrace:
+      - "/usr/share/cmake/Modules/CheckTypeSize.cmake:146 (try_compile)"
+      - "/usr/share/cmake/Modules/CheckTypeSize.cmake:271 (__check_type_size_impl)"
+      - "CMakeLists.txt:98 (check_type_size)"
+    checks:
+      - "Check size of int"
+    directories:
+      source: "/users/mariotcl/Validation-Tcheby/ThirdParty/fftw-3.3.10-cray/build/CMakeFiles/CMakeScratch/TryCompile-5cDPA3"
+      binary: "/users/mariotcl/Validation-Tcheby/ThirdParty/fftw-3.3.10-cray/build/CMakeFiles/CMakeScratch/TryCompile-5cDPA3"
+    cmakeVariables:
+      CMAKE_C_FLAGS: ""
+    buildResult:
+      variable: "HAVE_SIZEOF_INT"
+      cached: true
+      stdout: |
+        Change Dir: '/users/mariotcl/Validation-Tcheby/ThirdParty/fftw-3.3.10-cray/build/CMakeFiles/CMakeScratch/TryCompile-5cDPA3'
+        
+        Run Build Command(s): /usr/bin/cmake -E env VERBOSE=1 /usr/bin/gmake -f Makefile cmTC_b3fa8/fast
+        /usr/bin/gmake  -f CMakeFiles/cmTC_b3fa8.dir/build.make CMakeFiles/cmTC_b3fa8.dir/build
+        gmake[1]: Entering directory '/pfs/lustrep4/users/mariotcl/Validation-Tcheby/ThirdParty/fftw-3.3.10-cray/build/CMakeFiles/CMakeScratch/TryCompile-5cDPA3'
+        Building C object CMakeFiles/cmTC_b3fa8.dir/SIZEOF_INT.c.o
+        /opt/cray/pe/craype/2.7.34/bin/cc    -o CMakeFiles/cmTC_b3fa8.dir/SIZEOF_INT.c.o -c /users/mariotcl/Validation-Tcheby/ThirdParty/fftw-3.3.10-cray/build/CMakeFiles/CMakeScratch/TryCompile-5cDPA3/SIZEOF_INT.c
+        Linking C executable cmTC_b3fa8
+        /usr/bin/cmake -E cmake_link_script CMakeFiles/cmTC_b3fa8.dir/link.txt --verbose=1
+        /opt/cray/pe/craype/2.7.34/bin/cc -dynamic CMakeFiles/cmTC_b3fa8.dir/SIZEOF_INT.c.o -o cmTC_b3fa8  -lm 
+        gmake[1]: Leaving directory '/pfs/lustrep4/users/mariotcl/Validation-Tcheby/ThirdParty/fftw-3.3.10-cray/build/CMakeFiles/CMakeScratch/TryCompile-5cDPA3'
+        
+      exitCode: 0
+  -
+    kind: "try_compile-v1"
+    backtrace:
+      - "/usr/share/cmake/Modules/CheckTypeSize.cmake:146 (try_compile)"
+      - "/usr/share/cmake/Modules/CheckTypeSize.cmake:271 (__check_type_size_impl)"
+      - "CMakeLists.txt:99 (check_type_size)"
+    checks:
+      - "Check size of long"
+    directories:
+      source: "/users/mariotcl/Validation-Tcheby/ThirdParty/fftw-3.3.10-cray/build/CMakeFiles/CMakeScratch/TryCompile-4tRgg3"
+      binary: "/users/mariotcl/Validation-Tcheby/ThirdParty/fftw-3.3.10-cray/build/CMakeFiles/CMakeScratch/TryCompile-4tRgg3"
+    cmakeVariables:
+      CMAKE_C_FLAGS: ""
+    buildResult:
+      variable: "HAVE_SIZEOF_LONG"
+      cached: true
+      stdout: |
+        Change Dir: '/users/mariotcl/Validation-Tcheby/ThirdParty/fftw-3.3.10-cray/build/CMakeFiles/CMakeScratch/TryCompile-4tRgg3'
+        
+        Run Build Command(s): /usr/bin/cmake -E env VERBOSE=1 /usr/bin/gmake -f Makefile cmTC_ea7ac/fast
+        /usr/bin/gmake  -f CMakeFiles/cmTC_ea7ac.dir/build.make CMakeFiles/cmTC_ea7ac.dir/build
+        gmake[1]: Entering directory '/pfs/lustrep4/users/mariotcl/Validation-Tcheby/ThirdParty/fftw-3.3.10-cray/build/CMakeFiles/CMakeScratch/TryCompile-4tRgg3'
+        Building C object CMakeFiles/cmTC_ea7ac.dir/SIZEOF_LONG.c.o
+        /opt/cray/pe/craype/2.7.34/bin/cc    -o CMakeFiles/cmTC_ea7ac.dir/SIZEOF_LONG.c.o -c /users/mariotcl/Validation-Tcheby/ThirdParty/fftw-3.3.10-cray/build/CMakeFiles/CMakeScratch/TryCompile-4tRgg3/SIZEOF_LONG.c
+        Linking C executable cmTC_ea7ac
+        /usr/bin/cmake -E cmake_link_script CMakeFiles/cmTC_ea7ac.dir/link.txt --verbose=1
+        /opt/cray/pe/craype/2.7.34/bin/cc -dynamic CMakeFiles/cmTC_ea7ac.dir/SIZEOF_LONG.c.o -o cmTC_ea7ac  -lm 
+        gmake[1]: Leaving directory '/pfs/lustrep4/users/mariotcl/Validation-Tcheby/ThirdParty/fftw-3.3.10-cray/build/CMakeFiles/CMakeScratch/TryCompile-4tRgg3'
+        
+      exitCode: 0
+  -
+    kind: "try_compile-v1"
+    backtrace:
+      - "/usr/share/cmake/Modules/CheckTypeSize.cmake:146 (try_compile)"
+      - "/usr/share/cmake/Modules/CheckTypeSize.cmake:271 (__check_type_size_impl)"
+      - "CMakeLists.txt:100 (check_type_size)"
+    checks:
+      - "Check size of long long"
+    directories:
+      source: "/users/mariotcl/Validation-Tcheby/ThirdParty/fftw-3.3.10-cray/build/CMakeFiles/CMakeScratch/TryCompile-SYIkcJ"
+      binary: "/users/mariotcl/Validation-Tcheby/ThirdParty/fftw-3.3.10-cray/build/CMakeFiles/CMakeScratch/TryCompile-SYIkcJ"
+    cmakeVariables:
+      CMAKE_C_FLAGS: ""
+    buildResult:
+      variable: "HAVE_SIZEOF_LONG_LONG"
+      cached: true
+      stdout: |
+        Change Dir: '/users/mariotcl/Validation-Tcheby/ThirdParty/fftw-3.3.10-cray/build/CMakeFiles/CMakeScratch/TryCompile-SYIkcJ'
+        
+        Run Build Command(s): /usr/bin/cmake -E env VERBOSE=1 /usr/bin/gmake -f Makefile cmTC_809c4/fast
+        /usr/bin/gmake  -f CMakeFiles/cmTC_809c4.dir/build.make CMakeFiles/cmTC_809c4.dir/build
+        gmake[1]: Entering directory '/pfs/lustrep4/users/mariotcl/Validation-Tcheby/ThirdParty/fftw-3.3.10-cray/build/CMakeFiles/CMakeScratch/TryCompile-SYIkcJ'
+        Building C object CMakeFiles/cmTC_809c4.dir/SIZEOF_LONG_LONG.c.o
+        /opt/cray/pe/craype/2.7.34/bin/cc    -o CMakeFiles/cmTC_809c4.dir/SIZEOF_LONG_LONG.c.o -c /users/mariotcl/Validation-Tcheby/ThirdParty/fftw-3.3.10-cray/build/CMakeFiles/CMakeScratch/TryCompile-SYIkcJ/SIZEOF_LONG_LONG.c
+        Linking C executable cmTC_809c4
+        /usr/bin/cmake -E cmake_link_script CMakeFiles/cmTC_809c4.dir/link.txt --verbose=1
+        /opt/cray/pe/craype/2.7.34/bin/cc -dynamic CMakeFiles/cmTC_809c4.dir/SIZEOF_LONG_LONG.c.o -o cmTC_809c4  -lm 
+        gmake[1]: Leaving directory '/pfs/lustrep4/users/mariotcl/Validation-Tcheby/ThirdParty/fftw-3.3.10-cray/build/CMakeFiles/CMakeScratch/TryCompile-SYIkcJ'
+        
+      exitCode: 0
+  -
+    kind: "try_compile-v1"
+    backtrace:
+      - "/usr/share/cmake/Modules/CheckTypeSize.cmake:146 (try_compile)"
+      - "/usr/share/cmake/Modules/CheckTypeSize.cmake:271 (__check_type_size_impl)"
+      - "CMakeLists.txt:101 (check_type_size)"
+    checks:
+      - "Check size of unsigned int"
+    directories:
+      source: "/users/mariotcl/Validation-Tcheby/ThirdParty/fftw-3.3.10-cray/build/CMakeFiles/CMakeScratch/TryCompile-We1ku9"
+      binary: "/users/mariotcl/Validation-Tcheby/ThirdParty/fftw-3.3.10-cray/build/CMakeFiles/CMakeScratch/TryCompile-We1ku9"
+    cmakeVariables:
+      CMAKE_C_FLAGS: ""
+    buildResult:
+      variable: "HAVE_SIZEOF_UNSIGNED_INT"
+      cached: true
+      stdout: |
+        Change Dir: '/users/mariotcl/Validation-Tcheby/ThirdParty/fftw-3.3.10-cray/build/CMakeFiles/CMakeScratch/TryCompile-We1ku9'
+        
+        Run Build Command(s): /usr/bin/cmake -E env VERBOSE=1 /usr/bin/gmake -f Makefile cmTC_be657/fast
+        /usr/bin/gmake  -f CMakeFiles/cmTC_be657.dir/build.make CMakeFiles/cmTC_be657.dir/build
+        gmake[1]: Entering directory '/pfs/lustrep4/users/mariotcl/Validation-Tcheby/ThirdParty/fftw-3.3.10-cray/build/CMakeFiles/CMakeScratch/TryCompile-We1ku9'
+        Building C object CMakeFiles/cmTC_be657.dir/SIZEOF_UNSIGNED_INT.c.o
+        /opt/cray/pe/craype/2.7.34/bin/cc    -o CMakeFiles/cmTC_be657.dir/SIZEOF_UNSIGNED_INT.c.o -c /users/mariotcl/Validation-Tcheby/ThirdParty/fftw-3.3.10-cray/build/CMakeFiles/CMakeScratch/TryCompile-We1ku9/SIZEOF_UNSIGNED_INT.c
+        Linking C executable cmTC_be657
+        /usr/bin/cmake -E cmake_link_script CMakeFiles/cmTC_be657.dir/link.txt --verbose=1
+        /opt/cray/pe/craype/2.7.34/bin/cc -dynamic CMakeFiles/cmTC_be657.dir/SIZEOF_UNSIGNED_INT.c.o -o cmTC_be657  -lm 
+        gmake[1]: Leaving directory '/pfs/lustrep4/users/mariotcl/Validation-Tcheby/ThirdParty/fftw-3.3.10-cray/build/CMakeFiles/CMakeScratch/TryCompile-We1ku9'
+        
+      exitCode: 0
+  -
+    kind: "try_compile-v1"
+    backtrace:
+      - "/usr/share/cmake/Modules/CheckTypeSize.cmake:146 (try_compile)"
+      - "/usr/share/cmake/Modules/CheckTypeSize.cmake:271 (__check_type_size_impl)"
+      - "CMakeLists.txt:102 (check_type_size)"
+    checks:
+      - "Check size of unsigned long"
+    directories:
+      source: "/users/mariotcl/Validation-Tcheby/ThirdParty/fftw-3.3.10-cray/build/CMakeFiles/CMakeScratch/TryCompile-e5A1iA"
+      binary: "/users/mariotcl/Validation-Tcheby/ThirdParty/fftw-3.3.10-cray/build/CMakeFiles/CMakeScratch/TryCompile-e5A1iA"
+    cmakeVariables:
+      CMAKE_C_FLAGS: ""
+    buildResult:
+      variable: "HAVE_SIZEOF_UNSIGNED_LONG"
+      cached: true
+      stdout: |
+        Change Dir: '/users/mariotcl/Validation-Tcheby/ThirdParty/fftw-3.3.10-cray/build/CMakeFiles/CMakeScratch/TryCompile-e5A1iA'
+        
+        Run Build Command(s): /usr/bin/cmake -E env VERBOSE=1 /usr/bin/gmake -f Makefile cmTC_791b5/fast
+        /usr/bin/gmake  -f CMakeFiles/cmTC_791b5.dir/build.make CMakeFiles/cmTC_791b5.dir/build
+        gmake[1]: Entering directory '/pfs/lustrep4/users/mariotcl/Validation-Tcheby/ThirdParty/fftw-3.3.10-cray/build/CMakeFiles/CMakeScratch/TryCompile-e5A1iA'
+        Building C object CMakeFiles/cmTC_791b5.dir/SIZEOF_UNSIGNED_LONG.c.o
+        /opt/cray/pe/craype/2.7.34/bin/cc    -o CMakeFiles/cmTC_791b5.dir/SIZEOF_UNSIGNED_LONG.c.o -c /users/mariotcl/Validation-Tcheby/ThirdParty/fftw-3.3.10-cray/build/CMakeFiles/CMakeScratch/TryCompile-e5A1iA/SIZEOF_UNSIGNED_LONG.c
+        Linking C executable cmTC_791b5
+        /usr/bin/cmake -E cmake_link_script CMakeFiles/cmTC_791b5.dir/link.txt --verbose=1
+        /opt/cray/pe/craype/2.7.34/bin/cc -dynamic CMakeFiles/cmTC_791b5.dir/SIZEOF_UNSIGNED_LONG.c.o -o cmTC_791b5  -lm 
+        gmake[1]: Leaving directory '/pfs/lustrep4/users/mariotcl/Validation-Tcheby/ThirdParty/fftw-3.3.10-cray/build/CMakeFiles/CMakeScratch/TryCompile-e5A1iA'
+        
+      exitCode: 0
+  -
+    kind: "try_compile-v1"
+    backtrace:
+      - "/usr/share/cmake/Modules/CheckTypeSize.cmake:146 (try_compile)"
+      - "/usr/share/cmake/Modules/CheckTypeSize.cmake:271 (__check_type_size_impl)"
+      - "CMakeLists.txt:103 (check_type_size)"
+    checks:
+      - "Check size of unsigned long long"
+    directories:
+      source: "/users/mariotcl/Validation-Tcheby/ThirdParty/fftw-3.3.10-cray/build/CMakeFiles/CMakeScratch/TryCompile-I6DLQV"
+      binary: "/users/mariotcl/Validation-Tcheby/ThirdParty/fftw-3.3.10-cray/build/CMakeFiles/CMakeScratch/TryCompile-I6DLQV"
+    cmakeVariables:
+      CMAKE_C_FLAGS: ""
+    buildResult:
+      variable: "HAVE_SIZEOF_UNSIGNED_LONG_LONG"
+      cached: true
+      stdout: |
+        Change Dir: '/users/mariotcl/Validation-Tcheby/ThirdParty/fftw-3.3.10-cray/build/CMakeFiles/CMakeScratch/TryCompile-I6DLQV'
+        
+        Run Build Command(s): /usr/bin/cmake -E env VERBOSE=1 /usr/bin/gmake -f Makefile cmTC_e43a6/fast
+        /usr/bin/gmake  -f CMakeFiles/cmTC_e43a6.dir/build.make CMakeFiles/cmTC_e43a6.dir/build
+        gmake[1]: Entering directory '/pfs/lustrep4/users/mariotcl/Validation-Tcheby/ThirdParty/fftw-3.3.10-cray/build/CMakeFiles/CMakeScratch/TryCompile-I6DLQV'
+        Building C object CMakeFiles/cmTC_e43a6.dir/SIZEOF_UNSIGNED_LONG_LONG.c.o
+        /opt/cray/pe/craype/2.7.34/bin/cc    -o CMakeFiles/cmTC_e43a6.dir/SIZEOF_UNSIGNED_LONG_LONG.c.o -c /users/mariotcl/Validation-Tcheby/ThirdParty/fftw-3.3.10-cray/build/CMakeFiles/CMakeScratch/TryCompile-I6DLQV/SIZEOF_UNSIGNED_LONG_LONG.c
+        Linking C executable cmTC_e43a6
+        /usr/bin/cmake -E cmake_link_script CMakeFiles/cmTC_e43a6.dir/link.txt --verbose=1
+        /opt/cray/pe/craype/2.7.34/bin/cc -dynamic CMakeFiles/cmTC_e43a6.dir/SIZEOF_UNSIGNED_LONG_LONG.c.o -o cmTC_e43a6  -lm 
+        gmake[1]: Leaving directory '/pfs/lustrep4/users/mariotcl/Validation-Tcheby/ThirdParty/fftw-3.3.10-cray/build/CMakeFiles/CMakeScratch/TryCompile-I6DLQV'
+        
+      exitCode: 0
+  -
+    kind: "try_compile-v1"
+    backtrace:
+      - "/usr/share/cmake/Modules/CheckTypeSize.cmake:146 (try_compile)"
+      - "/usr/share/cmake/Modules/CheckTypeSize.cmake:271 (__check_type_size_impl)"
+      - "CMakeLists.txt:104 (check_type_size)"
+    checks:
+      - "Check size of size_t"
+    directories:
+      source: "/users/mariotcl/Validation-Tcheby/ThirdParty/fftw-3.3.10-cray/build/CMakeFiles/CMakeScratch/TryCompile-ZsMH02"
+      binary: "/users/mariotcl/Validation-Tcheby/ThirdParty/fftw-3.3.10-cray/build/CMakeFiles/CMakeScratch/TryCompile-ZsMH02"
+    cmakeVariables:
+      CMAKE_C_FLAGS: ""
+    buildResult:
+      variable: "HAVE_SIZEOF_SIZE_T"
+      cached: true
+      stdout: |
+        Change Dir: '/users/mariotcl/Validation-Tcheby/ThirdParty/fftw-3.3.10-cray/build/CMakeFiles/CMakeScratch/TryCompile-ZsMH02'
+        
+        Run Build Command(s): /usr/bin/cmake -E env VERBOSE=1 /usr/bin/gmake -f Makefile cmTC_4c972/fast
+        /usr/bin/gmake  -f CMakeFiles/cmTC_4c972.dir/build.make CMakeFiles/cmTC_4c972.dir/build
+        gmake[1]: Entering directory '/pfs/lustrep4/users/mariotcl/Validation-Tcheby/ThirdParty/fftw-3.3.10-cray/build/CMakeFiles/CMakeScratch/TryCompile-ZsMH02'
+        Building C object CMakeFiles/cmTC_4c972.dir/SIZEOF_SIZE_T.c.o
+        /opt/cray/pe/craype/2.7.34/bin/cc    -o CMakeFiles/cmTC_4c972.dir/SIZEOF_SIZE_T.c.o -c /users/mariotcl/Validation-Tcheby/ThirdParty/fftw-3.3.10-cray/build/CMakeFiles/CMakeScratch/TryCompile-ZsMH02/SIZEOF_SIZE_T.c
+        Linking C executable cmTC_4c972
+        /usr/bin/cmake -E cmake_link_script CMakeFiles/cmTC_4c972.dir/link.txt --verbose=1
+        /opt/cray/pe/craype/2.7.34/bin/cc -dynamic CMakeFiles/cmTC_4c972.dir/SIZEOF_SIZE_T.c.o -o cmTC_4c972  -lm 
+        gmake[1]: Leaving directory '/pfs/lustrep4/users/mariotcl/Validation-Tcheby/ThirdParty/fftw-3.3.10-cray/build/CMakeFiles/CMakeScratch/TryCompile-ZsMH02'
+        
+      exitCode: 0
+  -
+    kind: "try_compile-v1"
+    backtrace:
+      - "/usr/share/cmake/Modules/CheckTypeSize.cmake:146 (try_compile)"
+      - "/usr/share/cmake/Modules/CheckTypeSize.cmake:271 (__check_type_size_impl)"
+      - "CMakeLists.txt:105 (check_type_size)"
+    checks:
+      - "Check size of ptrdiff_t"
+    directories:
+      source: "/users/mariotcl/Validation-Tcheby/ThirdParty/fftw-3.3.10-cray/build/CMakeFiles/CMakeScratch/TryCompile-Bwh0T5"
+      binary: "/users/mariotcl/Validation-Tcheby/ThirdParty/fftw-3.3.10-cray/build/CMakeFiles/CMakeScratch/TryCompile-Bwh0T5"
+    cmakeVariables:
+      CMAKE_C_FLAGS: ""
+    buildResult:
+      variable: "HAVE_SIZEOF_PTRDIFF_T"
+      cached: true
+      stdout: |
+        Change Dir: '/users/mariotcl/Validation-Tcheby/ThirdParty/fftw-3.3.10-cray/build/CMakeFiles/CMakeScratch/TryCompile-Bwh0T5'
+        
+        Run Build Command(s): /usr/bin/cmake -E env VERBOSE=1 /usr/bin/gmake -f Makefile cmTC_aaa2f/fast
+        /usr/bin/gmake  -f CMakeFiles/cmTC_aaa2f.dir/build.make CMakeFiles/cmTC_aaa2f.dir/build
+        gmake[1]: Entering directory '/pfs/lustrep4/users/mariotcl/Validation-Tcheby/ThirdParty/fftw-3.3.10-cray/build/CMakeFiles/CMakeScratch/TryCompile-Bwh0T5'
+        Building C object CMakeFiles/cmTC_aaa2f.dir/SIZEOF_PTRDIFF_T.c.o
+        /opt/cray/pe/craype/2.7.34/bin/cc    -o CMakeFiles/cmTC_aaa2f.dir/SIZEOF_PTRDIFF_T.c.o -c /users/mariotcl/Validation-Tcheby/ThirdParty/fftw-3.3.10-cray/build/CMakeFiles/CMakeScratch/TryCompile-Bwh0T5/SIZEOF_PTRDIFF_T.c
+        Linking C executable cmTC_aaa2f
+        /usr/bin/cmake -E cmake_link_script CMakeFiles/cmTC_aaa2f.dir/link.txt --verbose=1
+        /opt/cray/pe/craype/2.7.34/bin/cc -dynamic CMakeFiles/cmTC_aaa2f.dir/SIZEOF_PTRDIFF_T.c.o -o cmTC_aaa2f  -lm 
+        gmake[1]: Leaving directory '/pfs/lustrep4/users/mariotcl/Validation-Tcheby/ThirdParty/fftw-3.3.10-cray/build/CMakeFiles/CMakeScratch/TryCompile-Bwh0T5'
+        
+      exitCode: 0
+...

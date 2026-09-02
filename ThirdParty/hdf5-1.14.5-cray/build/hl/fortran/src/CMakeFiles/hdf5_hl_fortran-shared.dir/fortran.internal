@@ -1,0 +1,9 @@
+# The fortran modules provided by this target.
+provides
+ h5do.mod
+ h5ds.mod
+ h5im.mod
+ h5lt.mod
+ h5lt_const.mod
+ h5tb.mod
+ h5tb_const.mod

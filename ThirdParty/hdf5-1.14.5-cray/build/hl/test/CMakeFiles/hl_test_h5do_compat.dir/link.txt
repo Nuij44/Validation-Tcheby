@@ -1,0 +1,1 @@
+/opt/cray/pe/craype/2.7.34/bin/cc  -std=c99  CMakeFiles/hl_test_h5do_compat.dir/test_h5do_compat.c.o -o ../../bin/hl_test_h5do_compat  -Wl,-rpath,"\$ORIGIN/../lib:\$ORIGIN/" ../../bin/libhdf5_hl.so.310.0.5 ../../bin/libhdf5_test.so.310.5.0 ../../bin/libhdf5.so.310.5.0 -lm -ldl 

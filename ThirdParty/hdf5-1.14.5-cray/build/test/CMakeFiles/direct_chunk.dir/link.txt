@@ -1,0 +1,1 @@
+/opt/cray/pe/craype/2.7.34/bin/cc  -std=c99  CMakeFiles/direct_chunk.dir/direct_chunk.c.o -o ../bin/direct_chunk  -Wl,-rpath,"\$ORIGIN/../lib:\$ORIGIN/" ../bin/libhdf5_test.so.310.5.0 /usr/lib64/libz.so -lm ../bin/libhdf5.so.310.5.0 -ldl 

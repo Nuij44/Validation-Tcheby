@@ -1,0 +1,2 @@
+/opt/cray/pe/cce/20.0.0/binutils/x86_64/x86_64-pc-linux-gnu/bin/ar qc ../../../bin/libhdf5_hl_f90cstub.a "CMakeFiles/hdf5_hl_f90cstub-static.dir/H5DSfc.c.o" "CMakeFiles/hdf5_hl_f90cstub-static.dir/H5LTfc.c.o" "CMakeFiles/hdf5_hl_f90cstub-static.dir/H5IMfc.c.o" "CMakeFiles/hdf5_hl_f90cstub-static.dir/H5IMcc.c.o" "CMakeFiles/hdf5_hl_f90cstub-static.dir/H5TBfc.c.o"
+/opt/cray/pe/cce/20.0.0/binutils/x86_64/x86_64-pc-linux-gnu/bin/ranlib ../../../bin/libhdf5_hl_f90cstub.a

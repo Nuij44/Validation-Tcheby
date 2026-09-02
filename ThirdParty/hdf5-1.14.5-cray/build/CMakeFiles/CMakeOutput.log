@@ -1,0 +1,12 @@
+Determining if the C maximum decimal precision for C exists passed with the following output:
+21;33;
+
+Determining if the Fortran REAL and INTEGER KINDs exists passed
+Determining if the Fortran INTEGER KIND SIZEOF exists passed
+Determining if the Fortran INTEGER KIND SIZEOF exists passed
+Determining if the Fortran INTEGER KIND SIZEOF exists passed
+Determining if the Fortran INTEGER KIND SIZEOF exists passed
+Determining if the Fortran REAL KIND SIZEOF exists passed
+Determining if the Fortran REAL KIND SIZEOF exists passed
+Determining if the Fortran REAL KIND SIZEOF exists passed
+Determining if the Fortran SIZEOF NATIVE KINDs exists passed

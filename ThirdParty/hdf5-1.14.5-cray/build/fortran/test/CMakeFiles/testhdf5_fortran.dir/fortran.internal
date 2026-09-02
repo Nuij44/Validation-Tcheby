@@ -1,0 +1,16 @@
+# The fortran modules provided by this target.
+provides
+ th5a.mod
+ th5d.mod
+ th5e.mod
+ th5f.mod
+ th5g.mod
+ th5i.mod
+ th5p.mod
+ th5r.mod
+ th5s.mod
+ th5sselect.mod
+ th5t.mod
+ th5vl.mod
+ th5z.mod
+ thdf5.mod

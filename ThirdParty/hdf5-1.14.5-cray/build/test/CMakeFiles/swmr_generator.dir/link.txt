@@ -1,0 +1,1 @@
+/opt/cray/pe/craype/2.7.34/bin/cc  -std=c99  CMakeFiles/swmr_generator.dir/swmr_generator.c.o -o ../bin/swmr_generator  -Wl,-rpath,"\$ORIGIN/../lib:\$ORIGIN/" ../bin/libhdf5_test.so.310.5.0 -lm ../bin/libhdf5.so.310.5.0 -ldl 

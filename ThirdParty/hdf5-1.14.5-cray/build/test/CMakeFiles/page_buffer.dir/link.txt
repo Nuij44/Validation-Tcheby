@@ -1,0 +1,1 @@
+/opt/cray/pe/craype/2.7.34/bin/cc  -std=c99  CMakeFiles/page_buffer.dir/page_buffer.c.o -o ../bin/page_buffer  -Wl,-rpath,"\$ORIGIN/../lib:\$ORIGIN/" ../bin/libhdf5_test.so.310.5.0 -lm ../bin/libhdf5.so.310.5.0 -ldl 

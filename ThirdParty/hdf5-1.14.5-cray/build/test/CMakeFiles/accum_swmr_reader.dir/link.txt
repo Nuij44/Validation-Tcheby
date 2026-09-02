@@ -1,0 +1,1 @@
+/opt/cray/pe/craype/2.7.34/bin/cc  -std=c99  CMakeFiles/accum_swmr_reader.dir/accum_swmr_reader.c.o -o ../bin/accum_swmr_reader  -Wl,-rpath,"\$ORIGIN/../lib:\$ORIGIN/" ../bin/libhdf5_test.so.310.5.0 ../bin/libhdf5.so.310.5.0 -lm -ldl 

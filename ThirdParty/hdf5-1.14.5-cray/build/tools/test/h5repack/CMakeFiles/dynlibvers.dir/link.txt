@@ -1,0 +1,1 @@
+/opt/cray/pe/craype/2.7.34/bin/cc -fPIC  -std=c99  -shared -Wl,-soname,libdynlibvers.so.310 -o ../../../bin/libdynlibvers.so.310.5.0 CMakeFiles/dynlibvers.dir/dynlib_vrpk.c.o  -Wl,-rpath,"\$ORIGIN/../lib:\$ORIGIN/" ../../../bin/libhdf5.so.310.5.0 -ldl 

@@ -1,0 +1,23 @@
+# The fortran modules provided by this target.
+provides
+ h5_gen.mod
+ h5a.mod
+ h5d.mod
+ h5e.mod
+ h5es.mod
+ h5f.mod
+ h5fortkit.mod
+ h5fortran_types.mod
+ h5g.mod
+ h5global.mod
+ h5i.mod
+ h5l.mod
+ h5lib.mod
+ h5o.mod
+ h5p.mod
+ h5r.mod
+ h5s.mod
+ h5t.mod
+ h5vl.mod
+ h5z.mod
+ hdf5.mod

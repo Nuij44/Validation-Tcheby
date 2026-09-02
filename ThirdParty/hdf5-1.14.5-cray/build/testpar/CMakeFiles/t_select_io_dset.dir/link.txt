@@ -1,0 +1,1 @@
+/opt/cray/pe/craype/2.7.34/bin/cc  -std=c99  CMakeFiles/t_select_io_dset.dir/t_select_io_dset.c.o -o ../bin/t_select_io_dset  -Wl,-rpath,"\$ORIGIN/../lib:\$ORIGIN/" ../bin/libhdf5_test.so.310.5.0 ../bin/libhdf5.so.310.5.0 -lm -ldl 

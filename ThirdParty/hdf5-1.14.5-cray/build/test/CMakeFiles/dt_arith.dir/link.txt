@@ -1,0 +1,1 @@
+/opt/cray/pe/craype/2.7.34/bin/cc  -std=c99  CMakeFiles/dt_arith.dir/dt_arith.c.o -o ../bin/dt_arith  -Wl,-rpath,"\$ORIGIN/../lib:\$ORIGIN/" ../bin/libhdf5_test.so.310.5.0 -lm ../bin/libhdf5.so.310.5.0 -ldl 

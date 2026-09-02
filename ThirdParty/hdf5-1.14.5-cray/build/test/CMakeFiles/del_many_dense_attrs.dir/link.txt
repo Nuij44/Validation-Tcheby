@@ -1,0 +1,1 @@
+/opt/cray/pe/craype/2.7.34/bin/cc  -std=c99  CMakeFiles/del_many_dense_attrs.dir/del_many_dense_attrs.c.o -o ../bin/del_many_dense_attrs  -Wl,-rpath,"\$ORIGIN/../lib:\$ORIGIN/" ../bin/libhdf5_test.so.310.5.0 -lm ../bin/libhdf5.so.310.5.0 -ldl 

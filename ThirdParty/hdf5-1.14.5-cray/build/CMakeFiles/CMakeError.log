@@ -1,0 +1,88 @@
+Performing Other Test HAVE_TM_ZONE failed with the following output:
+Change Dir: '/users/mariotcl/Validation-Tcheby/ThirdParty/hdf5-1.14.5-cray/build/CMakeFiles/CMakeTmp'
+
+Run Build Command(s): /usr/bin/cmake -E env VERBOSE=1 /usr/bin/gmake -f Makefile cmTC_ade26/fast
+/usr/bin/gmake  -f CMakeFiles/cmTC_ade26.dir/build.make CMakeFiles/cmTC_ade26.dir/build
+gmake[1]: Entering directory '/pfs/lustrep4/users/mariotcl/Validation-Tcheby/ThirdParty/hdf5-1.14.5-cray/build/CMakeFiles/CMakeTmp'
+Building C object CMakeFiles/cmTC_ade26.dir/HDFTests.c.o
+/opt/cray/pe/craype/2.7.34/bin/cc   -DHAVE_TM_ZONE  -DHAVE_SYS_TIME_H -DHAVE_UNISTD_H -DHAVE_SYS_TYPES_H -DHAVE_SYS_SOCKET_H -o CMakeFiles/cmTC_ade26.dir/HDFTests.c.o -c /users/mariotcl/Validation-Tcheby/ThirdParty/hdf5-1.14.5-cray/config/cmake/HDFTests.c
+Linking C executable cmTC_ade26
+/usr/bin/cmake -E cmake_link_script CMakeFiles/cmTC_ade26.dir/link.txt --verbose=1
+/opt/cray/pe/craype/2.7.34/bin/cc CMakeFiles/cmTC_ade26.dir/HDFTests.c.o -o cmTC_ade26  -lm -ldl 
+ld.lld: error: undefined symbol: main
+>>> referenced by start.S:103 (../sysdeps/x86_64/start.S:103)
+>>>               /usr/lib64/gcc/x86_64-suse-linux/14/../../../../lib64/crt1.o:(_start)
+clang: error: linker command failed with exit code 1 (use -v to see invocation)
+gmake[1]: *** [CMakeFiles/cmTC_ade26.dir/build.make:99: cmTC_ade26] Error 1
+gmake[1]: Leaving directory '/pfs/lustrep4/users/mariotcl/Validation-Tcheby/ThirdParty/hdf5-1.14.5-cray/build/CMakeFiles/CMakeTmp'
+gmake: *** [Makefile:127: cmTC_ade26/fast] Error 2
+
+
+Performing Other Test HAVE_STRUCT_TM_TM_ZONE failed with the following output:
+Change Dir: '/users/mariotcl/Validation-Tcheby/ThirdParty/hdf5-1.14.5-cray/build/CMakeFiles/CMakeTmp'
+
+Run Build Command(s): /usr/bin/cmake -E env VERBOSE=1 /usr/bin/gmake -f Makefile cmTC_16f6e/fast
+/usr/bin/gmake  -f CMakeFiles/cmTC_16f6e.dir/build.make CMakeFiles/cmTC_16f6e.dir/build
+gmake[1]: Entering directory '/pfs/lustrep4/users/mariotcl/Validation-Tcheby/ThirdParty/hdf5-1.14.5-cray/build/CMakeFiles/CMakeTmp'
+Building C object CMakeFiles/cmTC_16f6e.dir/HDFTests.c.o
+/opt/cray/pe/craype/2.7.34/bin/cc   -DHAVE_STRUCT_TM_TM_ZONE  -DHAVE_SYS_TIME_H -DHAVE_UNISTD_H -DHAVE_SYS_TYPES_H -DHAVE_SYS_SOCKET_H -o CMakeFiles/cmTC_16f6e.dir/HDFTests.c.o -c /users/mariotcl/Validation-Tcheby/ThirdParty/hdf5-1.14.5-cray/config/cmake/HDFTests.c
+Linking C executable cmTC_16f6e
+/usr/bin/cmake -E cmake_link_script CMakeFiles/cmTC_16f6e.dir/link.txt --verbose=1
+/opt/cray/pe/craype/2.7.34/bin/cc CMakeFiles/cmTC_16f6e.dir/HDFTests.c.o -o cmTC_16f6e  -lm -ldl 
+ld.lld: error: undefined symbol: main
+>>> referenced by start.S:103 (../sysdeps/x86_64/start.S:103)
+>>>               /usr/lib64/gcc/x86_64-suse-linux/14/../../../../lib64/crt1.o:(_start)
+clang: error: linker command failed with exit code 1 (use -v to see invocation)
+gmake[1]: *** [CMakeFiles/cmTC_16f6e.dir/build.make:99: cmTC_16f6e] Error 1
+gmake[1]: Leaving directory '/pfs/lustrep4/users/mariotcl/Validation-Tcheby/ThirdParty/hdf5-1.14.5-cray/build/CMakeFiles/CMakeTmp'
+gmake: *** [Makefile:127: cmTC_16f6e/fast] Error 2
+
+
+Test H5_LDOUBLE_TO_LONG_SPECIAL Compile succeeded with the following output:
+ Change Dir: '/users/mariotcl/Validation-Tcheby/ThirdParty/hdf5-1.14.5-cray/build/CMakeFiles/CMakeTmp'
+
+Run Build Command(s): /usr/bin/cmake -E env VERBOSE=1 /usr/bin/gmake -f Makefile cmTC_e37c3/fast
+/usr/bin/gmake  -f CMakeFiles/cmTC_e37c3.dir/build.make CMakeFiles/cmTC_e37c3.dir/build
+gmake[1]: Entering directory '/pfs/lustrep4/users/mariotcl/Validation-Tcheby/ThirdParty/hdf5-1.14.5-cray/build/CMakeFiles/CMakeTmp'
+Building C object CMakeFiles/cmTC_e37c3.dir/ConversionTests.c.o
+/opt/cray/pe/craype/2.7.34/bin/cc   -DH5_LDOUBLE_TO_LONG_SPECIAL_TEST -o CMakeFiles/cmTC_e37c3.dir/ConversionTests.c.o -c /users/mariotcl/Validation-Tcheby/ThirdParty/hdf5-1.14.5-cray/config/cmake/ConversionTests.c
+Linking C executable cmTC_e37c3
+/usr/bin/cmake -E cmake_link_script CMakeFiles/cmTC_e37c3.dir/link.txt --verbose=1
+/opt/cray/pe/craype/2.7.34/bin/cc  -DH5_LDOUBLE_TO_LONG_SPECIAL_TEST CMakeFiles/cmTC_e37c3.dir/ConversionTests.c.o -o cmTC_e37c3 
+gmake[1]: Leaving directory '/pfs/lustrep4/users/mariotcl/Validation-Tcheby/ThirdParty/hdf5-1.14.5-cray/build/CMakeFiles/CMakeTmp'
+
+
+Test H5_LDOUBLE_TO_LONG_SPECIAL Run failed with exit code 1 and with the following output:
+ 
+Test H5_LONG_TO_LDOUBLE_SPECIAL Compile succeeded with the following output:
+ Change Dir: '/users/mariotcl/Validation-Tcheby/ThirdParty/hdf5-1.14.5-cray/build/CMakeFiles/CMakeTmp'
+
+Run Build Command(s): /usr/bin/cmake -E env VERBOSE=1 /usr/bin/gmake -f Makefile cmTC_1a797/fast
+/usr/bin/gmake  -f CMakeFiles/cmTC_1a797.dir/build.make CMakeFiles/cmTC_1a797.dir/build
+gmake[1]: Entering directory '/pfs/lustrep4/users/mariotcl/Validation-Tcheby/ThirdParty/hdf5-1.14.5-cray/build/CMakeFiles/CMakeTmp'
+Building C object CMakeFiles/cmTC_1a797.dir/ConversionTests.c.o
+/opt/cray/pe/craype/2.7.34/bin/cc   -DH5_LONG_TO_LDOUBLE_SPECIAL_TEST -o CMakeFiles/cmTC_1a797.dir/ConversionTests.c.o -c /users/mariotcl/Validation-Tcheby/ThirdParty/hdf5-1.14.5-cray/config/cmake/ConversionTests.c
+Linking C executable cmTC_1a797
+/usr/bin/cmake -E cmake_link_script CMakeFiles/cmTC_1a797.dir/link.txt --verbose=1
+/opt/cray/pe/craype/2.7.34/bin/cc  -DH5_LONG_TO_LDOUBLE_SPECIAL_TEST CMakeFiles/cmTC_1a797.dir/ConversionTests.c.o -o cmTC_1a797 
+gmake[1]: Leaving directory '/pfs/lustrep4/users/mariotcl/Validation-Tcheby/ThirdParty/hdf5-1.14.5-cray/build/CMakeFiles/CMakeTmp'
+
+
+Test H5_LONG_TO_LDOUBLE_SPECIAL Run failed with exit code 1 and with the following output:
+ 
+Test H5_DISABLE_SOME_LDOUBLE_CONV Compile succeeded with the following output:
+ Change Dir: '/users/mariotcl/Validation-Tcheby/ThirdParty/hdf5-1.14.5-cray/build/CMakeFiles/CMakeTmp'
+
+Run Build Command(s): /usr/bin/cmake -E env VERBOSE=1 /usr/bin/gmake -f Makefile cmTC_cffc9/fast
+/usr/bin/gmake  -f CMakeFiles/cmTC_cffc9.dir/build.make CMakeFiles/cmTC_cffc9.dir/build
+gmake[1]: Entering directory '/pfs/lustrep4/users/mariotcl/Validation-Tcheby/ThirdParty/hdf5-1.14.5-cray/build/CMakeFiles/CMakeTmp'
+Building C object CMakeFiles/cmTC_cffc9.dir/ConversionTests.c.o
+/opt/cray/pe/craype/2.7.34/bin/cc   -DH5_DISABLE_SOME_LDOUBLE_CONV_TEST -o CMakeFiles/cmTC_cffc9.dir/ConversionTests.c.o -c /users/mariotcl/Validation-Tcheby/ThirdParty/hdf5-1.14.5-cray/config/cmake/ConversionTests.c
+Linking C executable cmTC_cffc9
+/usr/bin/cmake -E cmake_link_script CMakeFiles/cmTC_cffc9.dir/link.txt --verbose=1
+/opt/cray/pe/craype/2.7.34/bin/cc  -DH5_DISABLE_SOME_LDOUBLE_CONV_TEST CMakeFiles/cmTC_cffc9.dir/ConversionTests.c.o -o cmTC_cffc9 
+gmake[1]: Leaving directory '/pfs/lustrep4/users/mariotcl/Validation-Tcheby/ThirdParty/hdf5-1.14.5-cray/build/CMakeFiles/CMakeTmp'
+
+
+Test H5_DISABLE_SOME_LDOUBLE_CONV Run failed with exit code 1 and with the following output:
+ 

@@ -1,0 +1,1 @@
+/opt/cray/pe/craype/2.7.34/bin/cc -fPIC  -std=c99  -shared -Wl,-soname,libhdf5_test_f90cstub.so.310 -o ../../bin/libhdf5_test_f90cstub.so.310.3.1 "CMakeFiles/hdf5_test_f90cstub-shared.dir/t.c.o"  -Wl,-rpath,"\$ORIGIN/../lib:\$ORIGIN/" ../../bin/libhdf5_f90cstub.so.310.3.1 ../../bin/libhdf5_test.so.310.5.0 ../../bin/libhdf5.so.310.5.0 -lm -ldl 

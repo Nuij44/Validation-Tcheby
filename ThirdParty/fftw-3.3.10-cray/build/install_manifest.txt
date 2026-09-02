@@ -1,0 +1,16 @@
+/users/mariotcl/Validation-Tcheby/ThirdParty/lib/intel/fftw3/lib64/libfftw3.so.3
+/users/mariotcl/Validation-Tcheby/ThirdParty/lib/intel/fftw3/lib64/libfftw3.so.3.6.9
+/users/mariotcl/Validation-Tcheby/ThirdParty/lib/intel/fftw3/lib64/libfftw3.so
+/users/mariotcl/Validation-Tcheby/ThirdParty/lib/intel/fftw3/lib64/libfftw3.so.3
+/users/mariotcl/Validation-Tcheby/ThirdParty/lib/intel/fftw3/lib64/libfftw3.so.3.6.9
+/users/mariotcl/Validation-Tcheby/ThirdParty/lib/intel/fftw3/lib64/libfftw3.so
+/users/mariotcl/Validation-Tcheby/ThirdParty/lib/intel/fftw3/include/fftw3.h
+/users/mariotcl/Validation-Tcheby/ThirdParty/lib/intel/fftw3/include/fftw3.f
+/users/mariotcl/Validation-Tcheby/ThirdParty/lib/intel/fftw3/include/fftw3l.f03
+/users/mariotcl/Validation-Tcheby/ThirdParty/lib/intel/fftw3/include/fftw3q.f03
+/users/mariotcl/Validation-Tcheby/ThirdParty/lib/intel/fftw3/include/fftw3.f03
+/users/mariotcl/Validation-Tcheby/ThirdParty/lib/intel/fftw3/lib64/pkgconfig/fftw3.pc
+/users/mariotcl/Validation-Tcheby/ThirdParty/lib/intel/fftw3/lib64/cmake/fftw3/FFTW3Config.cmake
+/users/mariotcl/Validation-Tcheby/ThirdParty/lib/intel/fftw3/lib64/cmake/fftw3/FFTW3ConfigVersion.cmake
+/users/mariotcl/Validation-Tcheby/ThirdParty/lib/intel/fftw3/lib64/cmake/fftw3/FFTW3LibraryDepends.cmake
+/users/mariotcl/Validation-Tcheby/ThirdParty/lib/intel/fftw3/lib64/cmake/fftw3/FFTW3LibraryDepends-release.cmake
